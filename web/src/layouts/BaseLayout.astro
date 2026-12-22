@@ -301,8 +301,19 @@ const {
     </script>
     <script>
       import { initI18n } from '../i18n/engine';
+      import { initWhisperText } from '../scripts/whisperText';
+
       initI18n();
-      document.addEventListener('astro:page-load', initI18n);
+      initWhisperText(false);
+
+      document.addEventListener('astro:page-load', () => {
+        initI18n();
+        initWhisperText(false);
+      });
+
+      window.addEventListener('ca:langchange', () => {
+        initWhisperText(true);
+      });
     </script>
   </body>
 </html>
