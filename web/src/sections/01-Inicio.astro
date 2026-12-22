@@ -1,0 +1,330 @@
+---
+import { BUSINESS } from '../data/business';
+
+const HERO_SLIDES = [
+  {
+    id: 0,
+    mobileOnly: false,
+    mobileSrc: '/images/hero/mobil/1.webp',
+    tabletSrc: '/images/hero/tablet/hero-tablet-madera-calida.webp',
+    desktopSrc: '/images/hero/escritorio/hero-desktop-madera-calida.webp',
+    width: 860,
+    height: 1147,
+    alt: 'Peluquería Adam Cotlliure — Imagen principal 1',
+    position: 'object-center',
+    line1: 'El estilo está',
+    line2: 'en los detalles.',
+  },
+  {
+    id: 1,
+    mobileOnly: false,
+    mobileSrc: '/images/hero/mobil/2.webp',
+    tabletSrc: '/images/hero/tablet/hero-tablet-madera-verde.webp',
+    desktopSrc: '/images/hero/escritorio/hero-desktop-madera-verde.webp',
+    width: 832,
+    height: 1248,
+    alt: 'Peluquería Adam Cotlliure — Imagen principal 2',
+    position: 'object-center',
+    line1: 'Corte limpio,',
+    line2: 'trato cercano.',
+  },
+  {
+    id: 2,
+    mobileOnly: true,
+    mobileSrc: '/images/hero/mobil/3.webp',
+    tabletSrc: '/images/hero/mobil/3.webp',
+    desktopSrc: '/images/hero/mobil/3.webp',
+    width: 756,
+    height: 1344,
+    alt: 'Peluquería Adam Cotlliure — Imagen principal 3',
+    position: 'object-center',
+    line1: 'Oficio real',
+    line2: 'en cada corte.',
+  },
+  {
+    id: 3,
+    mobileOnly: true,
+    mobileSrc: '/images/hero/mobil/4.webp',
+    tabletSrc: '/images/hero/mobil/4.webp',
+    desktopSrc: '/images/hero/mobil/4.webp',
+    width: 756,
+    height: 1344,
+    alt: 'Peluquería Adam Cotlliure — Imagen principal 4',
+    position: 'object-center',
+    line1: 'Abiertos todos',
+    line2: 'los días.',
+  },
+];
+const EMPTY_PIXEL = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+---
+
+<section
+  id="inicio"
+  class="relative min-h-[100lvh] md:min-h-[100svh] flex items-end md:items-center bg-[#0A0A0A] overflow-hidden pt-20"
+>
+  <!-- Responsive Multi-Photo Cinematic Crossfade Stack -->
+  <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+    {HERO_SLIDES.map((slide, idx) => (
+      <picture
+        data-hero-slide={idx}
+        data-mobile-only={slide.mobileOnly ? 'true' : 'false'}
+        class:list={[
+          'absolute inset-0 block h-full w-full will-change-[opacity,transform]',
+          slide.mobileOnly ? 'md:hidden' : '',
+          idx === 0 ? 'opacity-100 z-[2]' : 'opacity-0 z-[0]',
+        ]}
+      >
+        {slide.mobileOnly ? (
+          <source media="(min-width: 768px)" srcset={EMPTY_PIXEL} />
+        ) : (
+          <>
+            <source media="(min-width: 1024px)" srcset={slide.desktopSrc} type="image/webp" />
+            <source media="(min-width: 768px)" srcset={slide.tabletSrc} type="image/webp" />
+          </>
+        )}
+        <img
+          src={slide.mobileSrc}
+          alt={slide.alt}
+          data-i18n-attr={`alt:hero.slide${idx}.alt`}
+          width={slide.width}
+          height={slide.height}
+          class:list={['h-full w-full object-cover', slide.position]}
+          loading="eager"
+          fetchpriority={idx === 0 ? 'high' : 'low'}
+          decoding={idx === 0 ? 'sync' : 'async'}
+        />
+      </picture>
+    ))}
+  </div>
+
+  <!-- Multi-stop dark gradient overlays melting seamlessly into #0A0A0A -->
+  <div
+    class="absolute inset-0 z-[3] bg-gradient-to-r from-[#0A0A0A]/85 via-[#0A0A0A]/55 to-transparent pointer-events-none hidden md:block"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="absolute inset-0 z-[3] bg-gradient-to-b from-[#0A0A0A]/75 via-[#0A0A0A]/20 to-[#0A0A0A] pointer-events-none"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10 pb-24 pt-16 sm:pb-28 md:py-24">
+    <div class="mx-auto md:mx-0 max-w-2xl text-center md:text-left">
+      <!-- Stacked Grid H1: zero layout shift when titles rotate -->
+      <h1
+        data-hero-reveal
+        class="grid font-display uppercase font-extrabold text-white text-[clamp(1.5rem,5.4vw,4rem)] leading-[1.06] will-change-[transform,opacity,filter]"
+      >
+        {HERO_SLIDES.map((slide, idx) => (
+          <span
+            data-hero-title={idx}
+            data-i18n-html={`hero.slide${idx}.title`}
+            aria-hidden={idx === 0 ? 'false' : 'true'}
+            class:list={[
+              'col-start-1 row-start-1 will-change-[transform,opacity,filter]',
+              idx === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none',
+            ]}
+          >
+            {slide.line1}<br />
+            {slide.line2}
+          </span>
+        ))}
+      </h1>
+
+      <p
+        data-hero-reveal
+        data-i18n="hero.address"
+        class="mt-4 text-[12px] sm:text-[13px] uppercase tracking-[0.09em] text-[#D4D4D4] font-normal will-change-[transform,opacity,filter]"
+      >
+        {BUSINESS.address} · Palma de Mallorca
+      </p>
+
+      <div
+        data-hero-reveal
+        class="mt-7 sm:mt-10 flex flex-wrap items-center justify-center md:justify-start gap-3.5 will-change-[transform,opacity,filter]"
+      >
+        <a
+          href="/reservar"
+          data-i18n="hero.ctaBook"
+          class="btn-primary"
+        >
+          RESERVAR CITA
+        </a>
+        <a
+          href="/precios"
+          data-i18n="hero.ctaServices"
+          class="btn-secondary"
+        >
+          VER SERVICIOS
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+
+  const allSlides = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+  const allTitles = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-title]'));
+  const reveals = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-reveal]'));
+  const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
+
+  function getActiveIndices() {
+    const isMobile = window.innerWidth < 768;
+    return allSlides
+      .map((el, idx) => ({ idx, mobileOnly: el.dataset.mobileOnly === 'true' }))
+      .filter((item) => isMobile || !item.mobileOnly)
+      .map((item) => item.idx);
+  }
+
+  if (!prefersReduced) {
+    // 1. Entrada sutil de copy y CTAs sin ocultar el LCP (opacity nunca baja a 0 en la carga inicial)
+    if (reveals.length > 0) {
+      gsap.fromTo(
+        reveals,
+        { y: 10 },
+        {
+          y: 0,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,willChange',
+        },
+      );
+    }
+
+    // 2. True cinematic dip-to-black Fade-In / Hold / Fade-Out loop
+    if (allSlides.length > 1) {
+      const FADE_IN = 1.6;
+      const HOLD = 4.6;
+      const FADE_OUT = 1.6;
+      const BREATH = 0.25;
+
+      let pos = 0;
+      let activeTl: gsap.core.Timeline | null = null;
+
+      function ensureSlideReady(slide: HTMLElement): Promise<void> {
+        const img = slide.querySelector('img');
+        if (!img) return Promise.resolve();
+        if (img.complete && img.naturalWidth > 0) {
+          return typeof img.decode === 'function' ? img.decode().catch(() => {}) : Promise.resolve();
+        }
+        return new Promise((resolve) => {
+          const done = () => {
+            img.removeEventListener('load', done);
+            img.removeEventListener('error', done);
+            resolve();
+          };
+          img.addEventListener('load', done, { once: true });
+          img.addEventListener('error', done, { once: true });
+          // Timeout de seguridad para no bloquear el loop en caso de red caída
+          window.setTimeout(done, 4000);
+        });
+      }
+
+      async function playSlide(isFirst = false) {
+        const activeIndices = getActiveIndices();
+        const idx = activeIndices[pos % activeIndices.length];
+        pos = (pos + 1) % activeIndices.length;
+
+        const slide = allSlides[idx];
+        const title = allTitles[idx];
+
+        if (!isFirst) {
+          await ensureSlideReady(slide);
+        }
+
+        allSlides.forEach((el, i) => {
+          if (i !== idx) {
+            gsap.killTweensOf(el);
+            gsap.set(el, { opacity: 0, zIndex: 0 });
+          }
+        });
+        allTitles.forEach((el, i) => {
+          if (i !== idx) {
+            gsap.killTweensOf(el);
+            gsap.set(el, { opacity: 0 });
+            el.setAttribute('aria-hidden', 'true');
+          }
+        });
+
+        const tl = gsap.timeline({
+          onComplete: () => {
+            void playSlide(false);
+          },
+        });
+        activeTl = tl;
+
+        const fadeInDur = isFirst ? 0 : FADE_IN;
+        const holdDur = isFirst ? HOLD : HOLD;
+
+        gsap.set(slide, {
+          zIndex: 2,
+          opacity: isFirst ? 1 : 0,
+          scale: isFirst ? 1.03 : 1.055,
+          filter: 'none',
+        });
+
+        if (title) {
+          title.setAttribute('aria-hidden', 'false');
+          gsap.set(title, {
+            opacity: isFirst ? 1 : 0,
+            y: isFirst ? 0 : 12,
+            filter: isFirst ? 'none' : 'blur(5px)',
+          });
+        }
+
+        if (!isFirst) {
+          tl.to(
+            slide,
+            { opacity: 1, duration: fadeInDur, ease: 'power2.out' },
+            0,
+          );
+        }
+        // Gentle full-duration lens drift
+        tl.to(
+          slide,
+          { scale: 1.0, duration: fadeInDur + holdDur + FADE_OUT, ease: 'sine.out' },
+          0,
+        );
+
+        if (title && !isFirst) {
+          tl.to(
+            title,
+            { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.75, ease: 'power3.out' },
+            0.35,
+          );
+        }
+
+        // Phase 2 + 3: Hold, then Fade-Out smoothly to pure black
+        const outStart = fadeInDur + holdDur;
+        tl.to(
+          slide,
+          { opacity: 0, duration: FADE_OUT, ease: 'power2.inOut' },
+          outStart,
+        );
+
+        if (title) {
+          tl.to(
+            title,
+            { opacity: 0, y: -8, filter: 'blur(4px)', duration: 0.85, ease: 'power2.in' },
+            outStart + FADE_OUT - 0.9,
+          );
+        }
+
+        // Short calm breath in #0A0A0A before next slide fades in
+        tl.to({}, { duration: BREATH });
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          activeTl?.pause();
+        } else {
+          activeTl?.resume();
+        }
+      });
+
+      void playSlide(true);
+    }
+  }
+</script>

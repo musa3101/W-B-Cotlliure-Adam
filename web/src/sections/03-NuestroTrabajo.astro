@@ -1,0 +1,149 @@
+---
+const WORK_GALLERY = [
+  {
+    src: '/images/trabajos/thumbs/NT-corte-mid-fade-1.webp',
+    width: 620,
+    height: 827,
+    alt: 'Corte Mid Fade — Peluquería Adam Cotlliure',
+  },
+  {
+    src: '/images/trabajos/thumbs/NT-corte-mullet-fade.webp',
+    width: 620,
+    height: 827,
+    alt: 'Corte Mullet Fade — Peluquería Adam Cotlliure',
+  },
+  {
+    src: '/images/trabajos/thumbs/NT-corte-taper-fade-barba.webp',
+    width: 620,
+    height: 1102,
+    alt: 'Taper Fade y arreglo de barba — Peluquería Adam Cotlliure',
+  },
+  {
+    src: '/images/trabajos/thumbs/NT-corte-low-fade-textura.webp',
+    width: 620,
+    height: 1102,
+    alt: 'Corte Low Fade con textura — Peluquería Adam Cotlliure',
+  },
+] as const;
+---
+
+<section id="nuestro-trabajo" class="bg-[#0A0A0A]">
+  <!-- Parte A — Sección Principal Nuestro Trabajo -->
+  <div class="min-h-[100lvh] flex flex-col justify-center bg-[#0A0A0A] py-28 sm:py-36 overflow-hidden">
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
+      <!-- Bloque 1: Cabecera centrada -->
+      <header class="mx-auto max-w-2xl text-center">
+        <p data-i18n="work.eyebrow" class="font-subtitle text-[12px] font-semibold uppercase tracking-[0.22em] text-[#DF6B3B]">
+          NUESTRO TRABAJO
+        </p>
+        <h2 data-i18n="work.title" class="mt-2.5 font-display uppercase text-white">
+          El cuidado está en cada corte.
+        </h2>
+        <p data-i18n="work.desc" class="mt-4 text-[#B8B8B8]">
+          Nos gusta hacer bien nuestro trabajo, cuidar cada detalle y dedicar a cada corte el tiempo que merece. Desde los degradados hasta los estilos más clásicos, buscamos que cada cliente encuentre el corte con el que se siente cómodo.
+        </p>
+      </header>
+    </div>
+
+    <!-- Galería infinita tipo Marquee (B&N por defecto -> color al pasar el ratón o tocar) -->
+    <div class="relative mt-10 sm:mt-12 mx-auto max-w-[1280px] w-full overflow-hidden">
+      <div
+        class="pointer-events-none absolute top-0 left-0 z-10 h-full w-10 sm:w-24 md:w-32 bg-gradient-to-r from-[#0A0A0A] to-transparent"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="pointer-events-none absolute top-0 right-0 z-10 h-full w-10 sm:w-24 md:w-32 bg-gradient-to-l from-[#0A0A0A] to-transparent"
+        aria-hidden="true"
+      ></div>
+
+      <div
+        id="work-marquee"
+        dir="ltr"
+        class="group/marquee flex overflow-hidden [--gap:1rem] sm:[--gap:1.5rem] [--duration:28s] gap-[var(--gap)]"
+      >
+        {[0, 1, 2].map((track) => (
+          <div
+            class="flex shrink-0 justify-around gap-[var(--gap)] animate-marquee group-hover/marquee:[animation-play-state:paused]"
+            aria-hidden={track > 0 ? "true" : undefined}
+          >
+            {WORK_GALLERY.map((item, idx) => (
+              <div class="w-[215px] sm:w-[248px] md:w-[264px] lg:w-[290px] shrink-0">
+                <div class="work-card group relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111111] cursor-pointer select-none">
+                  <img
+                    src={item.src}
+                    width={item.width}
+                    height={item.height}
+                    alt={item.alt}
+                    data-i18n-attr={`alt:work.alt${idx}`}
+                    class="h-full w-full object-cover grayscale transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:grayscale-0 group-hover:scale-[1.03] group-[.is-color]:grayscale-0 group-[.is-color]:scale-[1.03]"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Botón "Ver más fotos" -> abre /trabajos -->
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
+      <div class="mt-10 sm:mt-12 text-center">
+        <a
+          href="/trabajos"
+          data-i18n="work.cta"
+          class="btn-secondary"
+        >
+          Ver más fotos
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parte B — Subsección Independiente Nuestra lista de precios -->
+  <div class="bg-[#0F1713] border-y border-[#E8DCC4]/14 py-16 sm:py-22 lg:py-24">
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10 flex flex-col md:flex-row md:items-center justify-between gap-7 text-center md:text-left">
+      <div class="max-w-xl mx-auto md:mx-0">
+        <p data-i18n="work.pricesEyebrow" class="font-subtitle text-[12px] font-semibold uppercase tracking-[0.22em] text-[#DF6B3B]">
+          TARIFAS
+        </p>
+        <h3 data-i18n="work.pricesTitle" class="mt-2 font-subtitle uppercase text-white">
+          Nuestra lista de precios
+        </h3>
+        <p data-i18n="work.pricesDesc" class="mt-2.5 text-[#B8C2BD]">
+          Tarifas claras y sin sorpresas para corte de caballero, niño, jubilados, lavado y afeitado clásico.
+        </p>
+      </div>
+
+      <div class="shrink-0">
+        <a
+          href="/precios"
+          data-i18n="work.pricesCta"
+          class="btn-primary"
+        >
+          Ver lista de precios
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const workCards = document.querySelectorAll<HTMLElement>('#work-marquee .work-card');
+
+  workCards.forEach((card) => {
+    card.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const wasActive = card.classList.contains('is-color');
+      workCards.forEach((other) => other.classList.remove('is-color'));
+      if (!wasActive) {
+        card.classList.add('is-color');
+      }
+    });
+  });
+
+  document.addEventListener('click', () => {
+    workCards.forEach((card) => card.classList.remove('is-color'));
+  });
+</script>

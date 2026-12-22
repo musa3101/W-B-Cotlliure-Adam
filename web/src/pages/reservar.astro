@@ -1,0 +1,198 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BackButton from "../components/BackButton.astro";
+import AppDownloadButton from "../components/AppDownloadButton.astro";
+import LoadingReservar from "../components/loading/LoadingReservar.astro";
+import { BUSINESS } from "../data/business";
+
+const barbers = BUSINESS.barbers.filter(
+  (b) => b.id === "brahim" || b.id === "youness"
+);
+---
+
+<BaseLayout
+  title={`Reservar Cita | ${BUSINESS.name}`}
+  description={`Reserva tu cita online en ${BUSINESS.name} (${BUSINESS.neighborhood}, Palma). Elige entre Brahim o Youness.`}
+  titleKey="meta.booking.title"
+  descKey="meta.booking.desc"
+>
+  <LoadingReservar />
+  <section class="min-h-[calc(100lvh-4rem)] flex flex-col bg-[#0A0A0A] pt-12 pb-20 sm:pt-16 sm:pb-24 md:pt-20 lg:pt-24 lg:pb-28">
+    <div class="mx-auto flex flex-1 flex-col justify-between w-full max-w-[460px] sm:max-w-[520px] md:max-w-[560px] px-6 sm:px-8">
+      <div>
+        <!-- Título principal H1 responsive -->
+        <header>
+          <h1 class="font-display uppercase text-[#FAF8F5]" data-i18n-html="bookingPage.titleHtml">
+            Reserva tu cita
+            <span class="mt-1.5 flex items-center gap-2.5 text-[#E8DCC4]">
+              <span class="h-2 w-2 rounded-full bg-[#DF6B3B] shrink-0" aria-hidden="true"></span>
+              <span>online</span>
+            </span>
+          </h1>
+        </header>
+
+        <!-- Subtítulo eyebrow + selector de barbero -->
+        <div class="mt-12 sm:mt-14">
+          <p id="barber-group-label" class="font-subtitle text-[12px] font-semibold uppercase tracking-[0.22em] text-[#8E9692] mb-4" data-i18n="bookingPage.chooseBarber">
+            Elige tu barbero
+          </p>
+
+          <div
+            class="divide-y divide-white/[0.08] border-y border-white/[0.08]"
+            role="radiogroup"
+            aria-labelledby="barber-group-label"
+          >
+            {
+              barbers.map((barber) => (
+                <div class="py-2.5">
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked="false"
+                    data-barber-card
+                    data-barber-id={barber.id}
+                    data-barber-name={barber.name}
+                    class="group w-full flex items-center justify-between gap-4 py-4 px-3.5 sm:px-4 rounded-2xl text-left transition-[background-color,box-shadow,transform] duration-[180ms] ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-white/[0.03] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8DCC4] cursor-pointer"
+                  >
+                    <div class="flex items-center gap-4 min-w-0">
+                      <span
+                        data-barber-monogram
+                        class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#111E19] font-serif italic text-[17px] font-medium text-[#E8DCC4] ring-1 ring-inset ring-white/[0.1] transition-[background-color,color,box-shadow] duration-[180ms] ease-[cubic-bezier(0.23,1,0.32,1)]"
+                        aria-hidden="true"
+                      >
+                        {barber.name.charAt(0)}
+                      </span>
+                      <div class="min-w-0">
+                        <span class="block text-[16px] sm:text-[17px] font-medium text-[#FAF8F5] leading-snug">
+                          {barber.name}
+                        </span>
+                        <span class="mt-1 block text-[12px] sm:text-[13px] text-[#8E9692] leading-snug" data-i18n={`bookingPage.${barber.id}.specialty`}>
+                          {barber.specialty}
+                        </span>
+                      </div>
+                    </div>
+
+                    <span
+                      data-barber-indicator
+                      class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-white/25 text-transparent transition-[background-color,border-color,color] duration-[180ms] ease-[cubic-bezier(0.23,1,0.32,1)]"
+                      aria-hidden="true"
+                    >
+                      <svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                        <path
+                          fill-rule="evenodd"
+                          d="M16.704 5.29a1 1 0 010 1.414l-7.25 7.25a1 1 0 01-1.414 0l-3.25-3.25a1 1 0 111.414-1.414l2.543 2.543 6.543-6.543a1 1 0 011.414 0z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Botón principal bloqueado hasta elegir barbero -->
+        <a
+          id="booking-confirm-btn"
+          aria-disabled="true"
+          data-i18n="bookingPage.continueBtn"
+          class="mt-12 sm:mt-14 w-full inline-flex items-center justify-center rounded-full bg-white/[0.06] text-white/30 border border-white/[0.08] h-12 sm:h-13 px-6 font-subtitle text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.08em] transition-[transform,background-color,color,border-color] duration-[160ms] ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] pointer-events-none cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8DCC4]"
+        >
+          Continúa con tu reserva
+        </a>
+
+        <div class="mt-6 text-center">
+          <AppDownloadButton />
+        </div>
+      </div>
+
+      <!-- Volver atrás con memoria, bien separado abajo antes del footer -->
+      <div class="mt-auto pt-16 sm:pt-20 text-center">
+        <BackButton fallbackHref="/#reserva-tu-cita" />
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-barber-card]"));
+    const confirmBtn = document.getElementById("booking-confirm-btn") as HTMLAnchorElement | null;
+
+    function selectBarber(selectedCard: HTMLButtonElement) {
+      const barberId = selectedCard.dataset.barberId || "";
+
+      cards.forEach((card) => {
+        const isSelected = card === selectedCard;
+        card.setAttribute("aria-checked", String(isSelected));
+
+        card.classList.toggle("bg-[#11241C]", isSelected);
+        card.classList.toggle("ring-1", isSelected);
+        card.classList.toggle("ring-inset", isSelected);
+        card.classList.toggle("ring-[#E8DCC4]/22", isSelected);
+        card.classList.toggle("shadow-[0_10px_28px_-10px_rgba(0,0,0,0.65)]", isSelected);
+
+        const monogram = card.querySelector("[data-barber-monogram]");
+        if (monogram) {
+          monogram.classList.toggle("bg-[#193429]", isSelected);
+          monogram.classList.toggle("ring-[#DF6B3B]/70", isSelected);
+          monogram.classList.toggle("text-[#FAF8F5]", isSelected);
+          monogram.classList.toggle("bg-[#111E19]", !isSelected);
+          monogram.classList.toggle("ring-white/[0.1]", !isSelected);
+          monogram.classList.toggle("text-[#E8DCC4]", !isSelected);
+        }
+
+        const indicator = card.querySelector("[data-barber-indicator]");
+        if (indicator) {
+          indicator.classList.toggle("bg-[#DF6B3B]", isSelected);
+          indicator.classList.toggle("border-[#DF6B3B]", isSelected);
+          indicator.classList.toggle("text-white", isSelected);
+          indicator.classList.toggle("border-white/25", !isSelected);
+          indicator.classList.toggle("text-transparent", !isSelected);
+        }
+      });
+
+      if (confirmBtn && barberId) {
+        confirmBtn.setAttribute("href", `/reservar/confirmar?barbero=${encodeURIComponent(barberId)}`);
+        confirmBtn.setAttribute("aria-disabled", "false");
+        confirmBtn.classList.remove(
+          "bg-white/[0.06]",
+          "text-white/30",
+          "border-white/[0.08]",
+          "pointer-events-none",
+          "cursor-not-allowed"
+        );
+        confirmBtn.classList.add(
+          "bg-white",
+          "text-[#DF6B3B]",
+          "hover:bg-[#FAF8F5]",
+          "hover:text-[#C85528]",
+          "border-white",
+          "cursor-pointer"
+        );
+      }
+    }
+
+    cards.forEach((card, index) => {
+      card.addEventListener("click", () => selectBarber(card));
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+          event.preventDefault();
+          const next = cards[(index + 1) % cards.length];
+          next.focus();
+          selectBarber(next);
+        } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+          event.preventDefault();
+          const prev = cards[(index - 1 + cards.length) % cards.length];
+          prev.focus();
+          selectBarber(prev);
+        }
+      });
+    });
+
+    confirmBtn?.addEventListener("click", (event) => {
+      if (confirmBtn.getAttribute("aria-disabled") === "true" || !confirmBtn.getAttribute("href")) {
+        event.preventDefault();
+      }
+    });
+  </script>
+</BaseLayout>

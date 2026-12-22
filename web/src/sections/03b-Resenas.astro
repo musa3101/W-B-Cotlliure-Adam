@@ -1,0 +1,166 @@
+---
+import { BUSINESS, REVIEWS } from '../data/business';
+
+function getInitials(name: string) {
+  return name
+    .split(' ')
+    .filter(Boolean)
+    .map((p) => p[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+}
+---
+
+<section
+  id="opiniones"
+  class="min-h-[100lvh] flex flex-col justify-center bg-[#0A0A0A] py-28 sm:py-32 lg:py-36 px-0 overflow-hidden"
+>
+  <div class="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-12 sm:gap-16 text-center">
+    <!-- Centered Header + Large Subtle Animated 4,8 Rating -->
+    <header class="flex flex-col items-center gap-4 px-5 sm:px-8">
+      <p data-i18n="reviews.eyebrow" class="font-subtitle text-[12px] font-semibold uppercase tracking-[0.22em] text-[#DF6B3B]">
+        RESEÑAS DE GOOGLE
+      </p>
+      <h2 data-i18n="reviews.title" class="max-w-[720px] font-display uppercase text-white">
+        Qué opinan nuestros clientes
+      </h2>
+
+      <!-- Animated Real Rating Counter (4,8 · 81 reseñas) -->
+      <div
+        id="rating-counter-box"
+        class="mt-2 inline-flex items-center gap-4 sm:gap-5 rounded-2xl bg-[#111111] border border-white/[0.09] px-6 py-3.5"
+      >
+        <span
+          id="rating-score-num"
+          data-target={BUSINESS.rating.numericScore}
+          class="font-display font-extrabold text-4xl sm:text-5xl leading-none tracking-[-0.02em] text-white tabular-nums"
+        >
+          {BUSINESS.rating.score}
+        </span>
+        <div class="text-start">
+          <div class="flex items-center gap-0.5 text-[14px] sm:text-[15px] text-[#DF6B3B]" aria-label="4,8 de 5 estrellas" data-i18n-attr="aria-label:reviews.starsAria">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="mt-0.5 text-[12px] text-[#A3A3A3]">
+            <span id="rating-count-num" data-target={BUSINESS.rating.count} class="font-medium text-white tabular-nums">
+              {BUSINESS.rating.count}
+            </span>{' '}
+            <span data-i18n="reviews.countSuffix">reseñas en {BUSINESS.rating.source}</span>
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Infinite Marquee Track with Real Google Reviews -->
+    <div class="relative flex w-full flex-col items-center justify-center overflow-hidden" dir="ltr">
+      <div class="group flex overflow-hidden p-2 [--gap:1rem] [gap:var(--gap)] flex-row [--duration:52s] w-full">
+        {[0, 1].map((trackIndex) => (
+          <div
+            aria-hidden={trackIndex === 1 ? 'true' : undefined}
+            class="flex shrink-0 justify-around [gap:var(--gap)] animate-marquee flex-row group-hover:[animation-play-state:paused] group-active:[animation-play-state:paused]"
+          >
+            {REVIEWS.map((review, reviewIdx) => (
+              <article dir="auto" class="flex flex-col justify-between rounded-xl border border-white/[0.06] border-t-white/[0.14] bg-gradient-to-b from-white/[0.06] to-white/[0.015] p-5 sm:p-6 text-start w-[290px] sm:w-[330px] lg:w-[360px] shrink-0 transition-colors duration-300 hover:from-white/[0.09] hover:to-white/[0.025]">
+                <div>
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#14362B] border border-[#E8DCC4]/20 font-subtitle text-[11px] font-semibold text-[#E8DCC4]"
+                      aria-hidden="true"
+                    >
+                      {getInitials(review.author)}
+                    </div>
+                    <div class="flex flex-col items-start min-w-0">
+                      <p class="font-subtitle text-[14px] font-semibold leading-snug text-white truncate max-w-[200px]">
+                        {review.author}
+                      </p>
+                      <p data-i18n={`reviews.item${reviewIdx}.date`} class="text-[11px] text-[#8E8E8E]">
+                        {review.date}
+                      </p>
+                    </div>
+                  </div>
+
+                  <p class="mt-4 text-[14px] leading-[1.6] text-[#D4D4D4]">
+                    “<span data-i18n={`reviews.item${reviewIdx}.text`}>{review.text}</span>”
+                  </p>
+
+                  {review.translation && (
+                    <p class="mt-2.5 text-[12px] italic leading-[1.5] text-[#9A9A9A]">
+                      (<span data-i18n={`reviews.item${reviewIdx}.translation`}>{review.translation}</span>)
+                    </p>
+                  )}
+                </div>
+
+                <div class="mt-5 flex items-center gap-0.5 text-[12px]" aria-label={`${review.rating} de 5 estrellas`}>
+                  {Array.from({ length: 5 }).map((_, starIdx) => (
+                    <span class={starIdx < review.rating ? 'text-[#DF6B3B]' : 'text-white/20'}>★</span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <!-- Edge Fade Masks matching #0A0A0A -->
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-1/4 bg-gradient-to-r from-[#0A0A0A] to-transparent"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-1/4 bg-gradient-to-l from-[#0A0A0A] to-transparent"></div>
+    </div>
+
+    <!-- Mini botón responsive hacia reseñas reales en Google Maps -->
+    <div class="px-5">
+      <a
+        href={BUSINESS.reviewsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-secondary"
+      >
+        <span class="sm:hidden" data-i18n="reviews.ctaMobile">Más reseñas</span>
+        <span class="hidden sm:inline" data-i18n="reviews.ctaDesktop">Leer más reseñas</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const box = document.getElementById('rating-counter-box');
+  const scoreEl = document.getElementById('rating-score-num');
+  const countEl = document.getElementById('rating-count-num');
+  const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
+
+  if (box && scoreEl && countEl && !prefersReduced) {
+    const targetScore = parseFloat(scoreEl.dataset.target || '4.8');
+    const targetCount = parseInt(countEl.dataset.target || '81', 10);
+    let animated = false;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting || animated) return;
+        animated = true;
+        observer.disconnect();
+
+        const duration = 1200;
+        const start = performance.now();
+
+        const tick = (now: number) => {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          scoreEl.textContent = (targetScore * eased).toFixed(1).replace('.', ',');
+          countEl.textContent = String(Math.round(targetCount * eased));
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          } else {
+            scoreEl.textContent = targetScore.toFixed(1).replace('.', ',');
+            countEl.textContent = String(targetCount);
+          }
+        };
+
+        requestAnimationFrame(tick);
+      },
+      { threshold: 0.35 },
+    );
+
+    observer.observe(box);
+  }
+</script>

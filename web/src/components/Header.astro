@@ -1,0 +1,497 @@
+---
+import { BUSINESS } from '../data/business';
+
+interface Props {
+  transparent?: boolean;
+}
+
+const { transparent = false } = Astro.props;
+
+const navLinks = [
+  { key: 'nav.home', label: 'Inicio', href: '/#inicio' },
+  { key: 'nav.studio', label: 'El Estudio', href: '/#el-estudio' },
+  { key: 'nav.work', label: 'Nuestro Trabajo', href: '/#nuestro-trabajo' },
+  { key: 'nav.contact', label: 'Contacto', href: '/#reserva-tu-cita' },
+  { key: 'nav.visit', label: 'Visítanos', href: '/#visitanos' },
+];
+---
+
+<div id="site-nav-root">
+  <header
+    id="site-header"
+    data-transparent={transparent ? 'true' : 'false'}
+    class:list={[
+      'w-full z-[70] transition-all duration-300',
+      transparent
+        ? 'fixed top-0 left-0 right-0 bg-transparent border-b border-transparent'
+        : 'sticky top-0 bg-[#050C09]/95 backdrop-blur-xl border-b border-[#E8DCC4]/10 shadow-[0_8px_30px_rgba(0,0,0,0.55)]',
+    ]}
+  >
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo (Isotipo CA Oscuro más grande + título COTLLIURE ADAM) -->
+      <a
+        href="/"
+        class="inline-flex items-center gap-2.5 sm:gap-3 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DF6B3B] rounded-sm"
+        aria-label="Cotlliure Adam — Inicio"
+        data-i18n-attr="aria-label:nav.ariaBrand"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="120 76 268 340"
+          class="h-12 w-auto shrink-0"
+          role="img"
+          aria-hidden="true"
+        >
+          <path fill="#E8DCC4" d="M 326 152 C 305 130, 275 122, 244 126 C 175 135, 134 195, 136 266 C 138 308, 155 344, 183 367 L 204 342 C 182 323, 170 294, 169 262 C 168 205, 198 158, 248 151 C 276 147, 300 158, 316 184 L 334 176 L 334 134 L 326 152 Z"/>
+          <path fill="#E8DCC4" d="M 225 362 C 256 376, 294 371, 322 346 L 334 358 C 300 390, 252 396, 212 379 Z"/>
+          <path fill="#DF6B3B" fill-rule="evenodd" d="M 264 156 L 170 364 C 165 374, 171 384, 183 386 L 204 388 L 284 186 Z M 244 216 L 194 334 L 202 337 L 252 219 Z"/>
+          <rect x="218" y="294" width="114" height="22" rx="3" fill="#DF6B3B"/>
+          <path fill="#DF6B3B" fill-rule="evenodd" d="M 276 144 C 288 122, 298 104, 304 92 C 309 83, 319 86, 316 97 C 312 111, 304 128, 294 146 C 318 176, 354 268, 372 374 C 375 391, 364 405, 349 406 C 334 407, 323 395, 319 376 C 306 314, 282 224, 260 176 C 254 162, 260 150, 276 144 Z M 273 162 A 7 7 0 1 0 287 162 A 7 7 0 1 0 273 162 Z M 339 379 A 6 6 0 1 0 351 379 A 6 6 0 1 0 339 379 Z"/>
+        </svg>
+        <span
+          dir="ltr"
+          class="text-[15px] sm:text-[17px] font-bold uppercase tracking-[0.12em] text-[#FAF8F5] leading-none whitespace-nowrap"
+          style="font-family: 'Playfair Display', Georgia, serif;"
+        >
+          COTLLIURE ADAM
+        </span>
+      </a>
+
+      <!-- Desktop Navigation (lg+ only) -->
+      <nav aria-label="Navegación principal" data-i18n-attr="aria-label:nav.ariaMain" class="hidden lg:flex items-center gap-7">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            data-desktop-link
+            data-i18n={link.key}
+            class="font-subtitle text-[12px] font-medium uppercase tracking-[0.08em] text-[#FAF8F5]/80 hover:text-white transition-colors whitespace-nowrap"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Desktop Language Selector + CTA + Mobile/Tablet Immersive Hamburger Toggle (< lg) -->
+      <div class="flex items-center gap-3">
+        <div
+          class="hidden lg:flex items-center gap-2 font-subtitle text-[11px] font-semibold uppercase tracking-[0.16em] mr-1"
+          role="group"
+          aria-label="Seleccionar idioma"
+          data-i18n-attr="aria-label:nav.ariaLang"
+        >
+          <button type="button" data-lang-btn="es" class="lang-btn is-active cursor-pointer">ES</button>
+          <span class="text-[#E8DCC4]/25" aria-hidden="true">·</span>
+          <button type="button" data-lang-btn="en" class="lang-btn cursor-pointer">EN</button>
+          <span class="text-[#E8DCC4]/25" aria-hidden="true">·</span>
+          <button type="button" data-lang-btn="ar" class="lang-btn cursor-pointer">AR</button>
+        </div>
+
+        <a
+          href="/reservar"
+          data-i18n="nav.book"
+          class="hidden lg:inline-flex btn-primary-sm"
+        >
+          Reservar cita
+        </a>
+
+        <!-- 3-Bar Morphing Hamburger / X Button (Mobile & Tablet only, Terracotta #DF6B3B) -->
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          class="lg:hidden relative z-[75] flex size-10 sm:size-11 cursor-pointer flex-col items-center justify-center gap-[6px] p-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DF6B3B] rounded-sm"
+          aria-label="Abrir menú de navegación"
+          data-i18n-attr="aria-label:nav.ariaMenuOpen"
+          aria-expanded="false"
+          aria-controls="immersive-mobile-nav"
+        >
+          <span
+            id="bar-top"
+            class="block h-[2px] w-full rounded-full bg-[#DF6B3B] transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none"
+          ></span>
+          <span
+            id="bar-mid"
+            class="block h-[2px] w-full rounded-full bg-[#DF6B3B] transition-all duration-400 ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none"
+          ></span>
+          <span
+            id="bar-bot"
+            class="block h-[2px] w-full rounded-full bg-[#DF6B3B] transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none"
+          ></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Immersive Full-Screen Mobile & Tablet Nav (< lg only, deep forest night gradient #081712 -> #040A08, full physical screen, left-to-right wipe) -->
+  <nav
+    id="immersive-mobile-nav"
+    class="lg:hidden fixed inset-0 w-full z-[60] overflow-y-auto overscroll-none bg-gradient-to-b from-[#081712] via-[#06110D] to-[#040A08] text-[#E8DCC4] pointer-events-none"
+    style="clip-path: polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%);"
+    aria-hidden="true"
+    aria-label="Menú móvil y tablet"
+    data-i18n-attr="aria-label:nav.ariaMobile"
+    role="navigation"
+  >
+    <div
+      id="immersive-nav-inner"
+      class="flex min-h-full w-full flex-col justify-between px-7 sm:px-12 pt-24 pb-[max(2.25rem,env(safe-area-inset-bottom))]"
+    >
+      <!-- Top Spacer (clean, no studio title) -->
+      <div class="h-2" aria-hidden="true"></div>
+
+      <!-- Center Main 5 Sections (Official Syne Display font + Logo 'C' cream #E8DCC4) -->
+      <div class="flex flex-col gap-5 sm:gap-6 my-auto">
+        {navLinks.map((link) => (
+          <div data-nav-item style="opacity: 0;">
+            <a
+              href={link.href}
+              data-mobile-link
+              data-i18n={link.key}
+              tabindex="-1"
+              class="inline-block whitespace-nowrap font-display uppercase font-semibold text-[1.45rem] sm:text-[2rem] leading-[1.15] tracking-[0.04em] text-[#E8DCC4] hover:text-[#DF6B3B] active:text-[#DF6B3B] focus-visible:text-[#DF6B3B] transition-colors no-underline"
+            >
+              {link.label}
+            </a>
+          </div>
+        ))}
+      </div>
+
+      <!-- Bottom Bar: Instagram Icon + Language Selector Preview (ES / EN / AR) -->
+      <div
+        id="immersive-social"
+        class="flex flex-col items-center gap-4 border-t border-[#E8DCC4]/12 pt-5"
+        style="opacity: 0;"
+      >
+        <a
+          href={BUSINESS.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabindex="-1"
+          data-mobile-link
+          aria-label={`Instagram ${BUSINESS.instagramHandle}`}
+          class="inline-flex items-center justify-center p-2 text-[#E8DCC4]/85 hover:text-[#DF6B3B] transition-colors"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="h-6 w-6"
+            aria-hidden="true"
+          >
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+          </svg>
+        </a>
+
+        <!-- Selector de idioma activo (ES · EN · AR) -->
+        <div
+          class="flex items-center justify-center gap-4 font-subtitle text-[11px] font-semibold uppercase tracking-[0.22em]"
+          role="group"
+          aria-label="Seleccionar idioma"
+          data-i18n-attr="aria-label:nav.ariaLang"
+        >
+          <button type="button" data-lang-btn="es" data-mobile-focusable tabindex="-1" class="lang-btn is-active cursor-pointer">ES</button>
+          <span class="text-[#E8DCC4]/25" aria-hidden="true">·</span>
+          <button type="button" data-lang-btn="en" data-mobile-focusable tabindex="-1" class="lang-btn cursor-pointer">EN</button>
+          <span class="text-[#E8DCC4]/25" aria-hidden="true">·</span>
+          <button type="button" data-lang-btn="ar" data-mobile-focusable tabindex="-1" class="lang-btn cursor-pointer">AR</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<style>
+  .lang-btn {
+    color: rgb(232 220 196 / 0.55);
+    padding-bottom: 0.125rem;
+    border-bottom: 1px solid transparent;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .lang-btn:hover {
+    color: #E8DCC4;
+  }
+  .lang-btn.is-active {
+    color: #E8DCC4;
+    border-bottom-color: #DF6B3B;
+  }
+</style>
+
+<script>
+  type GsapInstance = (typeof import('gsap'))['default'];
+  let gsapInstance: GsapInstance | null = null;
+  async function getGsap() {
+    if (!gsapInstance) {
+      const mod = await import('gsap');
+      gsapInstance = mod.default;
+    }
+    return gsapInstance;
+  }
+
+  const header = document.getElementById('site-header');
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const overlay = document.getElementById('immersive-mobile-nav');
+  const inner = document.getElementById('immersive-nav-inner');
+  const socialEl = document.getElementById('immersive-social');
+  const navItems = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-item]'));
+  const mobileLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-mobile-link]'));
+  const mobileFocusables = Array.from(document.querySelectorAll<HTMLElement>('[data-mobile-link], [data-mobile-focusable]'));
+  const barTop = document.getElementById('bar-top');
+  const barMid = document.getElementById('bar-mid');
+  const barBot = document.getElementById('bar-bot');
+
+  const isTransparentMode = header?.dataset.transparent === 'true';
+  const solidClasses = [
+    'bg-[#050C09]/95',
+    'backdrop-blur-xl',
+    'border-[#E8DCC4]/10',
+    'shadow-[0_8px_30px_rgba(0,0,0,0.55)]',
+  ];
+  const transparentClasses = ['bg-transparent', 'border-transparent'];
+
+  const CLIP_LEFT_CLOSED = 'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)';
+  const CLIP_OPEN = 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)';
+
+  let isOpen = false;
+  let isAnimating = false;
+  let savedScrollY = 0;
+  let activeTimeline: { kill: () => void } | null = null;
+  let cachedThreshold = 320;
+  let headerScrollRaf = 0;
+
+  const isReducedMotion = () =>
+    window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
+
+  function computeThreshold() {
+    const heroEl = document.getElementById('inicio');
+    cachedThreshold = heroEl ? Math.max(heroEl.offsetHeight - 100, 320) : window.innerHeight * 0.72;
+  }
+
+  function lockBackgroundScroll() {
+    savedScrollY = window.scrollY || window.pageYOffset || 0;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${savedScrollY}px`;
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function unlockBackgroundScroll(restorePosition = true) {
+    document.documentElement.style.overflow = '';
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    document.body.style.overflow = '';
+    if (restorePosition) {
+      window.scrollTo({ top: savedScrollY, behavior: 'instant' as ScrollBehavior });
+    }
+  }
+
+  function applyHeaderState() {
+    if (!header || !isTransparentMode) return;
+    const currentY = isOpen ? savedScrollY : window.scrollY;
+    const showSolid = !isOpen && currentY >= cachedThreshold;
+
+    if (showSolid) {
+      header.classList.remove(...transparentClasses);
+      header.classList.add(...solidClasses);
+    } else {
+      header.classList.remove(...solidClasses);
+      header.classList.add(...transparentClasses);
+    }
+  }
+
+  function updateHamburgerVisual(open: boolean) {
+    if (!barTop || !barMid || !barBot) return;
+    barTop.classList.toggle('translate-y-[8px]', open);
+    barTop.classList.toggle('rotate-45', open);
+    barMid.classList.toggle('scale-x-0', open);
+    barMid.classList.toggle('opacity-0', open);
+    barBot.classList.toggle('-translate-y-[8px]', open);
+    barBot.classList.toggle('-rotate-45', open);
+  }
+
+  function setFocusable(enabled: boolean) {
+    const val = enabled ? '0' : '-1';
+    mobileFocusables.forEach((el) => el.setAttribute('tabindex', val));
+    socialEl?.setAttribute('tabindex', val);
+  }
+
+  async function openMenu() {
+    if (!overlay || !inner || isAnimating) return;
+    isOpen = true;
+    isAnimating = true;
+    activeTimeline?.kill();
+
+    lockBackgroundScroll();
+    overlay.classList.remove('pointer-events-none');
+    overlay.classList.add('pointer-events-auto');
+    overlay.setAttribute('aria-hidden', 'false');
+    toggleBtn?.setAttribute('aria-expanded', 'true');
+    toggleBtn?.setAttribute('aria-label', 'Cerrar menú de navegación');
+    toggleBtn?.setAttribute('data-i18n-attr', 'aria-label:nav.ariaMenuClose');
+    setFocusable(true);
+    updateHamburgerVisual(true);
+    applyHeaderState();
+
+    const gsap = await getGsap();
+    gsap.killTweensOf([overlay, inner, socialEl, ...navItems]);
+
+    if (isReducedMotion()) {
+      gsap.set(overlay, { clipPath: CLIP_OPEN, autoAlpha: 0 });
+      gsap.set([inner, socialEl, ...navItems], { opacity: 1, y: 0, scale: 1 });
+      activeTimeline = gsap.to(overlay, {
+        autoAlpha: 1,
+        duration: 0.2,
+        ease: 'power2.out',
+        onComplete: () => {
+          isAnimating = false;
+        },
+      });
+      return;
+    }
+
+    gsap.set(overlay, { clipPath: CLIP_LEFT_CLOSED, autoAlpha: 1 });
+    gsap.set(inner, { opacity: 1, scale: 1 });
+    gsap.set(navItems, { y: 20, opacity: 0 });
+    gsap.set(socialEl, { y: 12, opacity: 0 });
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        isAnimating = false;
+      },
+    });
+    activeTimeline = tl;
+
+    tl.to(overlay, {
+      clipPath: CLIP_OPEN,
+      duration: 0.75,
+      ease: 'power4.inOut',
+    })
+      .to(navItems, { y: 0, opacity: 1, duration: 0.45, stagger: 0.05, ease: 'power2.out' }, '-=0.35')
+      .to(socialEl, { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' }, '-=0.25');
+  }
+
+  async function closeMenu(targetHash?: string) {
+    if (!overlay || !inner || isAnimating) return;
+    isOpen = false;
+    isAnimating = true;
+    activeTimeline?.kill();
+
+    overlay.setAttribute('aria-hidden', 'true');
+    toggleBtn?.setAttribute('aria-expanded', 'false');
+    toggleBtn?.setAttribute('aria-label', 'Abrir menú de navegación');
+    toggleBtn?.setAttribute('data-i18n-attr', 'aria-label:nav.ariaMenuOpen');
+    setFocusable(false);
+    updateHamburgerVisual(false);
+
+    const finishClose = () => {
+      overlay.classList.remove('pointer-events-auto');
+      overlay.classList.add('pointer-events-none');
+      unlockBackgroundScroll(!targetHash);
+      isAnimating = false;
+      applyHeaderState();
+
+      if (targetHash) {
+        const target = document.querySelector(targetHash);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    };
+
+    const gsap = await getGsap();
+
+    if (isReducedMotion()) {
+      activeTimeline = gsap.to(overlay, {
+        autoAlpha: 0,
+        duration: 0.2,
+        ease: 'power2.out',
+        onComplete: () => {
+          gsap.set(overlay, { clipPath: CLIP_LEFT_CLOSED });
+          finishClose();
+        },
+      });
+      return;
+    }
+
+    const tl = gsap.timeline({ onComplete: finishClose });
+    activeTimeline = tl;
+
+    tl.to(inner, { scale: 0.96, opacity: 0.35, duration: 0.32, ease: 'power2.in' })
+      .to(overlay, { clipPath: CLIP_LEFT_CLOSED, duration: 0.6, ease: 'power4.inOut' }, '<');
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    if (isOpen) void closeMenu();
+    else void openMenu();
+  });
+
+  const desktopLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-desktop-link]'));
+  desktopLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href') || '';
+      if (href.startsWith('/#') && window.location.pathname === '/') {
+        const target = document.querySelector(href.slice(1));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  });
+
+  mobileLinks.forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (!isOpen) return;
+      const href = link.getAttribute('href') || '';
+      if (href.startsWith('/#') && window.location.pathname === '/') {
+        e.preventDefault();
+        void closeMenu(href.slice(1));
+      } else {
+        void closeMenu();
+      }
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen) {
+      void closeMenu();
+      toggleBtn?.focus();
+    }
+  });
+
+  if (isTransparentMode) {
+    computeThreshold();
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (headerScrollRaf) return;
+        headerScrollRaf = requestAnimationFrame(() => {
+          headerScrollRaf = 0;
+          applyHeaderState();
+        });
+      },
+      { passive: true },
+    );
+    window.addEventListener(
+      'resize',
+      () => {
+        computeThreshold();
+        applyHeaderState();
+      },
+      { passive: true },
+    );
+    applyHeaderState();
+  }
+</script>

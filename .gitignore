@@ -1,0 +1,24 @@
+# Dependencies & Build outputs
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+.astro/
+**/.astro/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Tooling & Caches
+.wrangler/
+**/.wrangler/
+.musa/
+.taste-skill/
+.DS_Store
+**/.DS_Store
+*.log
+
+# Local working references & drafts (kept locally, not pushed to GitHub)
+x/
