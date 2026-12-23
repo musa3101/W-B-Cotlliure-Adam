@@ -320,7 +320,7 @@ export const es: Dict = {
     'Estas condiciones se rigen por la legislación española, sometiéndose cualquier controversia a los juzgados y tribunales de Palma de Mallorca.',
   'legal.cookies.title': 'Política de Cookies',
   'legal.cookies.p0':
-    'El sitio web de <strong class="text-white">Peluquería Adam Cotlliure</strong> no utiliza cookies publicitarias, de perfilado ni herramientas de analítica de seguimiento (como Google Analytics o píxeles comerciales), por lo que no requiere un banner de consentimiento publicitario.',
+    'El sitio web de <strong class="text-white">Peluquería Adam Cotlliure</strong> no utiliza cookies publicitarias ni píxeles comerciales. Empleamos únicamente <strong class="text-white">Microsoft Clarity</strong> con fines de medición agregada y mejora de la experiencia de navegación en la web.',
   'legal.cookies.p1':
     'Únicamente se emplea almacenamiento técnico local en tu navegador (<code class="text-[#E8DCC4]">sessionStorage</code>) estrictamente necesario para recordar tu posición de desplazamiento al volver atrás entre páginas.',
   'legal.cookies.p2':
