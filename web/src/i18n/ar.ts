@@ -315,7 +315,7 @@ export const ar: Dict = {
     'تخضع هذه الشروط للقانون الإسباني، ويُحال أي نزاع إلى محاكم بالما دي مايوركا.',
   'legal.cookies.title': 'سياسة ملفات الارتباط',
   'legal.cookies.p0':
-    'لا يستخدم موقع <strong class="text-white">Peluquería Adam Cotlliure</strong> ملفات ارتباط إعلانية أو ملفات تتبّع أو أدوات تحليلات تسويقية (مثل Google Analytics أو بيكسلات الإعلانات)، ولذلك لا يتطلب شريط موافقة إعلانياً.',
+    'لا يستخدم موقع <strong class="text-white">Peluquería Adam Cotlliure</strong> ملفات ارتباط إعلانية أو بيكسلات تسويقية. نستخدم فقط خدمة <strong class="text-white">Microsoft Clarity</strong> لقياس الزيارات بشكل إجمالي وتحسين تجربة التصفح على الموقع.',
   'legal.cookies.p1':
     'يُستخدم فقط التخزين التقني المحلي في متصفحك (<code class="text-[#E8DCC4]">sessionStorage</code>) الضروري لتذكّر موضع التمرير عند الرجوع بين الصفحات.',
   'legal.cookies.p2':

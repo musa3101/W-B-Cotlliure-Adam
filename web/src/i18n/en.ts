@@ -320,7 +320,7 @@ export const en: Dict = {
     'These terms are governed by Spanish law, and any dispute shall be submitted to the courts of Palma de Mallorca.',
   'legal.cookies.title': 'Cookie Policy',
   'legal.cookies.p0':
-    'The <strong class="text-white">Peluquería Adam Cotlliure</strong> website does not use advertising cookies, profiling cookies, or tracking analytics tools (such as Google Analytics or marketing pixels), and therefore does not require a marketing cookie consent banner.',
+    'The <strong class="text-white">Peluquería Adam Cotlliure</strong> website does not use advertising cookies or marketing pixels. We use only <strong class="text-white">Microsoft Clarity</strong> for aggregate traffic measurement and improving the browsing experience.',
   'legal.cookies.p1':
     'Only strictly necessary local technical storage (<code class="text-[#E8DCC4]">sessionStorage</code>) is used in your browser to remember your scroll position when navigating back between pages.',
   'legal.cookies.p2':
