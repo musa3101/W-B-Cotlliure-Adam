@@ -25,7 +25,7 @@ const barbers = BUSINESS.barbers.filter(
           <h1 data-whisper class="font-display uppercase text-[#FAF8F5]" data-i18n-html="bookingPage.titleHtml">
             Reserva tu cita
             <span class="mt-1.5 flex items-center gap-2.5 text-[#E8DCC4]">
-              <span class="h-2 w-2 rounded-full bg-[#DF6B3B] shrink-0" aria-hidden="true"></span>
+              <span class="h-2 w-2 rounded-full bg-[#D4A024] shrink-0" aria-hidden="true"></span>
               <span>online</span>
             </span>
           </h1>
@@ -134,7 +134,7 @@ const barbers = BUSINESS.barbers.filter(
         const monogram = card.querySelector("[data-barber-monogram]");
         if (monogram) {
           monogram.classList.toggle("bg-[#193429]", isSelected);
-          monogram.classList.toggle("ring-[#DF6B3B]/70", isSelected);
+          monogram.classList.toggle("ring-[#D4A024]/70", isSelected);
           monogram.classList.toggle("text-[#FAF8F5]", isSelected);
           monogram.classList.toggle("bg-[#111E19]", !isSelected);
           monogram.classList.toggle("ring-white/[0.1]", !isSelected);
@@ -143,8 +143,8 @@ const barbers = BUSINESS.barbers.filter(
 
         const indicator = card.querySelector("[data-barber-indicator]");
         if (indicator) {
-          indicator.classList.toggle("bg-[#DF6B3B]", isSelected);
-          indicator.classList.toggle("border-[#DF6B3B]", isSelected);
+          indicator.classList.toggle("bg-[#D4A024]", isSelected);
+          indicator.classList.toggle("border-[#D4A024]", isSelected);
           indicator.classList.toggle("text-white", isSelected);
           indicator.classList.toggle("border-white/25", !isSelected);
           indicator.classList.toggle("text-transparent", !isSelected);
@@ -163,9 +163,9 @@ const barbers = BUSINESS.barbers.filter(
         );
         confirmBtn.classList.add(
           "bg-white",
-          "text-[#DF6B3B]",
+          "text-[#8A620D]",
           "hover:bg-[#FAF8F5]",
-          "hover:text-[#C85528]",
+          "hover:text-[#6F4E08]",
           "border-white",
           "cursor-pointer"
         );

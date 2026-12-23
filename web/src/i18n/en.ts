@@ -266,7 +266,7 @@ export const en: Dict = {
 
   // 15. Booking Page
   'bookingPage.titleHtml':
-    'Book your cut<span class="mt-1.5 flex items-center gap-2.5 text-[#E8DCC4]"><span class="h-2 w-2 rounded-full bg-[#DF6B3B] shrink-0" aria-hidden="true"></span><span>online</span></span>',
+    'Book your cut<span class="mt-1.5 flex items-center gap-2.5 text-[#E8DCC4]"><span class="h-2 w-2 rounded-full bg-[#D4A024] shrink-0" aria-hidden="true"></span><span>online</span></span>',
   'bookingPage.chooseBarber': 'Choose your barber',
   'bookingPage.brahim.specialty': 'Skin fades, classic cuts & beard styling',
   'bookingPage.youness.specialty': "Men's & kids' cuts and traditional shave",
