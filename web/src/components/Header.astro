@@ -28,26 +28,21 @@ const navLinks = [
     ]}
   >
     <div class="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-4">
-      <!-- Brand Logo (Isotipo CA Oscuro más grande + título COTLLIURE ADAM) -->
+      <!-- Brand Logo (Nuevo Símbolo CA Corona+Tijera + título COTLLIURE ADAM) -->
       <a
         href="/"
-        class="inline-flex items-center gap-2.5 sm:gap-3 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DF6B3B] rounded-sm"
+        class="inline-flex items-center gap-2.5 sm:gap-3 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A024] rounded-sm"
         aria-label="Cotlliure Adam — Inicio"
         data-i18n-attr="aria-label:nav.ariaBrand"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="120 76 268 340"
-          class="h-12 w-auto shrink-0"
-          role="img"
-          aria-hidden="true"
-        >
-          <path fill="#E8DCC4" d="M 326 152 C 305 130, 275 122, 244 126 C 175 135, 134 195, 136 266 C 138 308, 155 344, 183 367 L 204 342 C 182 323, 170 294, 169 262 C 168 205, 198 158, 248 151 C 276 147, 300 158, 316 184 L 334 176 L 334 134 L 326 152 Z"/>
-          <path fill="#E8DCC4" d="M 225 362 C 256 376, 294 371, 322 346 L 334 358 C 300 390, 252 396, 212 379 Z"/>
-          <path fill="#DF6B3B" fill-rule="evenodd" d="M 264 156 L 170 364 C 165 374, 171 384, 183 386 L 204 388 L 284 186 Z M 244 216 L 194 334 L 202 337 L 252 219 Z"/>
-          <rect x="218" y="294" width="114" height="22" rx="3" fill="#DF6B3B"/>
-          <path fill="#DF6B3B" fill-rule="evenodd" d="M 276 144 C 288 122, 298 104, 304 92 C 309 83, 319 86, 316 97 C 312 111, 304 128, 294 146 C 318 176, 354 268, 372 374 C 375 391, 364 405, 349 406 C 334 407, 323 395, 319 376 C 306 314, 282 224, 260 176 C 254 162, 260 150, 276 144 Z M 273 162 A 7 7 0 1 0 287 162 A 7 7 0 1 0 273 162 Z M 339 379 A 6 6 0 1 0 351 379 A 6 6 0 1 0 339 379 Z"/>
-        </svg>
+        <img
+          src="/logos/Simbolo_CA_I.webp"
+          alt=""
+          width="48"
+          height="47"
+          decoding="async"
+          class="h-11 sm:h-12 w-auto shrink-0 object-contain"
+        />
         <span
           dir="ltr"
           class="text-[15px] sm:text-[17px] font-bold uppercase tracking-[0.12em] text-[#FAF8F5] leading-none whitespace-nowrap"
@@ -94,11 +89,11 @@ const navLinks = [
           Reservar cita
         </a>
 
-        <!-- 3-Bar Morphing Hamburger / X Button (Mobile & Tablet only, Terracotta #DF6B3B) -->
+        <!-- 3-Bar Morphing Hamburger / X Button (Mobile & Tablet only, Terracotta #D4A024) -->
         <button
           type="button"
           id="mobile-menu-toggle"
-          class="lg:hidden relative z-[75] flex size-10 sm:size-11 cursor-pointer flex-col items-center justify-center gap-[6px] p-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DF6B3B] rounded-sm"
+          class="lg:hidden relative z-[75] flex size-10 sm:size-11 cursor-pointer flex-col items-center justify-center gap-[6px] p-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4A024] rounded-sm"
           aria-label="Abrir menú de navegación"
           data-i18n-attr="aria-label:nav.ariaMenuOpen"
           aria-expanded="false"
@@ -106,15 +101,15 @@ const navLinks = [
         >
           <span
             id="bar-top"
-            class="block h-[2px] w-full rounded-full bg-[#DF6B3B] transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none"
+            class="block h-[2px] w-full rounded-full bg-[#D4A024] transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none"
           ></span>
           <span
             id="bar-mid"
-            class="block h-[2px] w-full rounded-full bg-[#DF6B3B] transition-all duration-400 ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none"
+            class="block h-[2px] w-full rounded-full bg-[#D4A024] transition-all duration-400 ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none"
           ></span>
           <span
             id="bar-bot"
-            class="block h-[2px] w-full rounded-full bg-[#DF6B3B] transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none"
+            class="block h-[2px] w-full rounded-full bg-[#D4A024] transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none"
           ></span>
         </button>
       </div>
@@ -147,7 +142,7 @@ const navLinks = [
               data-mobile-link
               data-i18n={link.key}
               tabindex="-1"
-              class="inline-block whitespace-nowrap font-display uppercase font-semibold text-[1.45rem] sm:text-[2rem] leading-[1.15] tracking-[0.04em] text-[#E8DCC4] hover:text-[#DF6B3B] active:text-[#DF6B3B] focus-visible:text-[#DF6B3B] transition-colors no-underline"
+              class="inline-block whitespace-nowrap font-display uppercase font-semibold text-[1.45rem] sm:text-[2rem] leading-[1.15] tracking-[0.04em] text-[#E8DCC4] hover:text-[#D4A024] active:text-[#D4A024] focus-visible:text-[#D4A024] transition-colors no-underline"
             >
               {link.label}
             </a>
@@ -168,7 +163,7 @@ const navLinks = [
           tabindex="-1"
           data-mobile-link
           aria-label={`Instagram ${BUSINESS.instagramHandle}`}
-          class="inline-flex items-center justify-center p-2 text-[#E8DCC4]/85 hover:text-[#DF6B3B] transition-colors"
+          class="inline-flex items-center justify-center p-2 text-[#E8DCC4]/85 hover:text-[#D4A024] transition-colors"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -219,7 +214,7 @@ const navLinks = [
   }
   .lang-btn.is-active {
     color: #E8DCC4;
-    border-bottom-color: #DF6B3B;
+    border-bottom-color: #D4A024;
   }
 </style>
 

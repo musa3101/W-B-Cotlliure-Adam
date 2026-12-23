@@ -261,7 +261,7 @@ export const ar: Dict = {
 
   // 15. Booking Page
   'bookingPage.titleHtml':
-    'احجز موعدك<span class="mt-1.5 flex items-center gap-2.5 text-[#E8DCC4]"><span class="h-2 w-2 rounded-full bg-[#DF6B3B] shrink-0" aria-hidden="true"></span><span>أونلاين</span></span>',
+    'احجز موعدك<span class="mt-1.5 flex items-center gap-2.5 text-[#E8DCC4]"><span class="h-2 w-2 rounded-full bg-[#D4A024] shrink-0" aria-hidden="true"></span><span>أونلاين</span></span>',
   'bookingPage.chooseBarber': 'اختر حلاقك',
   'bookingPage.brahim.specialty': 'تدريج، قصات كلاسيكية وتنسيق اللحية',
   'bookingPage.youness.specialty': 'قصات رجال وأطفال وحلاقة تقليدية',

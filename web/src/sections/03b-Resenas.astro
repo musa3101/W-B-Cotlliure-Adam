@@ -19,7 +19,7 @@ function getInitials(name: string) {
   <div class="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-12 sm:gap-16 text-center">
     <!-- Centered Header + Large Subtle Animated 4,8 Rating -->
     <header class="flex flex-col items-center gap-4 px-5 sm:px-8">
-      <p data-i18n="reviews.eyebrow" class="font-subtitle text-[12px] font-semibold uppercase tracking-[0.22em] text-[#DF6B3B]">
+      <p data-i18n="reviews.eyebrow" class="font-subtitle text-[12px] font-semibold uppercase tracking-[0.22em] text-[#D4A024]">
         RESEÑAS DE GOOGLE
       </p>
       <h2 data-whisper data-i18n="reviews.title" class="max-w-[720px] font-display uppercase text-white">
@@ -39,7 +39,7 @@ function getInitials(name: string) {
           {BUSINESS.rating.score}
         </span>
         <div class="text-start">
-          <div class="flex items-center gap-0.5 text-[14px] sm:text-[15px] text-[#DF6B3B]" aria-label="4,8 de 5 estrellas" data-i18n-attr="aria-label:reviews.starsAria">
+          <div class="flex items-center gap-0.5 text-[14px] sm:text-[15px] text-[#D4A024]" aria-label="4,8 de 5 estrellas" data-i18n-attr="aria-label:reviews.starsAria">
             <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
           </div>
           <p class="mt-0.5 text-[12px] text-[#A3A3A3]">
@@ -93,7 +93,7 @@ function getInitials(name: string) {
 
                 <div class="mt-5 flex items-center gap-0.5 text-[12px]" aria-label={`${review.rating} de 5 estrellas`}>
                   {Array.from({ length: 5 }).map((_, starIdx) => (
-                    <span class={starIdx < review.rating ? 'text-[#DF6B3B]' : 'text-white/20'}>★</span>
+                    <span class={starIdx < review.rating ? 'text-[#D4A024]' : 'text-white/20'}>★</span>
                   ))}
                 </div>
               </article>

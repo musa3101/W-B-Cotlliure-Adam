@@ -266,7 +266,7 @@ export const es: Dict = {
 
   // 15. Booking Page
   'bookingPage.titleHtml':
-    'Reserva tu cita<span class="mt-1.5 flex items-center gap-2.5 text-[#E8DCC4]"><span class="h-2 w-2 rounded-full bg-[#DF6B3B] shrink-0" aria-hidden="true"></span><span>online</span></span>',
+    'Reserva tu cita<span class="mt-1.5 flex items-center gap-2.5 text-[#E8DCC4]"><span class="h-2 w-2 rounded-full bg-[#D4A024] shrink-0" aria-hidden="true"></span><span>online</span></span>',
   'bookingPage.chooseBarber': 'Elige tu barbero',
   'bookingPage.brahim.specialty': 'Degradados, corte clásico y arreglo de barba',
   'bookingPage.youness.specialty': 'Cortes de caballero, niño y afeitado tradicional',

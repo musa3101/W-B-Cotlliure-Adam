@@ -4,7 +4,7 @@
   --color-canvas: #0A0A0A;
   --color-card: #111111;
   --color-brand-primary: #14362B;
-  --color-brand-secondary: #DF6B3B;
+  --color-brand-secondary: #D4A024;
   --color-brand-accent: #E8DCC4;
 
   --font-display: "Syne", sans-serif;
@@ -121,7 +121,7 @@ html[lang="ar"] .font-serif.italic {
     border-radius: 9999px;
     background-color: #ffffff;
     border: 1px solid #ffffff;
-    color: #c25023;
+    color: #6F4E08;
     font-family: var(--font-subtitle);
     font-size: 0.75rem;
     font-weight: 600;
@@ -160,7 +160,7 @@ html[lang="ar"] .font-serif.italic {
     border-radius: 9999px;
     background-color: #ffffff;
     border: 1px solid #ffffff;
-    color: #c25023;
+    color: #6F4E08;
     font-family: var(--font-subtitle);
     font-size: 0.6875rem;
     font-weight: 600;
@@ -192,7 +192,7 @@ html[lang="ar"] .font-serif.italic {
     padding-inline: 1.75rem;
     border-radius: 9999px;
     background-color: transparent;
-    border: 1px solid #df6b3b;
+    border: 1px solid #D4A024;
     color: #faf8f5;
     font-family: var(--font-subtitle);
     font-size: 0.75rem;
@@ -214,7 +214,7 @@ html[lang="ar"] .font-serif.italic {
 
   .btn-secondary:hover {
     background-color: rgba(223, 107, 59, 0.15);
-    border-color: #df6b3b;
+    border-color: #8A620D;
     color: #ffffff;
   }
 
