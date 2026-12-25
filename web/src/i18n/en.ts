@@ -34,6 +34,7 @@ export const en: Dict = {
   'nav.home': 'Home',
   'nav.studio': 'The Studio',
   'nav.work': 'Our Work',
+  'nav.prices': 'Prices',
   'nav.contact': 'Contact',
   'nav.visit': 'Visit Us',
   'nav.book': 'Book now',

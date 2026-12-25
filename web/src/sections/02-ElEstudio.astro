@@ -34,25 +34,21 @@
           </p>
         </blockquote>
 
-        <!-- Métricas reales -->
-        <div class="mt-9 sm:mt-10 grid grid-cols-2 divide-x divide-[#E8DCC4]/12 rounded-2xl border border-[#E8DCC4]/14 bg-[#0F1A15]/75 max-w-[440px] md:max-w-[480px]">
-          <div class="px-4 py-4 sm:px-6 sm:py-5">
-            <p class="font-display font-extrabold text-[clamp(1.65rem,3.5vw,2.25rem)] leading-none text-white">
-              3
-            </p>
-            <p data-i18n="studio.metric1Label" class="mt-2 font-subtitle text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#D4A024]">
-              LOCALES EN PALMA
-            </p>
-          </div>
+        <!-- Métricas reales (etiqueta arriba, cifras niveladas abajo con animación de entrada) -->
+        <div id="studio-metrics" class="mt-9 sm:mt-10 grid grid-cols-2 gap-x-6 sm:gap-x-12 gap-y-2 max-w-[460px] items-end">
+          <p data-studio-metric data-i18n="studio.metric1Label" class="font-subtitle text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#D4A024] leading-snug">
+            LOCALES EN PALMA
+          </p>
+          <p data-studio-metric data-i18n="studio.metric2Label" class="font-subtitle text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#D4A024] leading-snug">
+            ABIERTOS L–D
+          </p>
 
-          <div class="px-4 py-4 sm:px-6 sm:py-5">
-            <p data-i18n="studio.metric2Val" class="font-display font-extrabold text-[clamp(1.65rem,3.5vw,2.25rem)] leading-none text-white">
-              7 DÍAS
-            </p>
-            <p data-i18n="studio.metric2Label" class="mt-2 font-subtitle text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#D4A024]">
-              ABIERTOS L–D
-            </p>
-          </div>
+          <p data-studio-metric class="font-subtitle font-extrabold text-[clamp(1.75rem,3.6vw,2.35rem)] leading-none tracking-tight text-white tabular-nums">
+            3
+          </p>
+          <p data-studio-metric data-i18n="studio.metric2Val" class="font-subtitle font-extrabold text-[clamp(1.75rem,3.6vw,2.35rem)] leading-none tracking-tight text-white tabular-nums">
+            7 DÍAS
+          </p>
         </div>
       </div>
     </div>
@@ -72,15 +68,15 @@
           width="1200"
           height="800"
           alt=""
-          class="h-full w-full object-cover object-center grayscale contrast-110 opacity-80"
+          class="h-full w-full object-cover object-center grayscale contrast-125 brightness-110 opacity-95"
           loading="eager"
           decoding="async"
         />
       </picture>
-      <div class="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/80 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/50 to-transparent"></div>
       <div class="absolute inset-0 bg-gradient-to-b from-[#0A0A0A] via-transparent to-transparent"></div>
       <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent"></div>
-      <div class="absolute inset-0 bg-gradient-to-l from-[#0A0A0A]/70 via-transparent to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-l from-[#0A0A0A]/40 via-transparent to-transparent"></div>
     </div>
   </div>
 
@@ -105,3 +101,33 @@
     </div>
   </div>
 </section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const metricsContainer = document.getElementById('studio-metrics');
+  const metricItems = Array.from(document.querySelectorAll('[data-studio-metric]'));
+  const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
+
+  if (metricsContainer && metricItems.length > 0 && !prefersReduced) {
+    gsap.set(metricItems, { opacity: 0, y: 18, scale: 0.94 });
+    gsap.to(metricItems, {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      duration: 0.55,
+      ease: 'power2.out',
+      stagger: 0.08,
+      clearProps: 'transform',
+      scrollTrigger: {
+        trigger: metricsContainer,
+        start: 'top 88%',
+        toggleActions: 'play none none none',
+        once: true,
+      },
+    });
+  }
+</script>

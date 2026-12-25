@@ -18,6 +18,27 @@ const LINE_1 = 'COTLLIURE';
 const LINE_2 = 'ADAM';
 const letters1 = [...LINE_1];
 const letters2 = [...LINE_2];
+
+const CHRISTMAS_MODE = true;
+
+const SNOWFLAKES = [
+  { left: '4%', size: 2.5, opacity: 0.45, duration: 7.4, delay: -1.2, drift: 10 },
+  { left: '10%', size: 3.0, opacity: 0.6, duration: 9.1, delay: -4.5, drift: -12 },
+  { left: '16%', size: 2.0, opacity: 0.3, duration: 6.8, delay: -2.8, drift: 8 },
+  { left: '22%', size: 3.5, opacity: 0.7, duration: 10.4, delay: -6.1, drift: -14 },
+  { left: '29%', size: 2.2, opacity: 0.38, duration: 8.2, delay: -0.9, drift: 12 },
+  { left: '35%', size: 2.8, opacity: 0.52, duration: 7.9, delay: -5.3, drift: -9 },
+  { left: '42%', size: 3.2, opacity: 0.65, duration: 9.8, delay: -3.4, drift: 11 },
+  { left: '48%', size: 2.0, opacity: 0.25, duration: 6.2, delay: -4.0, drift: -7 },
+  { left: '54%', size: 3.4, opacity: 0.75, duration: 10.9, delay: -7.2, drift: 14 },
+  { left: '61%', size: 2.4, opacity: 0.42, duration: 7.1, delay: -1.8, drift: -11 },
+  { left: '67%', size: 3.0, opacity: 0.58, duration: 8.7, delay: -5.9, drift: 9 },
+  { left: '73%', size: 2.2, opacity: 0.34, duration: 6.5, delay: -2.3, drift: -8 },
+  { left: '79%', size: 3.5, opacity: 0.68, duration: 10.2, delay: -8.1, drift: 13 },
+  { left: '85%', size: 2.6, opacity: 0.48, duration: 8.4, delay: -3.7, drift: -10 },
+  { left: '91%', size: 2.1, opacity: 0.32, duration: 7.6, delay: -6.4, drift: 8 },
+  { left: '96%', size: 2.9, opacity: 0.55, duration: 9.4, delay: -2.1, drift: -12 },
+];
 ---
 
 <footer
@@ -157,6 +178,21 @@ const letters2 = [...LINE_2];
         class="relative mt-14 sm:mt-16 md:mt-6 w-full select-none font-bold leading-[0.96] tracking-[-0.02em]"
         style="font-family: 'Playfair Display', Georgia, serif; font-size: clamp(46px, 14.5vw, 172px); --wm: rgba(232, 220, 196, 0.94); --glint: #FAF8F5;"
       >
+        {CHRISTMAS_MODE && (
+          <div
+            data-xmas-snow
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-0 -top-10 bottom-0 overflow-hidden"
+          >
+            {SNOWFLAKES.map((flake) => (
+              <span
+                class="wm-snowflake"
+                style={`left: ${flake.left}; width: ${flake.size}px; height: ${flake.size}px; --flake-opacity: ${flake.opacity}; --flake-drift: ${flake.drift}px; animation-duration: ${flake.duration}s; animation-delay: ${flake.delay}s;`}
+              />
+            ))}
+          </div>
+        )}
+
         <!-- Mobile Stacked Line 1: COTLLIURE (also used as single-line container on md+) -->
         <div data-row class="relative whitespace-nowrap text-center">
           {letters1.map((letter, i) => (
@@ -177,11 +213,72 @@ const letters2 = [...LINE_2];
           <!-- Space + ADAM inline on md+ -->
           <span class="hidden md:inline-block w-[0.25em]" aria-hidden="true">&nbsp;</span>
           <span class="hidden md:inline">
-            {letters2.map((letter, i) => (
+            {letters2.map((letter, i) => {
+              const isLast = i === letters2.length - 1;
+              return (
+                <span
+                  data-letter={letters1.length + i}
+                  aria-hidden="true"
+                  class={`inline-block will-change-transform${isLast ? ' relative' : ''}`}
+                >
+                  <span
+                    data-glyph
+                    class="inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none"
+                    style="color: var(--wm); background-image: linear-gradient(105deg, var(--wm) 0%, var(--wm) 46%, var(--glint) 50%, var(--wm) 54%, var(--wm) 100%); background-size: 250% 100%; background-position: 0% 0%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;"
+                  >
+                    {letter}
+                  </span>
+                  {CHRISTMAS_MODE && isLast && (
+                    <svg
+                      data-xmas-hat
+                      viewBox="0 0 64 52"
+                      fill="none"
+                      aria-hidden="true"
+                      class="pointer-events-none select-none absolute"
+                      style="width: 0.44em; height: auto; top: -0.26em; right: -0.14em; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.45));"
+                    >
+                      <defs>
+                        <linearGradient id="santa-red-desktop" x1="12" y1="8" x2="46" y2="38" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#C81E1E" />
+                          <stop offset="100%" stop-color="#7F1D1D" />
+                        </linearGradient>
+                        <linearGradient id="santa-trim-desktop" x1="6" y1="34" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#FAF8F5" />
+                          <stop offset="100%" stop-color="#DFD9CC" />
+                        </linearGradient>
+                      </defs>
+                      <path
+                        d="M11 37C13 20 26 7 43 9C50 10 55 16 56 24C52 20 46 19 42 22C39 24 41 31 44 35Z"
+                        fill="url(#santa-red-desktop)"
+                      />
+                      <rect
+                        x="7"
+                        y="33"
+                        width="40"
+                        height="11"
+                        rx="5.5"
+                        transform="rotate(4 27 38.5)"
+                        fill="url(#santa-trim-desktop)"
+                      />
+                      <circle cx="55.5" cy="25.5" r="5.5" fill="url(#santa-trim-desktop)" />
+                    </svg>
+                  )}
+                </span>
+              );
+            })}
+          </span>
+          <span data-baseline aria-hidden="true" class="inline-block h-0 w-0 align-baseline"></span>
+        </div>
+
+        <!-- Mobile Stacked Line 2: ADAM (only visible on < md, sits directly on the floor hairline) -->
+        <div data-row-mobile class="relative whitespace-nowrap text-center md:hidden mt-1.5 tracking-[0.14em]">
+          {letters2.map((letter, i) => {
+            const isLast = i === letters2.length - 1;
+            return (
               <span
-                data-letter={letters1.length + i}
+                data-letter-mobile={i}
                 aria-hidden="true"
-                class="inline-block will-change-transform"
+                class={`inline-block will-change-transform${isLast ? ' relative' : ''}`}
               >
                 <span
                   data-glyph
@@ -190,34 +287,73 @@ const letters2 = [...LINE_2];
                 >
                   {letter}
                 </span>
+                {CHRISTMAS_MODE && isLast && (
+                  <svg
+                    data-xmas-hat
+                    viewBox="0 0 64 52"
+                    fill="none"
+                    aria-hidden="true"
+                    class="pointer-events-none select-none absolute"
+                    style="width: 0.44em; height: auto; top: -0.26em; right: -0.14em; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.45));"
+                  >
+                    <defs>
+                      <linearGradient id="santa-red-mobile" x1="12" y1="8" x2="46" y2="38" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#C81E1E" />
+                        <stop offset="100%" stop-color="#7F1D1D" />
+                      </linearGradient>
+                      <linearGradient id="santa-trim-mobile" x1="6" y1="34" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FAF8F5" />
+                        <stop offset="100%" stop-color="#DFD9CC" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M11 37C13 20 26 7 43 9C50 10 55 16 56 24C52 20 46 19 42 22C39 24 41 31 44 35Z"
+                      fill="url(#santa-red-mobile)"
+                    />
+                    <rect
+                      x="7"
+                      y="33"
+                      width="40"
+                      height="11"
+                      rx="5.5"
+                      transform="rotate(4 27 38.5)"
+                      fill="url(#santa-trim-mobile)"
+                    />
+                    <circle cx="55.5" cy="25.5" r="5.5" fill="url(#santa-trim-mobile)" />
+                  </svg>
+                )}
               </span>
-            ))}
-          </span>
-          <span data-baseline aria-hidden="true" class="inline-block h-0 w-0 align-baseline"></span>
-        </div>
-
-        <!-- Mobile Stacked Line 2: ADAM (only visible on < md, sits directly on the floor hairline) -->
-        <div data-row-mobile class="relative whitespace-nowrap text-center md:hidden mt-1.5 tracking-[0.14em]">
-          {letters2.map((letter, i) => (
-            <span
-              data-letter-mobile={i}
-              aria-hidden="true"
-              class="inline-block will-change-transform"
-            >
-              <span
-                data-glyph
-                class="inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none"
-                style="color: var(--wm); background-image: linear-gradient(105deg, var(--wm) 0%, var(--wm) 46%, var(--glint) 50%, var(--wm) 54%, var(--wm) 100%); background-size: 250% 100%; background-position: 0% 0%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;"
-              >
-                {letter}
-              </span>
-            </span>
-          ))}
+            );
+          })}
           <span data-baseline-mobile aria-hidden="true" class="inline-block h-0 w-0 align-baseline"></span>
         </div>
 
         <!-- Floor Hairline -->
-        <div data-floor aria-hidden="true" class="relative h-px w-full bg-[#E8DCC4]/20"></div>
+        <div data-floor aria-hidden="true" class="relative h-px w-full bg-[#E8DCC4]/20">
+          {CHRISTMAS_MODE && (
+            <svg
+              data-xmas-ridge
+              viewBox="0 0 1200 5"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              class="pointer-events-none absolute bottom-0 left-0 h-[5px] w-full"
+            >
+              <defs>
+                <linearGradient id="wm-snow-ridge-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="rgba(238, 245, 255, 0)" />
+                  <stop offset="12%" stop-color="rgba(238, 245, 255, 0.72)" />
+                  <stop offset="50%" stop-color="rgba(238, 245, 255, 0.72)" />
+                  <stop offset="88%" stop-color="rgba(238, 245, 255, 0.72)" />
+                  <stop offset="100%" stop-color="rgba(238, 245, 255, 0)" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0 5 L0 4.5 C90 3.2, 160 1.8, 240 2.6 C330 3.4, 410 1.2, 510 2.2 C610 3.1, 700 1.4, 800 2.5 C900 3.5, 990 1.6, 1080 2.8 C1130 3.5, 1170 4.2, 1200 4.6 L1200 5 Z"
+                fill="url(#wm-snow-ridge-grad)"
+              />
+            </svg>
+          )}
+        </div>
 
         <!-- Inverted Mirror Reflection (stronger visibility & taller fade) -->
         <div
@@ -264,27 +400,36 @@ const letters2 = [...LINE_2];
         </div>
       </div>
 
-      <!-- Bottom Bar: Only the minimal white Instagram icon -->
-      <div class="mt-2 md:mt-4 flex items-center justify-center md:justify-end">
+      <!-- Bottom Bar: Centered Instagram outline icon with official gradient -->
+      <div class="mt-3 md:mt-5 flex items-center justify-center">
         <a
           href={BUSINESS.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Instagram de ${BUSINESS.name} (${BUSINESS.instagramHandle})`}
           data-i18n-attr="aria-label:footer.ariaInstagram"
-          class="inline-flex size-10 items-center justify-center rounded-lg text-white/90 outline-none transition-colors duration-200 hover:bg-white/[0.06] hover:text-white focus-visible:ring-2 focus-visible:ring-[#E8DCC4] motion-reduce:transition-none"
+          class="inline-flex size-12 items-center justify-center rounded-xl outline-none transition-transform duration-200 hover:scale-110 hover:bg-white/[0.05] focus-visible:ring-2 focus-visible:ring-[#E8DCC4] motion-reduce:transition-none"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="currentColor"
-            stroke-width="1.75"
+            stroke="url(#footer-ig-grad)"
+            stroke-width="1.85"
             stroke-linecap="round"
             stroke-linejoin="round"
-            class="size-5"
+            class="size-7"
             aria-hidden="true"
           >
+            <defs>
+              <linearGradient id="footer-ig-grad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FEDA75" />
+                <stop offset="28%" stop-color="#FA7E1E" />
+                <stop offset="55%" stop-color="#D62976" />
+                <stop offset="80%" stop-color="#962FBF" />
+                <stop offset="100%" stop-color="#4F5BD5" />
+              </linearGradient>
+            </defs>
             <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
             <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
@@ -294,6 +439,30 @@ const letters2 = [...LINE_2];
     </div>
   </div>
 </footer>
+
+<script is:inline>
+  (function () {
+    var footer = document.querySelector('[data-wordmark-footer]');
+    if (!footer) return;
+    var param = new URLSearchParams(window.location.search).get('season');
+    var season;
+    if (param === 'christmas' || param === 'winter' || param === 'spring') {
+      season = param;
+    } else {
+      var now = new Date();
+      var month = now.getMonth();
+      var day = now.getDate();
+      if (month === 11 || month === 0) {
+        season = 'christmas';
+      } else if (month === 1 || (month === 2 && day <= 20)) {
+        season = 'winter';
+      } else {
+        season = 'spring';
+      }
+    }
+    footer.setAttribute('data-season', season);
+  })();
+</script>
 
 <script>
   const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
@@ -476,3 +645,55 @@ const letters2 = [...LINE_2];
   initWordmarkFooter();
   document.addEventListener('astro:page-load', initWordmarkFooter);
 </script>
+
+<style>
+  .wm-snowflake {
+    position: absolute;
+    top: -8px;
+    border-radius: 9999px;
+    background: rgba(238, 245, 255, 0.92);
+    opacity: 0;
+    will-change: transform, opacity;
+    animation-name: wm-snow-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes wm-snow-fall {
+    0% {
+      transform: translate3d(0, 0, 0);
+      opacity: 0;
+    }
+    12% {
+      opacity: var(--flake-opacity, 0.5);
+    }
+    85% {
+      opacity: var(--flake-opacity, 0.5);
+    }
+    100% {
+      transform: translate3d(var(--flake-drift, 10px), 240px, 0);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wm-snowflake {
+      animation: none;
+      display: none;
+    }
+  }
+
+  #site-footer[data-season='winter'] [data-xmas-hat] {
+    display: none !important;
+  }
+
+  #site-footer[data-season='spring'] [data-xmas-hat],
+  #site-footer[data-season='spring'] [data-xmas-snow],
+  #site-footer[data-season='spring'] [data-xmas-ridge] {
+    display: none !important;
+  }
+
+  #site-footer[data-season='spring'] .wm-snowflake {
+    animation: none !important;
+  }
+</style>

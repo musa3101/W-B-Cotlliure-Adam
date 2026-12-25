@@ -19,6 +19,8 @@ dist/
 .DS_Store
 **/.DS_Store
 *.log
+testsprite_tests/
+**/testsprite_tests/
 
 # Local working references & drafts (kept locally, not pushed to GitHub)
 x/

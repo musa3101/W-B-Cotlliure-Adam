@@ -11,7 +11,7 @@ const navLinks = [
   { key: 'nav.home', label: 'Inicio', href: '/#inicio' },
   { key: 'nav.studio', label: 'El Estudio', href: '/#el-estudio' },
   { key: 'nav.work', label: 'Nuestro Trabajo', href: '/#nuestro-trabajo' },
-  { key: 'nav.contact', label: 'Contacto', href: '/#reserva-tu-cita' },
+  { key: 'nav.prices', label: 'Precios', href: '/precios' },
   { key: 'nav.visit', label: 'Visítanos', href: '/#visitanos' },
 ];
 ---
@@ -24,10 +24,10 @@ const navLinks = [
       'w-full z-[70] transition-all duration-300',
       transparent
         ? 'fixed top-0 left-0 right-0 bg-transparent border-b border-transparent'
-        : 'sticky top-0 bg-[#050C09]/95 backdrop-blur-xl border-b border-[#E8DCC4]/10 shadow-[0_8px_30px_rgba(0,0,0,0.55)]',
+        : 'sticky top-0 is-scrolled bg-[#050C09]/95 backdrop-blur-xl border-b border-[#E8DCC4]/10 shadow-[0_8px_30px_rgba(0,0,0,0.55)]',
     ]}
   >
-    <div class="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10 h-16 flex items-center justify-between gap-4">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 h-16 md:h-[74px] lg:h-[82px] flex items-center justify-between gap-6">
       <!-- Brand Logo (Nuevo Símbolo CA Corona+Tijera + título COTLLIURE ADAM) -->
       <a
         href="/"
@@ -53,40 +53,82 @@ const navLinks = [
       </a>
 
       <!-- Desktop Navigation (lg+ only) -->
-      <nav aria-label="Navegación principal" data-i18n-attr="aria-label:nav.ariaMain" class="hidden lg:flex items-center gap-7">
+      <nav aria-label="Navegación principal" data-i18n-attr="aria-label:nav.ariaMain" class="hidden lg:flex items-center gap-7 xl:gap-9">
         {navLinks.map((link) => (
           <a
             href={link.href}
             data-desktop-link
             data-i18n={link.key}
-            class="font-subtitle text-[12px] font-medium uppercase tracking-[0.08em] text-[#FAF8F5]/80 hover:text-white transition-colors whitespace-nowrap"
+            class="relative py-1 font-sans text-[11.5px] xl:text-[12px] font-medium uppercase tracking-[0.16em] text-[#E8DCC4]/75 [.is-scrolled_&]:text-white [.is-scrolled_&]:drop-shadow-[0_0_12px_rgba(255,255,255,0.18)] hover:text-white [.is-scrolled_&]:hover:text-[#E5B842] transition-colors whitespace-nowrap after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:w-full after:bg-[#D4A024] after:scale-x-0 after:origin-center after:transition-transform after:duration-300 hover:after:scale-x-100"
           >
             {link.label}
           </a>
         ))}
       </nav>
 
-      <!-- Desktop Language Selector + CTA + Mobile/Tablet Immersive Hamburger Toggle (< lg) -->
-      <div class="flex items-center gap-3">
+      <!-- Desktop Collapsible Language Pill + Premium CTA + Mobile Hamburger (< lg) -->
+      <div class="flex items-center gap-3.5 xl:gap-4 shrink-0">
         <div
-          class="hidden lg:flex items-center gap-2 font-subtitle text-[11px] font-semibold uppercase tracking-[0.16em] mr-1"
+          id="desktop-lang-pill"
+          class="hidden lg:inline-flex items-center rounded-full border border-[#E8DCC4]/18 bg-[#0A1410]/70 backdrop-blur-md p-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] transition-all duration-300 hover:border-[#D4A024]/50"
           role="group"
           aria-label="Seleccionar idioma"
           data-i18n-attr="aria-label:nav.ariaLang"
         >
-          <button type="button" data-lang-btn="es" class="lang-btn is-active cursor-pointer">ES</button>
-          <span class="text-[#E8DCC4]/25" aria-hidden="true">·</span>
-          <button type="button" data-lang-btn="en" class="lang-btn cursor-pointer">EN</button>
-          <span class="text-[#E8DCC4]/25" aria-hidden="true">·</span>
-          <button type="button" data-lang-btn="ar" class="lang-btn cursor-pointer">AR</button>
+          <button
+            type="button"
+            id="desktop-lang-toggle"
+            aria-expanded="false"
+            aria-controls="desktop-lang-options"
+            class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[#FAF8F5] hover:text-[#E5B842] transition-colors cursor-pointer"
+          >
+            <span id="desktop-lang-current">ES</span>
+            <svg
+              id="desktop-lang-chevron"
+              class="h-3 w-3 text-[#D4A024] transition-transform duration-300"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+
+          <div
+            id="desktop-lang-options"
+            class="flex items-center overflow-hidden max-w-0 opacity-0 transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
+          >
+            <span class="h-3.5 w-px bg-[#E8DCC4]/18 mx-1 shrink-0" aria-hidden="true"></span>
+            <div class="flex items-center gap-1 pr-1.5">
+              <button type="button" data-lang-btn="es" class="lang-btn is-active cursor-pointer rounded-full px-2 py-0.5 transition-colors hover:bg-white/10">ES</button>
+              <button type="button" data-lang-btn="en" class="lang-btn cursor-pointer rounded-full px-2 py-0.5 transition-colors hover:bg-white/10">EN</button>
+              <button type="button" data-lang-btn="ar" class="lang-btn cursor-pointer rounded-full px-2 py-0.5 transition-colors hover:bg-white/10">AR</button>
+            </div>
+          </div>
         </div>
 
         <a
           href="/reservar"
-          data-i18n="nav.book"
-          class="hidden lg:inline-flex btn-primary-sm"
+          class="group hidden lg:inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#E5B842] to-[#C28D17] px-5 py-2.5 font-sans text-[11.5px] font-bold uppercase tracking-[0.14em] text-[#08120E] border border-[#F7DE8C]/55 shadow-[0_6px_22px_rgba(212,160,36,0.28),inset_0_1px_0_rgba(255,255,255,0.45)] transition-all duration-300 hover:brightness-105 hover:shadow-[0_10px_28px_rgba(212,160,36,0.45)] active:scale-[0.97] whitespace-nowrap"
         >
-          Reservar cita
+          <span data-i18n="nav.book">Reservar cita</span>
+          <svg
+            class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
         </a>
 
         <!-- 3-Bar Morphing Hamburger / X Button (Mobile & Tablet only, Terracotta #D4A024) -->
@@ -243,6 +285,7 @@ const navLinks = [
 
   const isTransparentMode = header?.dataset.transparent === 'true';
   const solidClasses = [
+    'is-scrolled',
     'bg-[#050C09]/95',
     'backdrop-blur-xl',
     'border-[#E8DCC4]/10',
@@ -464,7 +507,59 @@ const navLinks = [
       void closeMenu();
       toggleBtn?.focus();
     }
+    if (e.key === 'Escape' && isLangPillOpen) {
+      setLangPillOpen(false);
+    }
   });
+
+  // --- Desktop Collapsible Language Pill ---
+  const langPill = document.getElementById('desktop-lang-pill');
+  const langPillToggle = document.getElementById('desktop-lang-toggle');
+  const langPillOptions = document.getElementById('desktop-lang-options');
+  const langPillCurrent = document.getElementById('desktop-lang-current');
+  const langPillChevron = document.getElementById('desktop-lang-chevron');
+  let isLangPillOpen = false;
+
+  function syncLangPillLabel() {
+    if (!langPillCurrent) return;
+    const current = (document.documentElement.getAttribute('lang') || 'es').toUpperCase();
+    langPillCurrent.textContent = current;
+  }
+
+  function setLangPillOpen(open: boolean) {
+    isLangPillOpen = open;
+    langPillToggle?.setAttribute('aria-expanded', String(open));
+    if (langPillOptions) {
+      langPillOptions.classList.toggle('max-w-0', !open);
+      langPillOptions.classList.toggle('opacity-0', !open);
+      langPillOptions.classList.toggle('max-w-[160px]', open);
+      langPillOptions.classList.toggle('opacity-100', open);
+    }
+    langPillChevron?.classList.toggle('rotate-180', open);
+  }
+
+  syncLangPillLabel();
+
+  langPillToggle?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setLangPillOpen(!isLangPillOpen);
+  });
+
+  langPillOptions?.querySelectorAll<HTMLButtonElement>('[data-lang-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = (btn.dataset.langBtn || 'es').toUpperCase();
+      if (langPillCurrent) langPillCurrent.textContent = next;
+      setLangPillOpen(false);
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (isLangPillOpen && langPill && !langPill.contains(e.target as Node)) {
+      setLangPillOpen(false);
+    }
+  });
+
+  window.addEventListener('ca:langchange', syncLangPillLabel);
 
   if (isTransparentMode) {
     computeThreshold();
