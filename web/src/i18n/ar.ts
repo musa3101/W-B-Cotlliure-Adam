@@ -33,6 +33,7 @@ export const ar: Dict = {
   'nav.home': 'الرئيسية',
   'nav.studio': 'الصالون',
   'nav.work': 'أعمالنا',
+  'nav.prices': 'الأسعار',
   'nav.contact': 'تواصل معنا',
   'nav.visit': 'موقعنا',
   'nav.book': 'احجز موعداً',

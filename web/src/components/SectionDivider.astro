@@ -11,47 +11,39 @@
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 64 64"
       fill="none"
-      class="h-6 w-6 shrink-0 text-[#D4A024]"
+      class="h-7 w-7 shrink-0 text-[#D4A024]"
       aria-hidden="true"
     >
-      <!-- Hoja izquierda -->
-      <path
-        d="M21 8C20.2 8 19.6 8.8 19.9 9.7L29.6 34.8L34.2 31.8L22.5 8.8C22.2 8.2 21.6 8 21 8Z"
-        fill="currentColor"
-      />
-      <!-- Hoja derecha -->
-      <path
-        d="M43 8C43.8 8 44.4 8.8 44.1 9.7L34.4 34.8L29.8 31.8L41.5 8.8C41.8 8.2 42.4 8 43 8Z"
-        fill="currentColor"
-      />
-      <!-- Cruce central y mangos -->
-      <path
-        d="M29.6 32.5L25.8 41.2M34.4 32.5L38.2 41.2"
-        stroke="currentColor"
-        stroke-width="3.6"
-        stroke-linecap="round"
-      />
-      <!-- Aros de los dedos -->
-      <ellipse
-        cx="22.5"
-        cy="47.5"
-        rx="6.2"
-        ry="7.8"
-        transform="rotate(18 22.5 47.5)"
-        stroke="currentColor"
-        stroke-width="3.6"
-      />
-      <ellipse
-        cx="41.5"
-        cy="47.5"
-        rx="6.2"
-        ry="7.8"
-        transform="rotate(-18 41.5 47.5)"
-        stroke="currentColor"
-        stroke-width="3.6"
-      />
-      <!-- Tornillo central -->
-      <circle cx="32" cy="33" r="1.7" fill="#0A0A0A" />
+      <!-- Peine cruzado detrás (de arriba-izquierda a abajo-derecha) -->
+      <g transform="rotate(45 32 32)" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Lomo del peine -->
+        <path d="M9 32V27.5C9 25.6 10.6 24 12.5 24H51.5C53.4 24 55 25.6 55 27.5V32" />
+        <!-- Dientes del peine -->
+        <path d="M9 32V38M13.6 31V38M18.2 31V38M22.8 31V38M27.4 31V38M32 31V38M36.6 31V38M41.2 31V38M45.8 31V38M50.4 31V38M55 32V38" />
+      </g>
+
+      <!-- Tijeras cruzadas delante (de abajo-izquierda a arriba-derecha) -->
+      <g transform="rotate(-45 32 32)" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Silueta oscura para cruzar limpiamente por encima del peine -->
+        <path
+          d="M21 27.5L56.5 30.2C58 30.4 58 33.6 56.5 33.8L21 36.5Z"
+          fill="#0A0A0A"
+          stroke="none"
+        />
+        <!-- Hojas cerradas -->
+        <path d="M21 27.8L56 30.5C57.6 30.7 57.6 33.3 56 33.5L21 36.2" />
+        <!-- Línea interior de separación de hojas -->
+        <path d="M27.5 32H54.5" stroke-width="2" />
+        <!-- Unión de mangos -->
+        <path d="M21 27.8C19.5 27.8 18.6 26.8 18 25.8M21 36.2C19.5 36.2 18.6 37.2 18 38.2" />
+        <!-- Aros de los dedos -->
+        <circle cx="13.5" cy="25.2" r="5.3" fill="#0A0A0A" />
+        <circle cx="13.5" cy="38.8" r="5.3" fill="#0A0A0A" />
+        <circle cx="13.5" cy="25.2" r="2.2" stroke-width="1.8" />
+        <circle cx="13.5" cy="38.8" r="2.2" stroke-width="1.8" />
+        <!-- Tornillo pivote -->
+        <circle cx="24" cy="32" r="1.4" fill="currentColor" stroke="none" />
+      </g>
     </svg>
     <div class="h-px flex-1 bg-gradient-to-l from-[#D4A024]/25 via-[#D4A024]/75 to-[#D4A024]"></div>
   </div>

@@ -8,7 +8,7 @@
 - **Coordenadas:** 39.591518, 2.6466496
 - **Horario:** Lunes a sábado, de 09:00 a 21:00 (domingos cerrado)
 - **Teléfono y WhatsApp:** +34 642 57 43 92
-- **Email:** cotlliureadam@gmail.com
+- **Email:** adamcotlliure2@gmail.com
 - **Instagram:** @ibra___barber
 - **Valoración en Google:** 4,8 / 5 (12 reseñas)
 - **Idiomas de atención y web:** Español, Inglés, Árabe
@@ -24,5 +24,5 @@
 
 ## Cómo pedir cita
 - **Orden de llegada** de lunes a sábado sin necesidad de cita previa.
-- **Cita previa por WhatsApp o teléfono** (+34 642 57 43 92) desde `/reservar`.
+- **Cita previa online** desde `/reservar` o por teléfono (+34 642 57 43 92).
 - Pago en efectivo o tarjeta directamente en el local.

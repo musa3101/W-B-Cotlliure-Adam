@@ -34,6 +34,7 @@ export const es: Dict = {
   'nav.home': 'Inicio',
   'nav.studio': 'El Estudio',
   'nav.work': 'Nuestro Trabajo',
+  'nav.prices': 'Precios',
   'nav.contact': 'Contacto',
   'nav.visit': 'Visítanos',
   'nav.book': 'Reservar cita',

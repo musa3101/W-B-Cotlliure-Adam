@@ -12,7 +12,10 @@ interface TeamMember {
   height?: number;
 }
 
-const TEAM_MEMBERS: readonly TeamMember[] = [
+// Cambiar a true cuando tengamos la foto real de Brahim
+const SHOW_BRAHIM = false;
+
+const ALL_TEAM_MEMBERS: readonly TeamMember[] = [
   {
     id: 'brahim',
     name: 'Brahim',
@@ -31,6 +34,8 @@ const TEAM_MEMBERS: readonly TeamMember[] = [
     height: 880,
   },
 ];
+
+const TEAM_MEMBERS = ALL_TEAM_MEMBERS.filter((member) => SHOW_BRAHIM || member.id !== 'brahim');
 ---
 
 <BaseLayout
@@ -119,27 +124,29 @@ const TEAM_MEMBERS: readonly TeamMember[] = [
           ))}
         </div>
 
-        <!-- Indicadores minimalistas (también permiten cambiar manualmente) -->
-        <div
-          class="mt-8 sm:mt-11 flex items-center justify-center gap-2.5"
-          role="tablist"
-          aria-label="Seleccionar barbero"
-          data-i18n-attr="aria-label:teamPage.dotsAria"
-        >
-          {TEAM_MEMBERS.map((member, index) => (
-            <button
-              type="button"
-              role="tab"
-              aria-selected={index === 0 ? 'true' : 'false'}
-              aria-label={`Ver a ${member.name}`}
-              data-dot-index={index}
-              class:list={[
-                'team-dot h-1.5 rounded-full transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer',
-                index === 0 ? 'w-7 bg-[#E8DCC4]' : 'w-2.5 bg-white/25 hover:bg-white/45',
-              ]}
-            ></button>
-          ))}
-        </div>
+        {/* Indicadores minimalistas (solo visibles cuando hay más de un barbero activo) */}
+        {TEAM_MEMBERS.length > 1 && (
+          <div
+            class="mt-8 sm:mt-11 flex items-center justify-center gap-2.5"
+            role="tablist"
+            aria-label="Seleccionar barbero"
+            data-i18n-attr="aria-label:teamPage.dotsAria"
+          >
+            {TEAM_MEMBERS.map((member, index) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={index === 0 ? 'true' : 'false'}
+                aria-label={`Ver a ${member.name}`}
+                data-dot-index={index}
+                class:list={[
+                  'team-dot h-1.5 rounded-full transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer',
+                  index === 0 ? 'w-7 bg-[#E8DCC4]' : 'w-2.5 bg-white/25 hover:bg-white/45',
+                ]}
+              ></button>
+            ))}
+          </div>
+        )}
       </div>
 
       <div class="mt-10 sm:mt-14 pt-4 text-center">
@@ -330,30 +337,32 @@ const TEAM_MEMBERS: readonly TeamMember[] = [
     showcase.addEventListener('mouseenter', stopAutoplay);
     showcase.addEventListener('mouseleave', startAutoplay);
 
-    // Soporte de swipe horizontal en móvil
-    let touchStartX = 0;
-    showcase.addEventListener(
-      'touchstart',
-      (e) => {
-        if (e.touches.length === 1) {
-          touchStartX = e.touches[0].clientX;
-          stopAutoplay();
-        }
-      },
-      { passive: true },
-    );
+    // Soporte de swipe horizontal en móvil (solo si hay más de un barbero)
+    if (slides.length > 1) {
+      let touchStartX = 0;
+      showcase.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches.length === 1) {
+            touchStartX = e.touches[0].clientX;
+            stopAutoplay();
+          }
+        },
+        { passive: true },
+      );
 
-    showcase.addEventListener(
-      'touchend',
-      (e) => {
-        const deltaX = e.changedTouches[0].clientX - touchStartX;
-        if (Math.abs(deltaX) > 40) {
-          showSlide(deltaX < 0 ? activeIndex + 1 : activeIndex - 1);
-        }
-        startAutoplay();
-      },
-      { passive: true },
-    );
+      showcase.addEventListener(
+        'touchend',
+        (e) => {
+          const deltaX = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(deltaX) > 40) {
+            showSlide(deltaX < 0 ? activeIndex + 1 : activeIndex - 1);
+          }
+          startAutoplay();
+        },
+        { passive: true },
+      );
+    }
 
     // Entrada inicial animada desde el nombre hacia arriba
     showSlide(0, true);
