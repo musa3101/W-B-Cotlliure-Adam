@@ -2,7 +2,7 @@
 interface Props { oncePerSession?: boolean; }
 const { oncePerSession = true } = Astro.props;
 ---
-<div id="adam-loader-precios" class="adam-loader is-section" data-once={oncePerSession ? "true" : "false"} data-speed="0.40" aria-hidden="true">
+<div id="adam-loader-precios" class="adam-loader is-section" data-once={oncePerSession ? "true" : "false"} data-speed="0.52" aria-hidden="true">
   <div class="adam-curtain-accent"></div>
   <div class="adam-curtain-main">
     <div class="adam-lockup">
@@ -59,10 +59,10 @@ const { oncePerSession = true } = Astro.props;
   const root = document.getElementById("adam-loader-precios");
   if (root && root.dataset.skip !== "1") {
     const once = root.dataset.once === "true";
-    const k = parseFloat(root.dataset.speed || "0.40");
+    const k = parseFloat(root.dataset.speed || "0.52");
     const key = "adam_loader_precios";
     if (once) sessionStorage.setItem(key, "1");
-    const failsafe = window.setTimeout(() => root.classList.add("is-done"), 3000);
+    const failsafe = window.setTimeout(() => root.classList.add("is-done"), 2800);
     const main = root.querySelector(".adam-curtain-main");
     const accent = root.querySelector(".adam-curtain-accent");
     const logo = root.querySelector(".adam-logo");
@@ -77,6 +77,7 @@ const { oncePerSession = true } = Astro.props;
     })
       .to(logo, { scale: 1, y: 0, opacity: 1, duration: 0.8 * k, ease: "power3.out" }, 0.08 * k)
       .to(text, { y: 0, opacity: 1, duration: 0.55 * k, ease: "power3.out" }, 0.25 * k)
+      .set(root, { pointerEvents: "none" }, 1.45 * k)
       .to(main, { yPercent: -100, duration: 1.05 * k, ease: "power3.inOut" }, 1.55 * k)
       .to(accent, { yPercent: -100, duration: 1.08 * k, ease: "power3.inOut" }, 1.68 * k);
   }
