@@ -1,8 +1,8 @@
 ---
 interface Props { oncePerSession?: boolean; }
-const { oncePerSession = true } = Astro.props;
+const { oncePerSession = false } = Astro.props;
 ---
-<div id="adam-loader-inicio" class="adam-loader is-home" data-once={oncePerSession ? "true" : "false"} data-speed="0.30" aria-hidden="true">
+<div id="adam-loader-inicio" class="adam-loader is-home" data-once={oncePerSession ? "true" : "false"} data-speed="0.60" aria-hidden="true">
   <div class="adam-curtain-accent"></div>
   <div class="adam-curtain-main">
     <div class="adam-lockup">
@@ -59,10 +59,10 @@ const { oncePerSession = true } = Astro.props;
   const root = document.getElementById("adam-loader-inicio");
   if (root && root.dataset.skip !== "1") {
     const once = root.dataset.once === "true";
-    const k = parseFloat(root.dataset.speed || "0.30");
+    const k = parseFloat(root.dataset.speed || "0.60");
     const key = "adam_loader_inicio";
     if (once) sessionStorage.setItem(key, "1");
-    const failsafe = window.setTimeout(() => root.classList.add("is-done"), 2500);
+    const failsafe = window.setTimeout(() => root.classList.add("is-done"), 3200);
     const main = root.querySelector(".adam-curtain-main");
     const accent = root.querySelector(".adam-curtain-accent");
     const logo = root.querySelector(".adam-logo");
