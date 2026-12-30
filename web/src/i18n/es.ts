@@ -303,7 +303,7 @@ export const es: Dict = {
   'legal.eyebrow': 'Información legal',
   'legal.privacy.title': 'Política de Privacidad',
   'legal.privacy.p0':
-    'El responsable del tratamiento de los datos recogidos en este sitio web es <strong class="text-white">Brahim</strong> (autónomo, NIF provisional <strong class="text-white">X0000000A</strong>), titular de <strong class="text-white">Peluquería Adam Cotlliure</strong>, con establecimiento en C/ de Cotlliure, 14, 07010 Palma, Illes Balears.',
+    'El responsable del tratamiento de los datos recogidos en este sitio web es <strong class="text-white">Brahim Hajoui Bouchari</strong> (autónomo, NIF <strong class="text-white">04304628V</strong>), titular de <strong class="text-white">Peluquería Adam Cotlliure</strong>, con establecimiento en Calle Cotlliure, 14, bajos 3, 07010 Palma de Mallorca, Illes Balears.',
   'legal.privacy.p1':
     'Cuando solicitas cita a través de nuestra plataforma de reserva online o nos llamas por teléfono, tratamos únicamente los datos necesarios (nombre, teléfono o correo electrónico) con la finalidad de gestionar, confirmar o modificar tu reserva y atender tus consultas, sobre la base de la prestación del servicio solicitado.',
   'legal.privacy.p2':
@@ -312,7 +312,7 @@ export const es: Dict = {
     'Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <a href="mailto:cotlliureadam@gmail.com" class="text-[#E8DCC4] underline underline-offset-4 hover:text-white">cotlliureadam@gmail.com</a> o llamando al <a href="tel:+34603471541" class="text-[#E8DCC4] underline underline-offset-4 hover:text-white">+34 603 47 15 41</a>. Asimismo, tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).',
   'legal.terms.title': 'Términos y Aviso Legal',
   'legal.terms.p0':
-    'En cumplimiento de la Ley 34/2002 (LSSI-CE), se informa que este sitio web pertenece a <strong class="text-white">Brahim</strong> (autónomo, NIF provisional <strong class="text-white">X0000000A</strong>), titular de <strong class="text-white">Peluquería Adam Cotlliure</strong>, con domicilio en C/ de Cotlliure, 14, 07010 Palma, Illes Balears, teléfono <a href="tel:+34603471541" class="text-[#E8DCC4] underline underline-offset-4 hover:text-white">+34 603 47 15 41</a> y correo <a href="mailto:cotlliureadam@gmail.com" class="text-[#E8DCC4] underline underline-offset-4 hover:text-white">cotlliureadam@gmail.com</a>.',
+    'En cumplimiento de la Ley 34/2002 (LSSI-CE), se informa que este sitio web pertenece a <strong class="text-white">Brahim Hajoui Bouchari</strong> (autónomo, NIF <strong class="text-white">04304628V</strong>), titular de <strong class="text-white">Peluquería Adam Cotlliure</strong>, con domicilio en Calle Cotlliure, 14, bajos 3, 07010 Palma de Mallorca, Illes Balears, teléfono <a href="tel:+34603471541" class="text-[#E8DCC4] underline underline-offset-4 hover:text-white">+34 603 47 15 41</a> y correo <a href="mailto:cotlliureadam@gmail.com" class="text-[#E8DCC4] underline underline-offset-4 hover:text-white">cotlliureadam@gmail.com</a>.',
   'legal.terms.p1':
     'Atendemos tanto por orden de llegada como mediante cita previa online en horario habitual (Lunes a Domingo · 9:00 – 21:30). Si no puedes acudir a una cita reservada, agradecemos que avises con antelación por teléfono o modifiques tu turno online para liberar la hora.',
   'legal.terms.p2':

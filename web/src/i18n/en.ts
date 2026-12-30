@@ -303,7 +303,7 @@ export const en: Dict = {
   'legal.eyebrow': 'Legal information',
   'legal.privacy.title': 'Privacy Policy',
   'legal.privacy.p0':
-    'The data controller for personal information collected on this website is <strong class="text-white">Brahim</strong> (sole proprietor, provisional NIF <strong class="text-white">X0000000A</strong>), owner of <strong class="text-white">Peluquería Adam Cotlliure</strong>, located at C/ de Cotlliure, 14, 07010 Palma, Illes Balears.',
+    'The data controller for personal information collected on this website is <strong class="text-white">Brahim Hajoui Bouchari</strong> (sole proprietor, NIF <strong class="text-white">04304628V</strong>), owner of <strong class="text-white">Peluquería Adam Cotlliure</strong>, located at Calle Cotlliure, 14, bajos 3, 07010 Palma de Mallorca, Illes Balears.',
   'legal.privacy.p1':
     'When you request an appointment through our online booking platform or call us by phone, we process only the information needed (name, phone number, or email address) to manage, confirm, or modify your appointment and answer your inquiries, based on fulfilling the service you requested.',
   'legal.privacy.p2':
@@ -312,7 +312,7 @@ export const en: Dict = {
     'You may exercise your rights of access, rectification, erasure, objection, restriction, and portability by writing to <a href="mailto:cotlliureadam@gmail.com" class="text-[#E8DCC4] underline underline-offset-4 hover:text-white">cotlliureadam@gmail.com</a> or calling <a href="tel:+34603471541" class="text-[#E8DCC4] underline underline-offset-4 hover:text-white">+34 603 47 15 41</a>. You also have the right to file a complaint with the Spanish Data Protection Agency (www.aepd.es).',
   'legal.terms.title': 'Terms & Legal Notice',
   'legal.terms.p0':
-    'In compliance with Spanish Law 34/2002 (LSSI-CE), this website is owned by <strong class="text-white">Brahim</strong> (sole proprietor, provisional NIF <strong class="text-white">X0000000A</strong>), owner of <strong class="text-white">Peluquería Adam Cotlliure</strong>, located at C/ de Cotlliure, 14, 07010 Palma, Illes Balears, phone <a href="tel:+34603471541" class="text-[#E8DCC4] underline underline-offset-4 hover:text-white">+34 603 47 15 41</a> and email <a href="mailto:cotlliureadam@gmail.com" class="text-[#E8DCC4] underline underline-offset-4 hover:text-white">cotlliureadam@gmail.com</a>.',
+    'In compliance with Spanish Law 34/2002 (LSSI-CE), this website is owned by <strong class="text-white">Brahim Hajoui Bouchari</strong> (sole proprietor, NIF <strong class="text-white">04304628V</strong>), owner of <strong class="text-white">Peluquería Adam Cotlliure</strong>, located at Calle Cotlliure, 14, bajos 3, 07010 Palma de Mallorca, Illes Balears, phone <a href="tel:+34603471541" class="text-[#E8DCC4] underline underline-offset-4 hover:text-white">+34 603 47 15 41</a> and email <a href="mailto:cotlliureadam@gmail.com" class="text-[#E8DCC4] underline underline-offset-4 hover:text-white">cotlliureadam@gmail.com</a>.',
   'legal.terms.p1':
     'We welcome both walk-ins and online appointments during regular opening hours (Monday to Sunday · 9:00 – 21:30). If you cannot attend a booked appointment, please let us know in advance by phone or update your slot online so another client can use it.',
   'legal.terms.p2':
