@@ -1,50 +1,33 @@
-# Última Sesión — Peluquería Adam Cotlliure (`W-B-ca`)
+# Última Sesión — Peluquería Adam Cotlliure (`W-B-Cotlliure-Adam`)
 
-**Fecha:** 23 de diciembre de 2026 (Noche)  
+**Fecha:** 30 de diciembre de 2026  
 **Rama:** `dev`  
-**Repositorio GitHub:** https://github.com/musa3101/W-Cotlliure-Adam (`dev` y `main`)  
-**Producción Cloudflare Pages:**
-- **Web 1 (Cotlliure Adam):** https://peluqueriacotlliureadam.pages.dev
-- **Web 2 (Camp Redó):** https://peluqueriacotlliureadam.pages.dev/camp-redo/
+**Repositorio Borrador (este):** https://github.com/musa3101/W-B-Cotlliure-Adam (`dev` y `main`)  
+**Repositorio Producción Limpio:** https://github.com/musa3101/W-Cotlliure-Adam- (`dev` y `main`)  
 
-**Mini-merges realizados hoy (23/12/2026):**
-- `2026-12-23T23:00:26` | `merge completo` (`dev ba6a73c` → `main 09289ea`, `push=1`): logo Sede I + paleta Oro Cotlliure en Web 1 + integración completa de Web 2 en `web/public/camp-redo/`.
-- `2026-12-23T23:06:39` | `feat(web): integrar Microsoft Clarity en Web 1 y actualizar cookies` (`main 5d64be7`, `push=1`): integración de Microsoft Clarity (`zxrhlpgz25`) y Política de Cookies en Web 1.
+**Mini-merges realizados hoy (30/12/2026):**
+- `2026-12-30T20:36:03` | `merge completo` (`dev 0f3e9ae` → `main ba32d62`, `push=1`): datos legales definitivos de Web 1 (**Brahim Hajoui Bouchari**, NIF `04304628V`, `Calle Cotlliure, 14, bajos 3, 07010 Palma de Mallorca`).
 
 ## Qué se ha hecho hoy
-- **Web 1 (`web/` — Sede I · Cotlliure Adam):**
-  - Integrado el kit oficial de logos Sede I (`Logo_CA_I.webp`, `Simbolo_CA_I.webp`, favicons y `og-shareicon.png`) y la paleta **Oro Cotlliure** (`#D4A024` / `#8A620D`).
-  - Restauradas las 4 fotos móviles del Hero y ajustada su altura (`calc(100lvh + 96px)`) para que el banner rojo no asome en Safari iOS antes de hacer scroll.
-  - Renovado `SectionDivider.astro` con **tijeras verticales y línea en oro `#D4A024`** entre secciones, y mejoradas las métricas de `02-ElEstudio.astro` (`grid-cols-2`).
-  - Integrado **Microsoft Clarity** (`zxrhlpgz25`) en `BaseLayout.astro` y actualizada la Política de Cookies en `ES · EN · AR`.
-- **Web 2 (`x/web 2 /version final/` → compilada en `web/public/camp-redo/`):**
-  - Integrado kit de logos Sede II (`Simbolo_CA_II.webp`, `Logo_CA_II.webp`, favicons), manteniendo acentos/botones en naranja `#DF6B3B`, header `CAMP REDÓ` y footer en pirámide.
-  - Hero con 3 fotos en WebP + títulos `ES · EN · AR`, banner rojo propio, `SectionDivider` en oro y `LoadingInicio` de Camp Redó.
-  - **Nuestro Trabajo:** carrusel con efecto *spotlight* automático en color al pasar por el centro + **visor a pantalla completa (`100dvw × 100dvh`)** con fondo congelado, pausa del carrusel y *swipe* táctil en móvil (4 fotos provisionales y botón *"Ver más fotos"* oculto sin borrar).
-  - **Datos reales y flujo WhatsApp:** horario L–S `9:00–21:00`, 9 reseñas reales (`4,8 ★`), formulario `/reservar` con validación anti-spam/prefijos, `/app` adaptada sin Setmore, textos legales y traducciones `ES · EN · AR` al 100 % (`i18nstack`).
-  - **Analytics, SEO y GEO:** integrado **Microsoft Clarity** (`zxrcu7i4j3`), `WebSite` + `BarberShop` JSON-LD (`"Cotlliure Adam Camp Redó"`), meta tags `geo.*` y `llms.txt`.
-  - Creado `scripts/build-camp-redo.mjs` para compilar Web 2 limpiamente en `web/public/camp-redo/` con todas las rutas reescritas a `/camp-redo/...`.
+- **Web 1 vendida y entregada.**
+- **Datos legales definitivos de Web 1:** actualizados en `web/src/pages/{privacidad,terminos}.astro` y en los 3 idiomas (`web/src/i18n/{es,en,ar}.ts`).
+- **Separación de repositorios (Borrador vs Producción):**
+  - Creado el repositorio limpio de producción **`W-Cotlliure-Adam-`** (`/Users/musa/Documents/COOKINGG!/W-Cotlliure-Adam-`) con `web/`, `scripts/`, `docs/`, `.gitignore` y **Setup de Musa 2.0** listo en rama `dev`.
+  - Conectado a la nueva cuenta de Cloudflare Pages del cliente (`main` → `npm run build` → `dist` → raíz `web`).
+  - Redirigido este repositorio borrador (`W-B-ca`) a **`https://github.com/musa3101/W-B-Cotlliure-Adam`** y respaldada toda la carpeta `x/` en `dev`.
 
 ## Archivos modificados / creados
-- **Web 1 (`web/`):** `public/{apple-touch-icon,favicon*,icon-*,manifest.webmanifest,og-shareicon.png}`, `public/logos/{Logo_CA_I,Simbolo_CA_I}.webp`, `public/camp-redo/**`, `src/layouts/BaseLayout.astro`, `src/components/{Header,Footer,SectionDivider,BackButton,AppDownloadButton}.astro`, `src/components/loading/*`, `src/sections/*`, `src/pages/{app,cookies,precios,privacidad,reservar,terminos}.astro`, `src/i18n/{es,en,ar}.ts`, `src/styles/global.css`.
-- **Web 2 (`x/web 2 /version final/`):** `astro.config.mjs`, `scripts/build-camp-redo.mjs`, `public/llms.txt`, `src/layouts/BaseLayout.astro`, `src/components/*`, `src/sections/*`, `src/pages/*`, `src/i18n/{es,en,ar}.ts`, `src/data/business.ts`.
+- **Web 1 (`web/`):** `src/pages/{privacidad,terminos}.astro`, `src/i18n/{es,en,ar}.ts`.
+- **Nuevo repo limpio:** `/Users/musa/Documents/COOKINGG!/W-Cotlliure-Adam-`.
 
 ## Problemas solucionados
-- Ocultado el asomo del banner rojo debajo de la barra flotante de Safari iOS en el Hero inicial de ambas webs.
-- Corregida la reescritura de rutas, `manifest.webmanifest`, JS e idiomas al compilar Web 2 dentro de la subruta `/camp-redo/`.
-- Detectado y corregido en Cloudflare Pages el ajuste de **Rama de producción** (`dev` → `main`) para que los merges a `main` publiquen directo en producción y `dev` quede como *Preview*.
+- Resuelto el conflicto de Cloudflare Pages al migrar el proyecto desde la cuenta personal a la cuenta nueva del cliente.
 
 ## Qué queda pendiente
-- **Datos legales definitivos (Web 1 y Web 2):** nombre completo y **NIF/CIF real** del titular autónomo (en `i18n/{es,en,ar}.ts`).
-- **Web 1 (`web/`):**
-  - Añadir foto recortada real (`.webp`) de **Brahim** en `web/src/pages/equipo.astro`.
-  - Si se quiere: sustituir `favicon.svg` antiguo por el SVG del logo nuevo y limpiar SVG antiguos sin uso en `web/public/logos/`.
-  - Añadir `llms.txt` y `WebSite` JSON-LD en Web 1 cuando se conecte el dominio.
-- **Web 2 (`Camp Redó`):**
-  - Confirmar si la dirección en Camp Redó cambia respecto a `C/ de Cotlliure, 31`.
-  - Cambiar las **4 fotos provisionales** de *Nuestro Trabajo* por fotos propias de Camp Redó (y reactivar `SHOW_MORE_PHOTOS` si hay más).
-- **Dominio definitivo:** configurar `<link rel="canonical">`, `og:url`, `sitemap.xml` en `robots.txt`, alta en Google Search Console y actualizar la URL del sitio en Microsoft Clarity.
+- **Web 1 (`W-Cotlliure-Adam-`):** añadir foto recortada real de **Brahim** en `web/src/pages/equipo.astro` (`SHOW_BRAHIM = true`) cuando la entregue.
+- **Web 2 (`Camp Redó`):** sustituir las 4 fotos provisionales de *Nuestro Trabajo* por fotos propias de Camp Redó y actualizar datos legales de la Sede II si aplica.
+- **Dominio definitivo:** conectar el dominio comprado por 5 años en la nueva cuenta de Cloudflare Pages y activar `canonical`, `sitemap.xml`, `robots.txt`, Search Console y Microsoft Clarity.
 
 ## Recomendación para la próxima sesión
-1. Recoger e insertar los datos definitivos (**NIF/CIF**, nombre completo, foto de **Brahim** y fotos propias de **Camp Redó**).
-2. Al comprar el dominio definitivo, configurar `canonical`, `sitemap.xml`, `robots.txt` y `llms.txt` de Web 1, conectar el dominio en Cloudflare Pages y verificar ambos proyectos en **Google Search Console** y **Microsoft Clarity**.
+1. Trabajar ya directamente desde la carpeta limpia **`/Users/musa/Documents/COOKINGG!/W-Cotlliure-Adam-`** (en una nueva ventana de Antigravity).
+2. Conectar el dominio definitivo en Cloudflare Pages y configurar `canonical` y `sitemap.xml`.
