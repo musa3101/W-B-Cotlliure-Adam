@@ -1,5 +1,8 @@
 ---
 import SectionDivider from "../components/SectionDivider.astro";
+
+// Interruptor para activar el enlace directo a /campredo/ cuando esté autorizado.
+const CAMP_REDO_WEB_ACTIVE = false;
 ---
 
 <section
@@ -132,9 +135,22 @@ import SectionDivider from "../components/SectionDivider.astro";
                 </svg>
                 <span data-i18n="shops.btnMaps">Ver en mapas</span>
               </a>
-              <a class="shop-btn-primary" href="/campredo/" data-i18n="shops.btnWeb">
-                Ver su web
-              </a>
+              {CAMP_REDO_WEB_ACTIVE ? (
+                <a class="shop-btn-primary" href="/campredo/" data-i18n="shops.btnWeb">
+                  Ver su web
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  class="shop-btn-primary js-open-coming-soon"
+                  data-shop="sede2"
+                  data-maps="https://maps.app.goo.gl/hdMVgPST5o5ffyAG8"
+                  data-tel="tel:+34642574392"
+                  data-i18n="shops.btnWeb"
+                >
+                  Ver su web
+                </button>
+              )}
             </div>
           </div>
         </article>
@@ -181,7 +197,10 @@ import SectionDivider from "../components/SectionDivider.astro";
               </a>
               <button
                 type="button"
-                class="shop-btn-primary js-open-maintenance"
+                class="shop-btn-primary js-open-coming-soon"
+                data-shop="sede3"
+                data-maps="https://www.google.com/maps?cid=16027846249031521258"
+                data-tel="tel:+34613969324"
                 data-i18n="shops.btnWeb"
               >
                 Ver su web
@@ -206,24 +225,26 @@ import SectionDivider from "../components/SectionDivider.astro";
     </div>
   </div>
 
-  <!-- Modal nativo de mantenimiento para Peluquería Saad Esporles -->
+  <!-- Modal nativo «Coming soon» para sedes en preparación -->
   <dialog
-    id="shopsMaintenanceDialog"
+    id="shopsComingSoonDialog"
     class="shops-dialog"
     closedby="any"
-    aria-labelledby="shopsMaintenanceTitle"
+    aria-labelledby="shopsComingSoonTitle"
   >
     <div class="shops-dialog-head">
       <div>
-        <p class="shops-dialog-kicker" data-i18n="shops.modal.kicker">Peluquería Saad Esporles</p>
-        <h3 class="shops-dialog-title" id="shopsMaintenanceTitle" data-i18n="shops.modal.title">
-          Web en mantenimiento
+        <p class="shops-dialog-kicker" id="shopsModalKicker" data-i18n="shops.modal.kicker">
+          Peluquería Saad Esporles
+        </p>
+        <h3 class="shops-dialog-title" id="shopsComingSoonTitle" data-i18n="shops.modal.title">
+          Muy pronto disponible
         </h3>
       </div>
       <button
         type="button"
         class="shops-dialog-close"
-        id="closeMaintenanceBtn"
+        id="closeComingSoonBtn"
         aria-label="Cerrar aviso"
         data-i18n-aria-label="shops.modal.closeAria"
       >
@@ -231,14 +252,15 @@ import SectionDivider from "../components/SectionDivider.astro";
       </button>
     </div>
     <p class="shops-dialog-copy" data-i18n="shops.modal.copy">
-      Estamos preparando la web de nuestra barbería en Esporles. Muy pronto estará disponible.
+      Estamos ultimando los últimos detalles. Ya queda muy poco para su lanzamiento.
     </p>
     <div class="shops-dialog-info">
-      <strong data-i18n="shops.modal.address">Carrer Nou de Sant Pere, 07190 Esporles</strong><br />
-      <span data-i18n="shops.modal.phoneLabel">Tel. 613 96 93 24</span>
+      <strong id="shopsModalAddress" data-i18n="shops.modal.address">Carrer Nou de Sant Pere, 07190 Esporles</strong><br />
+      <span id="shopsModalPhone" data-i18n="shops.modal.phoneLabel">Tel. 613 96 93 24</span>
     </div>
     <div class="shops-dialog-actions">
       <a
+        id="shopsModalMaps"
         class="shop-btn-secondary"
         href="https://www.google.com/maps?cid=16027846249031521258"
         target="_blank"
@@ -247,7 +269,7 @@ import SectionDivider from "../components/SectionDivider.astro";
       >
         Ver en mapas
       </a>
-      <a class="shop-btn-primary" href="tel:+34613969324" data-i18n="shops.modal.callBtn">
+      <a id="shopsModalCall" class="shop-btn-primary" href="tel:+34613969324" data-i18n="shops.modal.callBtn">
         Llamar ahora
       </a>
     </div>
@@ -267,9 +289,8 @@ import SectionDivider from "../components/SectionDivider.astro";
     inset: 0;
     pointer-events: none;
     background:
-      radial-gradient(ellipse 62% 48% at 50% 18%, rgba(20, 54, 43, 0.38) 0%, rgba(20, 54, 43, 0) 70%),
-      radial-gradient(ellipse 46% 36% at 50% 56%, rgba(var(--shop-accent-rgb), 0.11) 0%, rgba(var(--shop-accent-rgb), 0) 72%),
-      radial-gradient(ellipse 70% 24% at 50% 96%, rgba(var(--shop-accent-rgb), 0.08) 0%, rgba(10, 10, 10, 0) 75%);
+      radial-gradient(ellipse 58% 42% at 50% 24%, rgba(20, 54, 43, 0.34) 0%, rgba(20, 54, 43, 0) 68%),
+      radial-gradient(ellipse 46% 34% at 50% 56%, rgba(var(--shop-accent-rgb), 0.1) 0%, rgba(var(--shop-accent-rgb), 0) 68%);
   }
 
   .shops-ambient-sheen {
@@ -314,6 +335,13 @@ import SectionDivider from "../components/SectionDivider.astro";
 
   .shops-track::-webkit-scrollbar { display: none; }
 
+  .shops-track:focus { outline: none; }
+  .shops-track:focus-visible {
+    outline: 1px solid rgba(var(--shop-accent-rgb), 0.35);
+    outline-offset: 6px;
+    border-radius: 16px;
+  }
+
   .shop-card {
     flex: 0 0 100%;
     width: 100%;
@@ -338,7 +366,7 @@ import SectionDivider from "../components/SectionDivider.astro";
       scroll-snap-type: x mandatory;
       overscroll-behavior-x: contain;
       scrollbar-width: none;
-      padding: 0.25rem 0.25rem 0.75rem;
+      padding: 0.25rem 0.5rem 1.5rem;
       will-change: auto;
       touch-action: manipulation;
     }
@@ -667,6 +695,12 @@ import SectionDivider from "../components/SectionDivider.astro";
     color: var(--shop-accent);
   }
 
+  .shops-dialog-close:focus { outline: none; }
+  .shops-dialog-close:focus-visible {
+    outline: 2px solid var(--shop-accent);
+    outline-offset: 2px;
+  }
+
   .shops-dialog-copy {
     margin: 0.85rem 0 1.25rem;
     font-size: 0.96rem;
@@ -694,19 +728,50 @@ import SectionDivider from "../components/SectionDivider.astro";
 </style>
 
 <script>
+  import { getCurrentLang, t } from "../i18n/engine";
+
   const sectionEl = document.getElementById("nuestras-barberias");
-  const dialog = document.getElementById("shopsMaintenanceDialog") as HTMLDialogElement | null;
-  const closeBtn = document.getElementById("closeMaintenanceBtn");
+  const dialog = document.getElementById("shopsComingSoonDialog") as HTMLDialogElement | null;
+  const closeBtn = document.getElementById("closeComingSoonBtn");
+  const modalKicker = document.getElementById("shopsModalKicker");
+  const modalAddress = document.getElementById("shopsModalAddress");
+  const modalPhone = document.getElementById("shopsModalPhone");
+  const modalMaps = document.getElementById("shopsModalMaps") as HTMLAnchorElement | null;
+  const modalCall = document.getElementById("shopsModalCall") as HTMLAnchorElement | null;
   const track = document.getElementById("shopsTrack");
   const dots = Array.from(document.querySelectorAll<HTMLButtonElement>(".shops-dot"));
   const statusEl = document.getElementById("shopsCarouselStatus");
 
-  const bindMaintenanceButtons = () => {
+  const bindComingSoonButtons = () => {
     if (!dialog) return;
-    document.querySelectorAll(".js-open-maintenance").forEach((btn) => {
-      if ((btn as HTMLElement).dataset.bound === "1") return;
-      (btn as HTMLElement).dataset.bound = "1";
+    document.querySelectorAll<HTMLButtonElement>(".js-open-coming-soon").forEach((btn) => {
+      if (btn.dataset.bound === "1") return;
+      btn.dataset.bound = "1";
       btn.addEventListener("click", () => {
+        const shopId = btn.dataset.shop || "sede3";
+        const mapsUrl = btn.dataset.maps || "";
+        const telHref = btn.dataset.tel || "";
+        const lang = getCurrentLang();
+
+        const kickerKey = `shops.modal.${shopId}.kicker`;
+        const addressKey = `shops.modal.${shopId}.address`;
+        const phoneKey = `shops.modal.${shopId}.phoneLabel`;
+
+        if (modalKicker) {
+          modalKicker.setAttribute("data-i18n", kickerKey);
+          modalKicker.textContent = t(kickerKey, lang);
+        }
+        if (modalAddress) {
+          modalAddress.setAttribute("data-i18n", addressKey);
+          modalAddress.textContent = t(addressKey, lang);
+        }
+        if (modalPhone) {
+          modalPhone.setAttribute("data-i18n", phoneKey);
+          modalPhone.textContent = t(phoneKey, lang);
+        }
+        if (modalMaps && mapsUrl) modalMaps.href = mapsUrl;
+        if (modalCall && telHref) modalCall.href = telHref;
+
         stopAutoplay();
         dialog.showModal();
       });
@@ -803,7 +868,7 @@ import SectionDivider from "../components/SectionDivider.astro";
     lastClone.setAttribute("aria-hidden", "true");
     track.insertBefore(lastClone, originals[0]);
     track.appendChild(firstClone);
-    bindMaintenanceButtons();
+    bindComingSoonButtons();
     mobileActive = true;
     applyMobileTransform(1, false);
     startAutoplay();
@@ -819,7 +884,7 @@ import SectionDivider from "../components/SectionDivider.astro";
   }
 
   if (track) {
-    bindMaintenanceButtons();
+    bindComingSoonButtons();
 
     track.addEventListener("transitionend", (e) => {
       if (!mobileActive || e.target !== track || e.propertyName !== "transform") return;

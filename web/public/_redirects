@@ -1,0 +1,4 @@
+# Temporal: redirigir /campredo/* a la pantalla Coming soon hasta autorización de lanzamiento
+/campredo /campredo-proximamente 302
+/campredo/ /campredo-proximamente 302
+/campredo/* /campredo-proximamente 302
