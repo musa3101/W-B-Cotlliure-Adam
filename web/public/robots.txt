@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /campredo-proximamente
+
+Sitemap: https://adamcotlliure.com/sitemap.xml

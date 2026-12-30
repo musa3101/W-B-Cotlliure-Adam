@@ -1,0 +1,14 @@
+# Peluquería Adam Cotlliure
+
+> Barbería y peluquería de barrio en s'Escorxador, Palma de Mallorca (desde 2017).
+
+- **Web oficial:** https://adamcotlliure.com
+- **Dirección:** C/ de Cotlliure, 14, 07010 Palma, Illes Balears
+- **Horario:** Lunes a domingo, 09:00–21:00
+- **Páginas principales:**
+  - [Inicio](https://adamcotlliure.com/)
+  - [Precios y servicios](https://adamcotlliure.com/precios)
+  - [Reservar cita](https://adamcotlliure.com/reservar)
+  - [Nuestro trabajo](https://adamcotlliure.com/trabajos)
+  - [Equipo](https://adamcotlliure.com/equipo)
+  - [CADAM App](https://adamcotlliure.com/app)

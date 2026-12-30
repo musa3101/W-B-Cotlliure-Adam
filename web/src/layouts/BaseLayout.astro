@@ -19,6 +19,8 @@ const {
   descKey,
   transparentHeader = false,
 } = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://adamcotlliure.com').toString();
 ---
 
 <!doctype html>
@@ -39,22 +41,58 @@ const {
     </script>
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
     <meta name="theme-color" content="#0A0A0A" />
 
     <!-- Favicons & Manifest -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="application-name" content="Peluquería Cotlliure Adam" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
-    <meta property="og:site_name" content={BUSINESS.name} />
+    <meta property="og:site_name" content="Peluquería Cotlliure Adam" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/og-shareicon.png" />
+    <meta property="og:image" content="https://adamcotlliure.com/og-shareicon.png" />
+
+    <!-- Datos estructurados para Google Site Name y negocio local -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            name: "Peluquería Cotlliure Adam",
+            alternateName: ["Peluquería Adam Cotlliure", "Cotlliure Adam"],
+            url: "https://adamcotlliure.com/",
+          },
+          {
+            "@type": "BarberShop",
+            name: "Peluquería Cotlliure Adam",
+            url: "https://adamcotlliure.com/",
+            telephone: BUSINESS.phoneDisplay,
+            email: BUSINESS.email,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: BUSINESS.address,
+              addressLocality: "Palma",
+              addressRegion: "Illes Balears",
+              postalCode: "07010",
+              addressCountry: "ES",
+            },
+            sameAs: [BUSINESS.instagramUrl, BUSINESS.mapsUrl],
+          },
+        ],
+      })}
+    />
 
     <!-- Typography: Preconnect + Non-blocking async stylesheets for Fontshare & Google Fonts -->
     <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
