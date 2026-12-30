@@ -1,0 +1,1001 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BackButton from '../components/BackButton.astro';
+import RedRibbon from '../components/RedRibbon.astro';
+import LoadingNuestraApp from '../components/loading/LoadingNuestraApp.astro';
+import { BUSINESS } from '../data/business';
+
+const APP_RIBBON_ITEMS = [
+  'SIN VISITAR LA APP STORE',
+  '3 SIMPLES TOQUES',
+  'EN TU MÓVIL PARA TU PRÓXIMA RESERVA',
+] as const;
+
+const APP_MOCKUPS = [
+  {
+    src: '/images/app/app-1-inicio.webp',
+    width: 708,
+    height: 1031,
+    isDetailCrop: true,
+    alt: 'Pantalla de inicio de CADAM App en iPhone',
+  },
+  {
+    src: '/images/app/app-2-bienvenida.webp',
+    width: 529,
+    height: 1055,
+    isDetailCrop: false,
+    alt: 'Pantalla de bienvenida de CADAM App',
+  },
+  {
+    src: '/images/app/app-3-servicios.webp',
+    width: 529,
+    height: 1051,
+    isDetailCrop: false,
+    alt: 'Selección de servicios en CADAM App',
+  },
+  {
+    src: '/images/app/app-4-calendario.webp',
+    width: 530,
+    height: 1051,
+    isDetailCrop: false,
+    alt: 'Calendario y horarios disponibles en CADAM App',
+  },
+  {
+    src: '/images/app/app-5-confirmada.webp',
+    width: 529,
+    height: 1051,
+    isDetailCrop: false,
+    alt: 'Confirmación de cita reservada en CADAM App',
+  },
+  {
+    src: '/images/app/app-6-cierre.webp',
+    width: 754,
+    height: 1032,
+    isDetailCrop: true,
+    alt: 'Vista de cierre de CADAM App en pantalla de inicio',
+  },
+] as const;
+---
+
+<BaseLayout
+  title={`CADAM App | ${BUSINESS.name}`}
+  description={`Instala la aplicación móvil de ${BUSINESS.name} en tu iPhone o Android y pide tu cita en segundos.`}
+  titleKey="meta.app.title"
+  descKey="meta.app.desc"
+>
+  <LoadingNuestraApp />
+  <section class="min-h-[calc(100lvh-4rem)] bg-[#0A0A0A] pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28 overflow-x-clip">
+    <div class="mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-10">
+      <div class="mx-auto max-w-[1080px] flex flex-col gap-8 sm:gap-12">
+        <!-- Cabecera limpia -->
+        <header class="flex flex-col items-start gap-3 max-w-[64ch]">
+          <h1 data-whisper class="font-display uppercase text-[#FAF8F5]" data-i18n="appPage.title">
+            Descarga nuestra app
+          </h1>
+          <p class="text-[#FAF8F5]/80" data-i18n="appPage.subtitle">
+            Lleva Peluquería Barbería Camp Redó en tu pantalla de inicio y pide tu cita por WhatsApp en un segundo, sin volver a buscar enlaces.
+          </p>
+        </header>
+
+        <!-- Pestañas Safari / Google -->
+        <div
+          class="inline-flex items-center gap-1.5 p-1.5 bg-[#0F1A15] border border-[#E8DCC4]/16 rounded-full self-start"
+          role="tablist"
+          aria-label="Elegir dispositivo"
+          data-i18n-attr="aria-label:appPage.osTablistAria"
+        >
+          <button
+            type="button"
+            class="app-os-tab is-active inline-flex items-center gap-2 min-h-[42px] px-4.5 rounded-full font-subtitle text-[12px] font-semibold tracking-[0.1em] uppercase cursor-pointer transition-[background-color,color] duration-200"
+            role="tab"
+            aria-selected="true"
+            data-os-tab="ios"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+            </svg>
+            <span data-i18n="appPage.tabSafari">Safari</span>
+          </button>
+
+          <button
+            type="button"
+            class="app-os-tab inline-flex items-center gap-2 min-h-[42px] px-4.5 rounded-full font-subtitle text-[12px] font-semibold tracking-[0.1em] uppercase cursor-pointer transition-[background-color,color] duration-200"
+            role="tab"
+            aria-selected="false"
+            data-os-tab="android"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true">
+              <path d="M17.523 15.341a1.003 1.003 0 0 1-1.002-1.002c0-.553.449-1.002 1.002-1.002.553 0 1.002.449 1.002 1.002 0 .553-.449 1.002-1.002 1.002m-11.046 0a1.003 1.003 0 0 1-1.002-1.002c0-.553.449-1.002 1.002-1.002.553 0 1.002.449 1.002 1.002 0 .553-.449 1.002-1.002 1.002m11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.567.416.416 0 0 0-.568.152L17.136 8.95a11.98 11.98 0 0 0-5.136-1.15c-1.84 0-3.58.41-5.136 1.15L4.841 5.446a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.567l1.997 3.46C2.688 11.186.343 14.658 0 18.76h24c-.343-4.102-2.688-7.574-6.118-9.439" />
+            </svg>
+            <span data-i18n="appPage.tabGoogle">Google</span>
+          </button>
+        </div>
+
+        <!-- 3 pasos iPhone (Safari): carrusel en móvil, 2+1 centrada en tablet, 3 cols en PC -->
+        <section id="steps-ios" class="app-steps-grid" aria-label="Pasos en iPhone" data-i18n-attr="aria-label:appPage.iosAria">
+          <article class="app-step-card">
+            <div class="app-step-head">
+              <span class="app-step-num" data-i18n="appPage.ios.0.num">Paso 01</span>
+              <h3 data-whisper class="app-step-title" data-i18n="appPage.ios.0.title">Abre Compartir en Safari</h3>
+              <p class="app-step-desc" data-i18n-html="appPage.ios.0.desc">
+                Pulsa <strong>Descarga la app</strong> abajo y, en la barra inferior de Safari, toca el icono <strong>Compartir</strong>.
+              </p>
+            </div>
+            <div class="app-ui-mock" aria-hidden="true">
+              <div class="app-mock-url" data-i18n="appPage.mock.url">campredo · Reserva directa</div>
+              <div class="app-mock-bar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6" /></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6" /></svg>
+                <span class="app-mock-circle-focus">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v12" /><path d="m7 8 5-5 5 5" /><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" />
+                  </svg>
+                  <svg class="app-mock-hand" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#081712" stroke-width="1.6"><path d="M10 11V4a1.5 1.5 0 0 1 3 0v5h1.5a1.5 1.5 0 0 1 1.5 1.5v.5h1a1.5 1.5 0 0 1 1.5 1.5v4.5a5 5 0 0 1-5 5H11a5 5 0 0 1-4.5-2.8L4.7 15a1.4 1.4 0 0 1 2-1.8L10 15.5z" /></svg>
+                </span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M4 16V6a2 2 0 0 1 2-2h10" /></svg>
+              </div>
+            </div>
+          </article>
+
+          <article class="app-step-card">
+            <div class="app-step-head">
+              <span class="app-step-num" data-i18n="appPage.ios.1.num">Paso 02</span>
+              <h3 data-whisper class="app-step-title" data-i18n="appPage.ios.1.title">Desplázate hasta Añadir a inicio</h3>
+              <p class="app-step-desc" data-i18n-html="appPage.ios.1.desc">
+                Si no lo ves a la primera, toca <strong>Más (···)</strong> y desliza hacia abajo en el menú.
+              </p>
+            </div>
+            <div class="app-ui-mock" aria-hidden="true">
+              <div class="app-mock-actions">
+                <div class="app-mock-action">
+                  <span class="app-mock-action-dot">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+                  </span>
+                  <span data-i18n="appPage.mock.copy">Copiar</span>
+                </div>
+                <div class="app-mock-action">
+                  <span class="app-mock-action-dot">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                  </span>
+                  <span data-i18n="appPage.mock.favorites">Favoritos</span>
+                </div>
+                <div class="app-mock-action">
+                  <span class="app-mock-action-dot">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="14" r="4" /><circle cx="18" cy="14" r="4" /><path d="M10 14h4" /></svg>
+                  </span>
+                  <span data-i18n="appPage.mock.reading">Lectura</span>
+                </div>
+                <div class="app-mock-action app-mock-action--active">
+                  <span class="app-mock-circle-focus">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" /></svg>
+                    <svg class="app-mock-hand" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#081712" stroke-width="1.6"><path d="M10 11V4a1.5 1.5 0 0 1 3 0v5h1.5a1.5 1.5 0 0 1 1.5 1.5v.5h1a1.5 1.5 0 0 1 1.5 1.5v4.5a5 5 0 0 1-5 5H11a5 5 0 0 1-4.5-2.8L4.7 15a1.4 1.4 0 0 1 2-1.8L10 15.5z" /></svg>
+                  </span>
+                  <span data-i18n="appPage.mock.more">Más</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="app-step-card md:col-span-2 md:w-full md:max-w-[52%] md:mx-auto lg:col-span-1 lg:max-w-none">
+            <div class="app-step-head">
+              <span class="app-step-num" data-i18n="appPage.ios.2.num">Paso 03</span>
+              <h3 data-whisper class="app-step-title" data-i18n="appPage.ios.2.title">Confirma el nombre y Añadir</h3>
+              <p class="app-step-desc" data-i18n-html="appPage.ios.2.desc">
+                Pulsa <strong>Añadir a la pantalla de inicio</strong>, confirma el nombre <strong>CADAM App</strong> y ¡listo!
+              </p>
+            </div>
+            <div class="app-ui-mock" aria-hidden="true">
+              <div class="app-mock-sheet">
+                <div class="app-mock-row">
+                  <span data-i18n="appPage.mock.findInPage">Buscar en la página</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
+                </div>
+                <div class="app-mock-row app-mock-row--active">
+                  <span data-i18n="appPage.mock.addToHome">Añadir a la pantalla de inicio</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M12 8v8M8 12h8" /></svg>
+                </div>
+                <div class="app-mock-row">
+                  <span data-i18n="appPage.mock.markup">Marcación</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><path d="m9 14 3-7 3 7" /></svg>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- 3 pasos Android (Google / Chrome) -->
+        <section id="steps-android" class="app-steps-grid" aria-label="Pasos en Android" data-i18n-attr="aria-label:appPage.androidAria" hidden>
+          <article class="app-step-card">
+            <div class="app-step-head">
+              <span class="app-step-num" data-i18n="appPage.android.0.num">Paso 01</span>
+              <h3 data-whisper class="app-step-title" data-i18n="appPage.android.0.title">Abre el menú de Chrome (⋮)</h3>
+              <p class="app-step-desc" data-i18n-html="appPage.android.0.desc">
+                Pulsa <strong>Descarga la app</strong> abajo y toca los <strong>tres puntos (⋮)</strong> arriba a la derecha en Chrome.
+              </p>
+            </div>
+            <div class="app-ui-mock" aria-hidden="true">
+              <div class="app-mock-url" data-i18n="appPage.mock.url">campredo · Reserva directa</div>
+              <div class="app-mock-bar" style="justify-content: flex-end">
+                <span class="app-mock-circle-focus">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="19" r="2" /></svg>
+                  <svg class="app-mock-hand" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#081712" stroke-width="1.6"><path d="M10 11V4a1.5 1.5 0 0 1 3 0v5h1.5a1.5 1.5 0 0 1 1.5 1.5v.5h1a1.5 1.5 0 0 1 1.5 1.5v4.5a5 5 0 0 1-5 5H11a5 5 0 0 1-4.5-2.8L4.7 15a1.4 1.4 0 0 1 2-1.8L10 15.5z" /></svg>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <article class="app-step-card">
+            <div class="app-step-head">
+              <span class="app-step-num" data-i18n="appPage.android.1.num">Paso 02</span>
+              <h3 data-whisper class="app-step-title" data-i18n="appPage.android.1.title">Pulsa «Añadir a pantalla de inicio»</h3>
+              <p class="app-step-desc" data-i18n-html="appPage.android.1.desc">
+                En el menú desplegable selecciona <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.
+              </p>
+            </div>
+            <div class="app-ui-mock" aria-hidden="true">
+              <div class="app-mock-sheet">
+                <div class="app-mock-row"><span data-i18n="appPage.mock.newTab">Nueva pestaña</span></div>
+                <div class="app-mock-row app-mock-row--active">
+                  <span data-i18n="appPage.mock.addToHomeAndroid">Añadir a pantalla de inicio</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></svg>
+                </div>
+                <div class="app-mock-row"><span data-i18n="appPage.mock.share">Compartir...</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="app-step-card md:col-span-2 md:w-full md:max-w-[52%] md:mx-auto lg:col-span-1 lg:max-w-none">
+            <div class="app-step-head">
+              <span class="app-step-num" data-i18n="appPage.android.2.num">Paso 03</span>
+              <h3 data-whisper class="app-step-title" data-i18n="appPage.android.2.title">Confirma «Instalar» o «Añadir»</h3>
+              <p class="app-step-desc" data-i18n-html="appPage.android.2.desc">
+                El icono oficial de <strong>Cotlliure Adam</strong> aparecerá en tu pantalla para entrar directo a tus citas.
+              </p>
+            </div>
+            <div class="app-ui-mock" aria-hidden="true">
+              <div class="app-mock-home-badge">
+                <img src="/logos/Simbolo_CA_II.webp" alt="" width="38" height="37" />
+                <div>
+                  <strong>CADAM App</strong>
+                  <span data-i18n="appPage.mock.shortcut">Acceso directo en tu móvil</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Navegación móvil entre pasos -->
+        <div class="app-steps-nav flex md:hidden items-center justify-center gap-5 -mt-2 mb-2" aria-label="Navegación entre pasos" data-i18n-attr="aria-label:appPage.stepsNavAria">
+          <button
+            type="button"
+            class="app-steps-arrow inline-flex items-center justify-center w-11 h-11 text-[#D4A024] text-xl font-bold cursor-pointer disabled:opacity-35 disabled:cursor-default transition-transform hover:scale-110"
+            id="app-step-prev"
+            aria-label="Paso anterior"
+            data-i18n-attr="aria-label:appPage.prevStepAria"
+          >
+            ←
+          </button>
+          <span class="inline-flex items-baseline gap-1.5 font-subtitle text-[13px] font-semibold tracking-[0.14em] min-w-[46px] justify-center">
+            <span class="text-[#E8DCC4] font-bold" id="app-step-current">1</span>
+            <span class="text-[#FAF8F5]/40" aria-hidden="true">/</span>
+            <span class="text-[#E8DCC4] font-bold">3</span>
+          </span>
+          <button
+            type="button"
+            class="app-steps-arrow inline-flex items-center justify-center w-11 h-11 text-[#D4A024] text-xl font-bold cursor-pointer disabled:opacity-35 disabled:cursor-default transition-transform hover:scale-110"
+            id="app-step-next"
+            aria-label="Paso siguiente"
+            data-i18n-attr="aria-label:appPage.nextStepAria"
+          >
+            →
+          </button>
+        </div>
+
+        <!-- Cinta marquesina roja intermedia -->
+        <RedRibbon
+          items={APP_RIBBON_ITEMS}
+          itemKeys={['ribbon.app.0', 'ribbon.app.1', 'ribbon.app.2']}
+          ariaLabel="Sin visitar la App Store · 3 simples toques"
+          ariaLabelKey="ribbon.app.aria"
+          class="!w-screen ml-[calc(50%-50vw)]"
+        />
+
+        <!-- Bloque CTA unificado -->
+        <div class="app-cta-showcase mx-auto w-full max-w-3xl">
+          <div class="app-cta-visual" aria-hidden="true">
+            <div class="ca-dock-icon">
+              <img src="/logos/Simbolo_CA_II.webp" alt="" width="46" height="45" />
+            </div>
+            <span class="ca-dock-label">CADAM App</span>
+          </div>
+
+          <div class="app-cta-copy">
+            <h2 data-whisper data-i18n="appPage.ctaTitle">¿Listo para instalarla ahora?</h2>
+            <p data-i18n="appPage.ctaDesc">Abre nuestra plataforma de reservas desde tu móvil y añade CADAM App en menos de un minuto.</p>
+          </div>
+
+          <a
+            href={BUSINESS.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+          >
+            <span data-i18n="appPage.ctaBtn">Descarga la app</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <!-- Reveal centrado del icono en el dock del iPhone -->
+        <div id="app-dock-reveal" class="flex items-center justify-center py-2 sm:py-4">
+          <img
+            id="app-dock-img"
+            src="/images/app/app-dock.webp"
+            width="1143"
+            height="864"
+            alt="Icono de CADAM App en el dock del iPhone"
+            loading="eager"
+            decoding="async"
+            class="w-[260px] sm:w-[340px] md:w-[400px] lg:w-[440px] h-auto object-contain mx-auto drop-shadow-[0_28px_55px_rgba(0,0,0,0.75)] select-none will-change-transform"
+          />
+        </div>
+
+        <!-- Carrusel infinito de 5 mockups reales en WebP transparente -->
+        <figure class="app-preview-showcase w-full">
+          <figcaption class="app-preview-caption" data-i18n="appPage.previewCaption">Así lucirá Cotlliure Adam en tu móvil</figcaption>
+          <div id="app-marquee" dir="ltr" class="galeria-marquee group" role="region" aria-label="Vista previa de CADAM App en móvil" data-i18n-attr="aria-label:appPage.previewAria">
+            <div id="app-marquee-track" class="galeria-marquee-track">
+              {[0, 1].map((groupIdx) => (
+                <div class="galeria-marquee-group" aria-hidden={groupIdx === 1 ? 'true' : undefined}>
+                  {APP_MOCKUPS.map((mockup) => (
+                    <div class="shrink-0 flex items-center justify-center">
+                      <img
+                        src={mockup.src}
+                        width={mockup.width}
+                        height={mockup.height}
+                        alt={groupIdx === 1 ? '' : mockup.alt}
+                        loading="eager"
+                        decoding="async"
+                        class:list={[
+                          'w-auto object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.65)] select-none',
+                          mockup.isDetailCrop
+                            ? 'h-[410px] sm:h-[450px] md:h-[475px] lg:h-[510px] app-detail-fade'
+                            : 'h-[460px] sm:h-[500px] md:h-[520px] lg:h-[560px]',
+                        ]}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </figure>
+
+        <!-- Botón oficial Volver atrás con memoria -->
+        <div class="pt-4 text-center">
+          <BackButton fallbackHref="/" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .app-os-tab {
+    color: rgba(232, 220, 196, 0.72);
+    background: transparent;
+  }
+
+  .app-os-tab.is-active {
+    background: #E8DCC4;
+    color: #081712;
+  }
+
+  .app-steps-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(18px, 3vw, 24px);
+  }
+
+  .app-steps-grid[hidden] {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .app-steps-grid {
+      display: flex;
+      flex-direction: row;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      gap: 14px;
+    }
+
+    .app-steps-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .app-step-card {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .app-steps-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .app-steps-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .app-step-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    padding: clamp(20px, 3vw, 26px);
+    background: #0F1A15;
+    border: 1px solid rgba(232, 220, 196, 0.14);
+    border-radius: 18px;
+    transition: border-color 220ms cubic-bezier(0.23, 1, 0.32, 1), transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .app-step-card:hover {
+    border-color: rgba(223, 107, 59, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .app-step-head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .app-step-num {
+    font-family: var(--font-subtitle);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #D4A024;
+  }
+
+  .app-step-title {
+    margin: 0;
+    font-family: var(--font-subtitle);
+    font-size: clamp(1.12rem, 1.8vw, 1.32rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: #FAF8F5;
+  }
+
+  .app-step-desc {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: rgba(232, 220, 196, 0.78);
+  }
+
+  .app-step-desc strong {
+    color: #FAF8F5;
+    font-weight: 600;
+  }
+
+  .app-ui-mock {
+    position: relative;
+    width: 100%;
+    min-height: 172px;
+    border-radius: 14px;
+    background: #FAF8F5;
+    color: #111413;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: inset 0 0 0 1px rgba(8, 23, 18, 0.08);
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .app-mock-url {
+    margin-inline: auto;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #EFECE6;
+    color: #4E5350;
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    font-weight: 500;
+  }
+
+  .app-mock-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+    color: #9CA3AF;
+  }
+
+  .app-mock-circle-focus {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #081712;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 5px #EFECE6, 0 0 0 6.5px rgba(223, 107, 59, 0.35), 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  .app-mock-hand {
+    position: absolute;
+    right: -8px;
+    bottom: -10px;
+    width: 22px;
+    height: 22px;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28));
+  }
+
+  .app-mock-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    align-items: start;
+    text-align: center;
+  }
+
+  .app-mock-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    line-height: 1.2;
+    color: #9CA3AF;
+  }
+
+  .app-mock-action--active {
+    color: #081712;
+    font-weight: 600;
+  }
+
+  .app-mock-action-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #EFECE6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #9CA3AF;
+  }
+
+  .app-mock-sheet {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .app-mock-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    color: #9CA3AF;
+    background: #F4F1EA;
+  }
+
+  .app-mock-row--active {
+    color: #081712;
+    font-weight: 600;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 2px #14362B, 0 6px 16px rgba(8, 23, 18, 0.12);
+  }
+
+  .app-mock-home-badge {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #081712;
+    color: #FAF8F5;
+    margin-inline: auto;
+    border: 1px solid rgba(232, 220, 196, 0.18);
+  }
+
+  .app-mock-home-badge img {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    object-fit: contain;
+    background: #0A0A0A;
+    padding: 4px;
+  }
+
+  .app-mock-home-badge strong {
+    display: block;
+    font-size: 0.82rem;
+    line-height: 1.2;
+  }
+
+  .app-mock-home-badge span {
+    font-size: 0.68rem;
+    color: rgba(232, 220, 196, 0.72);
+  }
+
+  /* Bloque CTA unificado */
+  .app-cta-showcase {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    padding: clamp(32px, 6vw, 52px) clamp(22px, 5vw, 48px);
+    border-radius: 24px;
+    background: linear-gradient(165deg, #12261E 0%, #0C1813 55%, #09100D 100%);
+    border: 1px solid rgba(232, 220, 196, 0.16);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+  }
+
+  .app-cta-showcase::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, rgba(223, 107, 59, 0.75) 50%, transparent 100%);
+  }
+
+  .app-cta-visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+    transition: transform 700ms cubic-bezier(0.23, 1, 0.32, 1), opacity 600ms ease-out;
+  }
+
+  .app-cta-showcase.is-revealed .app-cta-visual {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .app-cta-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    max-width: 44ch;
+  }
+
+  .app-cta-copy h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 3.2vw, 2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: #FAF8F5;
+  }
+
+  .app-cta-copy p {
+    margin: 0;
+    color: rgba(232, 220, 196, 0.78);
+  }
+
+  .ca-dock-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #10241C, #070D0A);
+    border: 1px solid rgba(232, 220, 196, 0.24);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .ca-dock-icon img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+  }
+
+  .ca-dock-label {
+    font-family: var(--font-subtitle);
+    font-size: 11px;
+    font-weight: 600;
+    color: #E8DCC4;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* Carrusel infinito de 5 mockups reales */
+  .app-preview-showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+    margin: clamp(24px, 5vw, 48px) 0 0;
+  }
+
+  .app-preview-caption {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 2.4vw, 1.55rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    background: linear-gradient(90deg, #E8DCC4 0%, #D4A024 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .galeria-marquee {
+    position: relative;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    overflow: hidden;
+    padding-block: 16px;
+    user-select: none;
+  }
+
+  @media (min-width: 1024px) {
+    .galeria-marquee {
+      width: 100%;
+      max-width: 1180px;
+      margin-inline: auto;
+    }
+  }
+
+  .galeria-marquee::before,
+  .galeria-marquee::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: clamp(28px, 8vw, 120px);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .galeria-marquee::before {
+    left: 0;
+    background: linear-gradient(90deg, #0A0A0A 0%, transparent 100%);
+  }
+
+  .galeria-marquee::after {
+    right: 0;
+    background: linear-gradient(270deg, #0A0A0A 0%, transparent 100%);
+  }
+
+  @keyframes appMarqueeScroll {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .galeria-marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: appMarqueeScroll 32s linear infinite;
+    animation-play-state: paused;
+  }
+
+  .galeria-marquee-track.is-running {
+    animation-play-state: running;
+  }
+
+  @media (hover: hover) {
+    .galeria-marquee:hover .galeria-marquee-track.is-running {
+      animation-play-state: paused;
+    }
+  }
+
+  .galeria-marquee-group {
+    display: flex;
+    align-items: center;
+    gap: clamp(22px, 4.5vw, 68px);
+    padding-right: clamp(140px, 24vw, 320px);
+    flex-shrink: 0;
+  }
+
+  .app-detail-fade {
+    -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 80%, transparent 100%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .galeria-marquee-track {
+      animation: none;
+    }
+
+    .app-cta-visual {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var tabs = document.querySelectorAll('[data-os-tab]');
+    var ios = document.getElementById('steps-ios');
+    var android = document.getElementById('steps-android');
+    var prevBtn = document.getElementById('app-step-prev');
+    var nextBtn = document.getElementById('app-step-next');
+    var currentStepEl = document.getElementById('app-step-current');
+
+    function getActiveGrid() {
+      return ios && !ios.hidden ? ios : android;
+    }
+
+    function updateNav() {
+      var grid = getActiveGrid();
+      if (!grid || !currentStepEl || !prevBtn || !nextBtn) return;
+      var w = grid.clientWidth || 1;
+      var idx = Math.round(grid.scrollLeft / w);
+      idx = Math.max(0, Math.min(2, idx));
+      currentStepEl.textContent = String(idx + 1);
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === 2;
+    }
+
+    [ios, android].forEach(function (grid) {
+      if (!grid) return;
+      grid.addEventListener('scroll', updateNav, { passive: true });
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        var grid = getActiveGrid();
+        if (!grid) return;
+        grid.scrollBy({ left: -grid.clientWidth, behavior: 'smooth' });
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        var grid = getActiveGrid();
+        if (!grid) return;
+        grid.scrollBy({ left: grid.clientWidth, behavior: 'smooth' });
+      });
+    }
+
+    tabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var os = btn.getAttribute('data-os-tab');
+        tabs.forEach(function (t) {
+          var active = t === btn;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        if (ios && android) {
+          ios.hidden = os !== 'ios';
+          android.hidden = os !== 'android';
+          var activeGrid = getActiveGrid();
+          if (activeGrid) activeGrid.scrollLeft = 0;
+          updateNav();
+        }
+      });
+    });
+
+    updateNav();
+
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Arrancar el carrusel justo en Slide 1 al entrar en pantalla al hacer scroll
+    var marqueeEl = document.getElementById('app-marquee');
+    var marqueeTrack = document.getElementById('app-marquee-track');
+    if (marqueeEl && marqueeTrack && !reducedMotion) {
+      if ('IntersectionObserver' in window) {
+        var marqueeObs = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                marqueeTrack.classList.add('is-running');
+                marqueeObs.disconnect();
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+        marqueeObs.observe(marqueeEl);
+      } else {
+        marqueeTrack.classList.add('is-running');
+      }
+    }
+
+    // Reveal suave del visual del bloque CTA
+    var showcase = document.querySelector('.app-cta-showcase');
+    if (showcase) {
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        showcase.classList.add('is-revealed');
+      } else {
+        var obs = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                showcase.classList.add('is-revealed');
+                obs.disconnect();
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        obs.observe(showcase);
+      }
+    }
+  })();
+</script>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const dockReveal = document.getElementById('app-dock-reveal');
+  const dockImg = document.getElementById('app-dock-img');
+
+  if (dockReveal && dockImg) {
+    const mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.fromTo(
+        dockImg,
+        {
+          y: -64,
+          scale: 0.88,
+          opacity: 0.12,
+          filter: 'blur(6px)',
+          force3D: true,
+        },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          filter: 'blur(0px)',
+          ease: 'none',
+          force3D: true,
+          scrollTrigger: {
+            trigger: dockReveal,
+            start: 'top 90%',
+            end: 'center 52%',
+            scrub: 0.9,
+          },
+        },
+      );
+    });
+  }
+</script>

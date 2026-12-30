@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BackButton from '../components/BackButton.astro';
+import { BUSINESS } from '../data/business';
+---
+
+<BaseLayout
+  title={`Política de Cookies — ${BUSINESS.name}`}
+  description={`Información sobre el uso de cookies en el sitio web de ${BUSINESS.name}.`}
+  titleKey="meta.cookies.title"
+  descKey="meta.cookies.desc"
+>
+  <section class="min-h-[calc(100lvh-4rem)] mx-auto max-w-[760px] px-5 sm:px-8 py-16 sm:py-24 lg:py-28 text-[#FAF8F5]">
+    <p class="font-subtitle text-[12px] font-semibold uppercase tracking-[0.22em] text-[#DF6B3B]" data-i18n="legal.eyebrow">
+      Información legal
+    </p>
+    <h1 data-whisper class="mt-3 font-display uppercase text-white text-[clamp(1.45rem,5vw,2.75rem)] leading-[1.08]" data-i18n="legal.cookies.title">
+      Política de Cookies
+    </h1>
+
+    <div class="mt-8 space-y-6 text-white/75">
+      <p data-i18n-html="legal.cookies.p0">
+        El sitio web de <strong class="text-white">{BUSINESS.name}</strong> no utiliza cookies publicitarias ni píxeles comerciales. Empleamos únicamente <strong class="text-white">Microsoft Clarity</strong> con fines de medición agregada y mejora de la experiencia de navegación en la web.
+      </p>
+      <p data-i18n-html="legal.cookies.p1">
+        Únicamente se emplea almacenamiento técnico local en tu navegador (<code class="text-[#E8DCC4]">sessionStorage</code>) estrictamente necesario para recordar tu posición de desplazamiento al volver atrás entre páginas.
+      </p>
+      <p data-i18n="legal.cookies.p2">
+        Al interactuar con el mapa de ubicación incrustado (Google Maps, en la sección Visítanos) o con el calendario de reserva online integrado, dichos servicios externos pueden cargar sus propias cookies técnicas o funcionales necesarias para mostrar el mapa o gestionar tu cita.
+      </p>
+      <p data-i18n-html="legal.cookies.p3">
+        Si tienes cualquier duda sobre esta política, puedes escribirnos a{' '}
+        <a href={`mailto:${BUSINESS.email}`} class="text-[#E8DCC4] underline underline-offset-4 hover:text-white">
+          {BUSINESS.email}
+        </a>.
+      </p>
+    </div>
+
+    <div class="mt-10">
+      <BackButton fallbackHref="/" />
+    </div>
+  </section>
+</BaseLayout>

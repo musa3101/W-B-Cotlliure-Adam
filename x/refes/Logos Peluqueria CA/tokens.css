@@ -1,0 +1,37 @@
+:root {
+  /* Brand */
+  --color-brand-primary: #14362B;
+  --color-brand-primary-hover: #0F241D;
+  --color-brand-secondary: #DF6B3B;
+  --color-brand-secondary-deep: #B84A20;
+  --color-brand-secondary-bg: #C85528;
+  --color-brand-accent: #E8DCC4;
+
+  /* Neutrals */
+  --color-bg: #FAF8F5;
+  --color-surface: #F4EFE6;
+  --color-border: #DFD8CC;
+  --color-ink: #121413;
+  --color-muted: #4E5350;
+  --color-dark-bg: #121413;
+  --color-dark-ink: #FFFFFF;
+
+  /* Semantic */
+  --color-success: #1B6B47;
+  --color-warning: #9E5B13;
+  --color-danger: #A12622;
+  --color-info: #1E5570;
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Radius & Spacing */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --space-section-y: 72px;
+  --space-card-pad: 24px;
+}

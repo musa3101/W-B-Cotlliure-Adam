@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BackButton from '../components/BackButton.astro';
+import { BUSINESS } from '../data/business';
+---
+
+<BaseLayout
+  title={`Política de Privacidad — ${BUSINESS.name}`}
+  description={`Información sobre privacidad y protección de datos de ${BUSINESS.name} en Palma de Mallorca.`}
+  titleKey="meta.privacy.title"
+  descKey="meta.privacy.desc"
+>
+  <section class="min-h-[calc(100lvh-4rem)] mx-auto max-w-[760px] px-5 sm:px-8 py-16 sm:py-24 lg:py-28 text-[#FAF8F5]">
+    <p class="font-subtitle text-[12px] font-semibold uppercase tracking-[0.22em] text-[#DF6B3B]" data-i18n="legal.eyebrow">
+      Información legal
+    </p>
+    <h1 class="mt-3 font-display uppercase text-white text-[clamp(1.45rem,5vw,2.75rem)] leading-[1.08]" data-i18n="legal.privacy.title">
+      Política de Privacidad
+    </h1>
+
+    <div class="mt-8 space-y-6 text-white/75">
+      <p data-i18n-html="legal.privacy.p0">
+        El responsable del tratamiento de los datos recogidos en este sitio web es <strong class="text-white">Brahim</strong> (autónomo, NIF provisional <strong class="text-white">X0000000A</strong>), titular de <strong class="text-white">{BUSINESS.name}</strong>, con establecimiento en {BUSINESS.address}, {BUSINESS.city}.
+      </p>
+      <p data-i18n="legal.privacy.p1">
+        Cuando solicitas cita a través de nuestra plataforma de reserva online o nos llamas por teléfono, tratamos únicamente los datos necesarios (nombre, teléfono o correo electrónico) con la finalidad de gestionar, confirmar o modificar tu reserva y atender tus consultas, sobre la base de la prestación del servicio solicitado.
+      </p>
+      <p data-i18n="legal.privacy.p2">
+        Conservamos tus datos únicamente durante el tiempo imprescindible para gestionar tu cita o consulta. No cedemos datos a terceros con fines comerciales; únicamente interviene el proveedor tecnológico necesario para la gestión de citas online cuando utilizas el calendario de reservas, o en caso de obligación legal.
+      </p>
+      <p data-i18n-html="legal.privacy.p3">
+        Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a{' '}
+        <a href={`mailto:${BUSINESS.email}`} class="text-[#E8DCC4] underline underline-offset-4 hover:text-white">
+          {BUSINESS.email}
+        </a>{' '}
+        o llamando al{' '}
+        <a href={BUSINESS.phoneHref} class="text-[#E8DCC4] underline underline-offset-4 hover:text-white">
+          {BUSINESS.phoneDisplay}
+        </a>. Asimismo, tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).
+      </p>
+    </div>
+
+    <div class="mt-10">
+      <BackButton fallbackHref="/" />
+    </div>
+  </section>
+</BaseLayout>

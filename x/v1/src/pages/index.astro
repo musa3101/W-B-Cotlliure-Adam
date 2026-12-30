@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LoadingInicio from "../components/loading/LoadingInicio.astro";
+import Inicio from "../sections/01-Inicio.astro";
+import RedRibbon from "../components/RedRibbon.astro";
+import ElEstudio from "../sections/02-ElEstudio.astro";
+import NuestroTrabajo from "../sections/03-NuestroTrabajo.astro";
+import Resenas from "../sections/03b-Resenas.astro";
+import ReservaTuCita from "../sections/04-ReservaTuCita.astro";
+import Visitanos from "../sections/05-Visitanos.astro";
+import PreguntasFrecuentes from "../sections/06-PreguntasFrecuentes.astro";
+
+const HERO_RIBBON_ITEMS = [
+  "COTLLIURE ADAM",
+  "EST. 2017",
+  "PALMA · S'ESCORXADOR",
+  "3 LOCALES EN MALLORCA",
+  "FADE · CLÁSICO · BARBA",
+  "ABIERTOS L–D",
+] as const;
+const HERO_RIBBON_KEYS = [
+  "ribbon.home.0",
+  "ribbon.home.1",
+  "ribbon.home.2",
+  "ribbon.home.3",
+  "ribbon.home.4",
+  "ribbon.home.5",
+] as const;
+---
+
+<BaseLayout
+  transparentHeader={true}
+  titleKey="meta.home.title"
+  descKey="meta.home.desc"
+>
+  <LoadingInicio />
+  <Inicio />
+  <RedRibbon
+    items={HERO_RIBBON_ITEMS}
+    itemKeys={HERO_RIBBON_KEYS}
+    ariaLabel="Cotlliure Adam · Desde 2017 · 3 locales en Mallorca"
+    ariaLabelKey="ribbon.home.aria"
+  />
+  <ElEstudio />
+  <NuestroTrabajo />
+  <Resenas />
+  <ReservaTuCita />
+  <Visitanos />
+  <PreguntasFrecuentes />
+</BaseLayout>

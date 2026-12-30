@@ -1,0 +1,81 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BackButton from "../../components/BackButton.astro";
+import { BUSINESS } from "../../data/business";
+
+const barbersMap = Object.fromEntries(
+  BUSINESS.barbers
+    .filter((b) => b.id === "brahim" || b.id === "youness")
+    .map((b) => [b.id, { name: b.name, bookingUrl: b.bookingUrl }])
+);
+---
+
+<BaseLayout
+  title={`Confirmar Reserva | ${BUSINESS.name}`}
+  description={`Selecciona día y hora para tu cita online en ${BUSINESS.name} (${BUSINESS.neighborhood}, Palma).`}
+  titleKey="meta.confirm.title"
+  descKey="meta.confirm.desc"
+>
+  <section class="min-h-[calc(100lvh-4rem)] flex flex-col bg-[#0A0A0A] pt-8 pb-16 sm:pt-12 sm:pb-24">
+    <div class="mx-auto flex flex-1 flex-col w-full max-w-[960px] px-4 sm:px-8">
+      <!-- Cabecera compacta con el barbero seleccionado -->
+      <header class="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <p class="font-subtitle text-[12px] font-semibold uppercase tracking-[0.22em] text-[#DF6B3B]" data-i18n="confirmPage.eyebrow">
+            CITA ONLINE
+          </p>
+          <h1 class="mt-1 font-display uppercase text-[#FAF8F5]" data-i18n="confirmPage.title">
+            Elige día y hora
+          </h1>
+        </div>
+
+        <p
+          id="selected-barber-pill"
+          class="hidden items-center gap-2 self-start sm:self-auto rounded-full bg-[#11241C] border border-[#E8DCC4]/20 px-3.5 py-1.5 text-[12px] font-medium text-[#E8DCC4]"
+        >
+          <span class="h-1.5 w-1.5 rounded-full bg-[#DF6B3B]" aria-hidden="true"></span>
+          <span><span data-i18n="confirmPage.barberPrefix">Barbero:</span> <strong id="selected-barber-name" class="font-semibold text-[#FAF8F5]"></strong></span>
+        </p>
+      </header>
+
+      <!-- Contenedor integrado de reservas (sin ventanas flotantes) -->
+      <div class="w-full overflow-hidden rounded-[20px] border border-white/[0.1] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
+        <iframe
+          id="booking-embed-frame"
+          src={BUSINESS.bookingUrl}
+          title={`Calendario de reservas online de ${BUSINESS.name}`}
+          data-i18n-attr="title:confirmPage.iframeTitle"
+          class="w-full h-[680px] sm:h-[740px] border-0 block"
+          loading="eager"
+          allow="web-share; payment"
+        ></iframe>
+      </div>
+
+      <!-- Navegación inferior antes del footer -->
+      <div class="mt-auto pt-10 sm:pt-14 text-center">
+        <BackButton fallbackHref="/reservar" label="Volver atrás" />
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ barbersMap }}>
+    const params = new URLSearchParams(window.location.search);
+    const barberId = params.get("barbero") || "";
+    const barber = barbersMap[barberId];
+
+    const pill = document.getElementById("selected-barber-pill");
+    const nameEl = document.getElementById("selected-barber-name");
+    const iframe = document.getElementById("booking-embed-frame");
+
+    if (barber) {
+      if (nameEl) nameEl.textContent = barber.name;
+      if (pill) {
+        pill.classList.remove("hidden");
+        pill.classList.add("inline-flex");
+      }
+      if (iframe && barber.bookingUrl && iframe.getAttribute("src") !== barber.bookingUrl) {
+        iframe.setAttribute("src", barber.bookingUrl);
+      }
+    }
+  </script>
+</BaseLayout>

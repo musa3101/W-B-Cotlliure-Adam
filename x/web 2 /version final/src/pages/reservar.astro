@@ -1,0 +1,59 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BackButton from "../components/BackButton.astro";
+import AppDownloadButton from "../components/AppDownloadButton.astro";
+import LoadingReservar from "../components/loading/LoadingReservar.astro";
+import { BUSINESS } from "../data/business";
+---
+
+<BaseLayout
+  title={`Reservar Cita | ${BUSINESS.name}`}
+  description={`Reserva tu cita online en ${BUSINESS.name} (Camp Redó, Palma de Mallorca).`}
+  titleKey="meta.booking.title"
+  descKey="meta.booking.desc"
+>
+  <LoadingReservar />
+
+  <section class="min-h-[calc(100lvh-4rem)] flex flex-col bg-[#0A0A0A] pt-8 pb-16 sm:pt-12 sm:pb-24">
+    <div class="mx-auto flex flex-1 flex-col w-full max-w-[960px] px-4 sm:px-8">
+      <!-- Cabecera centrada + botón Descarga nuestra app debajo -->
+      <header class="mb-7 sm:mb-9 flex flex-col items-center text-center">
+        <p class="font-subtitle text-[12px] font-semibold uppercase tracking-[0.22em] text-[#DF6B3B]" data-i18n="contact.bookEyebrow">
+          CITA ONLINE
+        </p>
+        <h1
+          data-whisper
+          data-i18n-html="bookingPage.titleHtml"
+          class="mt-1.5 font-display uppercase text-[#FAF8F5] text-[clamp(1.65rem,5.2vw,2.75rem)] leading-[1.06] flex flex-col items-center"
+        >
+          Reserva<span class="mt-1 inline-flex items-center justify-center gap-2.5 text-[#E8DCC4]">
+            <span class="h-2 w-2 rounded-full bg-[#DF6B3B] shrink-0" aria-hidden="true"></span>
+            <span>tu cita</span>
+          </span>
+        </h1>
+
+        <div class="mt-5 sm:mt-6 flex justify-center">
+          <AppDownloadButton />
+        </div>
+      </header>
+
+      <!-- Calendario de reservas online integrado -->
+      <div class="w-full overflow-hidden rounded-[20px] border border-white/[0.1] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
+        <iframe
+          id="booking-embed-frame"
+          src={BUSINESS.bookingUrl}
+          title={`Calendario de reservas online de ${BUSINESS.name}`}
+          data-i18n-attr="title:bookingPage.iframeTitle"
+          class="w-full h-[680px] sm:h-[740px] border-0 block"
+          loading="eager"
+          allow="web-share; payment"
+        ></iframe>
+      </div>
+
+      <!-- Navegación inferior -->
+      <div class="mt-auto pt-10 sm:pt-14 text-center">
+        <BackButton fallbackHref="/#reserva-tu-cita" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

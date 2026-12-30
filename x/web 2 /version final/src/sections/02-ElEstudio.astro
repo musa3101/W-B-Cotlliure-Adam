@@ -1,0 +1,109 @@
+---
+---
+
+<section id="el-estudio" class="bg-[#0A0A0A]">
+
+  <!-- Subsección compacta Sobre nosotros (sin subsección de equipo) -->
+  <div class="relative flex items-center overflow-hidden bg-[#0A0A0A] py-20 sm:py-26">
+    <div class="relative z-10 mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10">
+      <div class="max-w-xl md:mx-auto md:max-w-2xl lg:mx-0 lg:max-w-xl">
+        <p data-i18n="studio.eyebrow" class="font-subtitle text-[12px] font-semibold uppercase tracking-[0.22em] text-[#DF6B3B]">
+          EL ESTUDIO
+        </p>
+        <h2 data-whisper data-i18n-html="studio.title" class="mt-2.5 font-display uppercase text-white">
+          Mismo oficio,<br />
+          nuevo rincón.
+        </h2>
+
+        <div class="mt-7 sm:mt-8 space-y-4 max-w-[46ch] text-[#D4D4D4]">
+          <p data-i18n="studio.p1">
+            Abrimos este segundo local para estar más cerca de los vecinos del barrio, trabajando con las mismas ganas y el mismo cuidado de siempre.
+          </p>
+          <p data-i18n="studio.p2">
+            Un sitio cómodo, sin prisas, donde vienes a cortarte el pelo o arreglarte la barba sabiendo que estás en buenas manos.
+          </p>
+        </div>
+
+        <!-- Frase destacada (Boska Italic) -->
+        <blockquote class="mt-7 sm:mt-8 border-l-2 border-[#DF6B3B] pl-4 sm:pl-5 max-w-[42ch]">
+          <p data-i18n="studio.quote" class="font-serif italic font-medium text-[clamp(1.125rem,1.6vw,1.375rem)] text-white leading-snug">
+            Tu barbería de siempre, ahora también en Camp Redó.
+          </p>
+        </blockquote>
+
+        <!-- Métricas reales (etiqueta arriba, cifras niveladas abajo con animación de entrada) -->
+        <div id="studio-metrics" class="mt-9 sm:mt-10 grid grid-cols-2 gap-x-6 sm:gap-x-12 gap-y-2 max-w-[460px] items-end">
+          <p data-studio-metric data-i18n="studio.metric1Label" class="font-subtitle text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#DF6B3B] leading-snug">
+            LOCALES EN PALMA
+          </p>
+          <p data-studio-metric data-i18n="studio.metric2Label" class="font-subtitle text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#DF6B3B] leading-snug">
+            ABIERTO LUNES A SÁBADO
+          </p>
+
+          <p data-studio-metric class="font-subtitle font-extrabold text-[clamp(1.75rem,3.6vw,2.35rem)] leading-none tracking-tight text-white tabular-nums">
+            3
+          </p>
+          <p data-studio-metric data-i18n="studio.metric2Val" class="font-subtitle font-extrabold text-[clamp(1.75rem,3.6vw,2.35rem)] leading-none tracking-tight text-white tabular-nums">
+            6 DÍAS
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Atmospheric right-side photograph seamlessly masked into #0A0A0A -->
+    <div
+      class="hidden lg:block lg:absolute lg:inset-y-0 lg:right-0 lg:w-[58%] overflow-hidden pointer-events-none"
+      aria-hidden="true"
+    >
+      <picture class="block h-full w-full">
+        <source
+          media="(max-width: 1023px)"
+          srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+        />
+        <img
+          src="/images/estudio/el-estudio-barber.webp"
+          width="1200"
+          height="800"
+          alt=""
+          class="h-full w-full object-cover object-center grayscale contrast-125 brightness-110 opacity-95"
+          loading="eager"
+          decoding="async"
+        />
+      </picture>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/50 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0A0A0A] via-transparent to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-l from-[#0A0A0A]/40 via-transparent to-transparent"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const metricsContainer = document.getElementById('studio-metrics');
+  const metricItems = Array.from(document.querySelectorAll('[data-studio-metric]'));
+  const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches === true;
+
+  if (metricsContainer && metricItems.length > 0 && !prefersReduced) {
+    gsap.set(metricItems, { opacity: 0, y: 18, scale: 0.94 });
+    gsap.to(metricItems, {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      duration: 0.55,
+      ease: 'power2.out',
+      stagger: 0.08,
+      clearProps: 'transform',
+      scrollTrigger: {
+        trigger: metricsContainer,
+        start: 'top 88%',
+        toggleActions: 'play none none none',
+        once: true,
+      },
+    });
+  }
+</script>

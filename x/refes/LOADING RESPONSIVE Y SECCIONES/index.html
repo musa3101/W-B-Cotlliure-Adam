@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vista previa · 4 Loadings Responsive (Cotlliure Adam)</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100svh;
+        background: #0a0a0a;
+        color: #faf8f5;
+        font-family: system-ui, -apple-system, sans-serif;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      main {
+        width: 100%;
+        max-width: 480px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 1.35rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #e8dcc4;
+      }
+      p {
+        margin: 0 0 12px;
+        font-size: 0.92rem;
+        color: #9ba5a0;
+      }
+      a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        border-radius: 14px;
+        background: #0f1a15;
+        border: 1px solid rgba(232, 220, 196, 0.18);
+        color: #faf8f5;
+        text-decoration: none;
+        font-weight: 600;
+        transition: border-color 180ms ease, transform 180ms ease;
+      }
+      a:hover {
+        border-color: #df6b3b;
+        transform: translateY(-1px);
+      }
+      a span:last-child {
+        color: #df6b3b;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Loadings · Cotlliure Adam</h1>
+      <p>Prueba los 4 loadings en móvil, tablet y ordenador antes de integrarlos en <code>x/v1/</code>:</p>
+      <a href="./inicio/preview-inicio.html"><span>1. Loading Inicio (Home)</span><span>→</span></a>
+      <a href="./nuestra%20app/preview-nuestra-app.html"><span>2. Loading Nuestra App (/app)</span><span>→</span></a>
+      <a href="./precios/preview-precios.html"><span>3. Loading Precios (/precios)</span><span>→</span></a>
+      <a href="./reservar/preview-reservar.html"><span>4. Loading Reservar (/reservar)</span><span>→</span></a>
+    </main>
+  </body>
+</html>

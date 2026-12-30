@@ -1,0 +1,36 @@
+:root {
+  /* Brand — Puente Verde Pino (Web) + Oro & Plata (Logos Sellados I y II) */
+  --color-brand-primary: #14362B;
+  --color-brand-primary-hover: #0F241D;
+  --color-brand-secondary: #D4A024;
+  --color-brand-secondary-deep: #8A620D;
+  --color-brand-silver: #C4C9CC;
+  --color-brand-accent: #E8DCC4;
+
+  /* Neutrals (Intactos de la web actual) */
+  --color-bg: #FAF8F5;
+  --color-surface: #F4EFE6;
+  --color-border: #DFD8CC;
+  --color-ink: #121413;
+  --color-muted: #4E5350;
+  --color-dark-bg: #121413;
+  --color-dark-surface: #1A1D1B;
+  --color-dark-ink: #FAF8F5;
+
+  /* Semantic */
+  --color-success: #1B6B47;
+  --color-warning: #9E5B13;
+  --color-danger: #A12622;
+  --color-info: #1E5570;
+
+  /* Typography */
+  --font-display: "Cinzel", "Playfair Display", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+}

@@ -1,0 +1,1111 @@
+:root {
+  --ca-canvas: #0A0A0A;
+  --ca-surface: #0F1A15;
+  --ca-card: #121F19;
+  --ca-forest: #14362B;
+  --ca-terracotta: #DF6B3B;
+  --ca-terracotta-deep: #C85528;
+  --ca-cream: #E8DCC4;
+  --ca-ivory: #FAF8F5;
+  --ca-muted: #9BA5A0;
+  --font-display: 'Syne', sans-serif;
+  --font-subtitle: 'General Sans', sans-serif;
+  --font-sans: 'Satoshi', sans-serif;
+  --font-serif: 'Boska', serif;
+  --font-logo: 'Playfair Display', Georgia, serif;
+  --ease-editorial: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--ca-canvas);
+  color: var(--ca-ivory);
+  overflow-x: clip;
+  touch-action: manipulation;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--ca-canvas);
+  color: var(--ca-ivory);
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1vw, 1.0625rem);
+  line-height: 1.65;
+  overflow-x: clip;
+  touch-action: manipulation;
+}
+
+img,
+svg {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+button,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Header de vista previa (idéntico al Header de x/v1) */
+.ca-preview-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 64px;
+  background: rgba(5, 12, 9, 0.95);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(232, 220, 196, 0.1);
+}
+
+.ca-preview-header-inner {
+  max-width: 1200px;
+  height: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ca-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ca-ivory);
+}
+
+.ca-brand img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.ca-brand-name {
+  font-family: var(--font-logo);
+  font-size: clamp(0.92rem, 2.5vw, 1.06rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ca-preview-badge {
+  font-family: var(--font-subtitle);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ca-cream);
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 220, 196, 0.2);
+  background: rgba(20, 54, 43, 0.45);
+}
+
+/* ==========================================================================
+   BLOQUE DEMO: BOTÓN MINIMALISTA "DESCARGA NUESTRA APLICACIÓN"
+   (El que irá debajo de Lista de Precios y en Reservas)
+   ========================================================================== */
+.ca-btn-demo-strip {
+  max-width: 1080px;
+  margin: 24px auto 0;
+  padding: 0 clamp(20px, 4vw, 40px);
+}
+
+.ca-btn-demo-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(15, 26, 21, 0.72);
+  border: 1px dashed rgba(232, 220, 196, 0.22);
+}
+
+.ca-btn-demo-meta {
+  font-family: var(--font-subtitle);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ca-muted);
+}
+
+/* Botón minimalista oficial CADAM App (para /precios y /reservar) */
+.ca-app-mini-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background: rgba(15, 26, 21, 0.9);
+  border: 1px solid rgba(223, 107, 59, 0.65);
+  color: var(--ca-cream);
+  font-family: var(--font-subtitle);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  isolation: isolate;
+  box-shadow: 0 0 18px rgba(223, 107, 59, 0.16);
+  transition: transform 220ms var(--ease-editorial), border-color 240ms var(--ease-editorial), box-shadow 240ms var(--ease-editorial);
+}
+
+.ca-app-mini-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(90deg, var(--ca-forest) 0%, var(--ca-terracotta-deep) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 300ms var(--ease-editorial);
+}
+
+.ca-app-mini-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ca-app-mini-btn .ca-app-mini-arrow {
+  color: var(--ca-terracotta);
+  transition: transform 260ms var(--ease-editorial), color 240ms var(--ease-editorial);
+}
+
+.ca-app-mini-btn:hover,
+.ca-app-mini-btn:active {
+  border-color: var(--ca-terracotta);
+  box-shadow: 0 6px 22px rgba(223, 107, 59, 0.28);
+}
+
+.ca-app-mini-btn:hover::before,
+.ca-app-mini-btn:active::before {
+  transform: scaleX(1);
+}
+
+.ca-app-mini-btn:hover .ca-app-mini-arrow,
+.ca-app-mini-btn:active .ca-app-mini-arrow {
+  color: var(--ca-ivory);
+  transform: translateX(4px);
+}
+
+.ca-app-mini-btn:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   PÁGINA PRINCIPAL /app — CADAM APP
+   ========================================================================== */
+.app-main {
+  padding-top: clamp(36px, 6vw, 68px);
+  padding-bottom: clamp(56px, 8vw, 96px);
+}
+
+.container {
+  max-width: 1160px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 40px);
+}
+
+.app-shell {
+  max-width: 1080px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(30px, 5vw, 48px);
+}
+
+.app-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 68ch;
+}
+
+.app-kicker {
+  font-family: var(--font-subtitle);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ca-terracotta);
+  margin: 0;
+}
+
+.app-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 5.2vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ca-ivory);
+}
+
+.app-lead {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.3vw, 1.0625rem);
+  line-height: 1.65;
+  color: rgba(250, 248, 245, 0.78);
+}
+
+/* Tabs Safari / Google */
+.app-os-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  background: var(--ca-surface);
+  border: 1px solid rgba(232, 220, 196, 0.16);
+  border-radius: 999px;
+  align-self: flex-start;
+}
+
+.app-os-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 6px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(232, 220, 196, 0.72);
+  font-family: var(--font-subtitle);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-editorial), color 200ms var(--ease-editorial);
+}
+
+.app-os-tab.is-active {
+  background: var(--ca-cream);
+  color: #081712;
+}
+
+/* Grid de 3 pasos (carrusel snap en móvil, 2 cols tablet, 3 cols desktop) */
+.app-steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(18px, 3vw, 24px);
+}
+
+.app-steps-grid[hidden] {
+  display: none;
+}
+
+.app-steps-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: -10px;
+  margin-bottom: 12px;
+}
+
+.app-steps-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ca-terracotta);
+  font-size: 1.35rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms var(--ease-editorial), opacity 180ms ease;
+}
+
+.app-steps-arrow:hover:not(:disabled) {
+  transform: scale(1.12);
+}
+
+.app-steps-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.app-steps-counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-subtitle);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  min-width: 46px;
+  justify-content: center;
+}
+
+.app-step-num-val {
+  color: var(--ca-cream);
+  font-weight: 700;
+}
+
+.app-step-sep {
+  color: rgba(250, 248, 245, 0.4);
+}
+
+@media (max-width: 767px) {
+  .app-steps-grid {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    gap: 14px;
+  }
+
+  .app-steps-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .app-step-card {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+  }
+}
+
+@media (min-width: 768px) {
+  .app-steps-nav {
+    display: none;
+  }
+
+  .app-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-steps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.app-step-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(20px, 3vw, 26px);
+  background: var(--ca-surface);
+  border: 1px solid rgba(232, 220, 196, 0.14);
+  border-radius: 18px;
+  transition: border-color 220ms var(--ease-editorial), transform 220ms var(--ease-editorial);
+}
+
+.app-step-card:hover {
+  border-color: rgba(223, 107, 59, 0.45);
+  transform: translateY(-2px);
+}
+
+.app-step-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app-step-num {
+  font-family: var(--font-subtitle);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ca-terracotta);
+}
+
+.app-step-title {
+  margin: 0;
+  font-family: var(--font-subtitle);
+  font-size: clamp(1.15rem, 1.8vw, 1.32rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ca-ivory);
+}
+
+.app-step-desc {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(232, 220, 196, 0.78);
+}
+
+.app-step-desc strong {
+  color: var(--ca-ivory);
+  font-weight: 600;
+}
+
+/* Mini-mockups UI dentro de cada tarjeta de paso */
+.app-ui-mock {
+  position: relative;
+  width: 100%;
+  min-height: 172px;
+  border-radius: 14px;
+  background: #FAF8F5;
+  color: #111413;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: inset 0 0 0 1px rgba(8, 23, 18, 0.08);
+  overflow: hidden;
+  user-select: none;
+}
+
+.app-mock-url {
+  margin-inline: auto;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #EFECE6;
+  color: #4E5350;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+}
+
+.app-mock-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  color: #9CA3AF;
+}
+
+.app-mock-circle-focus {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: #081712;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 5px #EFECE6, 0 0 0 6.5px rgba(223, 107, 59, 0.35), 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.app-mock-hand {
+  position: absolute;
+  right: -8px;
+  bottom: -10px;
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28));
+}
+
+.app-mock-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  align-items: start;
+  text-align: center;
+}
+
+.app-mock-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  line-height: 1.2;
+  color: #9CA3AF;
+}
+
+.app-mock-action--active {
+  color: #081712;
+  font-weight: 600;
+}
+
+.app-mock-action-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #EFECE6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #9CA3AF;
+}
+
+.app-mock-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.app-mock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: #9CA3AF;
+  background: #F4F1EA;
+}
+
+.app-mock-row--active {
+  color: #081712;
+  font-weight: 600;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 2px #14362B, 0 6px 16px rgba(8, 23, 18, 0.12);
+}
+
+.app-mock-home-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #081712;
+  color: var(--ca-ivory);
+  margin-inline: auto;
+  border: 1px solid rgba(232, 220, 196, 0.18);
+}
+
+.app-mock-home-badge img {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  object-fit: contain;
+  background: #0A0A0A;
+  padding: 4px;
+}
+
+.app-mock-home-badge strong {
+  display: block;
+  font-size: 0.82rem;
+  line-height: 1.2;
+}
+
+.app-mock-home-badge span {
+  font-size: 0.68rem;
+  color: rgba(232, 220, 196, 0.72);
+}
+
+/* ==========================================================================
+   CINTA MARQUESINA INTERMEDIA (Paleta Cotlliure Adam: Terracota profundo)
+   ========================================================================== */
+.ca-ribbon-section {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  background: #C1091E;
+  color: var(--ca-ivory);
+  overflow: hidden;
+  overflow-x: clip;
+  padding: clamp(11px, 1.5vw, 16px) 0;
+  border-top: 1px solid rgba(250, 248, 245, 0.14);
+  border-bottom: 1px solid rgba(250, 248, 245, 0.14);
+  user-select: none;
+  contain: layout style paint;
+}
+
+.ca-ribbon-section::before,
+.ca-ribbon-section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(24px, 6vw, 88px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.ca-ribbon-section::before {
+  left: 0;
+  background: linear-gradient(90deg, #C1091E 0%, rgba(193, 9, 30, 0) 100%);
+}
+
+.ca-ribbon-section::after {
+  right: 0;
+  background: linear-gradient(270deg, #C1091E 0%, rgba(193, 9, 30, 0) 100%);
+}
+
+.ca-ribbon-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.ca-ribbon-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+
+.ca-ribbon-group {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: clamp(22px, 3vw, 38px);
+  padding-right: clamp(22px, 3vw, 38px);
+}
+
+.ca-ribbon-item {
+  font-family: var(--font-subtitle);
+  font-weight: 600;
+  font-size: clamp(0.78rem, 1.2vw, 0.95rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ca-ivory);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.ca-ribbon-sep {
+  color: var(--ca-cream);
+  font-size: 0.72rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   BLOQUE CTA UNIFICADO (Elegante, sin cajas sueltas)
+   ========================================================================== */
+.app-cta-showcase {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  padding: clamp(32px, 6vw, 52px) clamp(22px, 5vw, 48px);
+  border-radius: 24px;
+  background: linear-gradient(165deg, #12261E 0%, #0C1813 55%, #09100D 100%);
+  border: 1px solid rgba(232, 220, 196, 0.16);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+}
+
+.app-cta-showcase::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(223, 107, 59, 0.75) 50%, transparent 100%);
+}
+
+.app-cta-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  transition: transform 700ms var(--ease-editorial), opacity 600ms ease-out;
+}
+
+.app-cta-showcase.is-revealed .app-cta-visual {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.app-cta-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 44ch;
+}
+
+.app-cta-copy h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ca-ivory);
+}
+
+.app-cta-copy p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1.4vw, 1.04rem);
+  line-height: 1.6;
+  color: rgba(232, 220, 196, 0.78);
+}
+
+.ca-dock-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #10241C, #070D0A);
+  border: 1px solid rgba(232, 220, 196, 0.24);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ca-dock-icon img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.ca-dock-label {
+  font-family: var(--font-subtitle);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ca-cream);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Botón Principal oficial (blanco + texto terracota #DF6B3B) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding-inline: 30px;
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  color: var(--ca-terracotta);
+  font-family: var(--font-subtitle);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 180ms var(--ease-editorial), background-color 180ms ease, color 180ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--ca-ivory);
+  color: var(--ca-terracotta-deep);
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   CARRUSEL INFINITO DE MOCKUPS DE MÓVILES (6 slides x 2 grupos)
+   ========================================================================== */
+.app-preview-showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  margin: clamp(48px, 8vw, 76px) 0 0;
+}
+
+.app-preview-caption {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.4vw, 1.55rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  background: linear-gradient(90deg, var(--ca-cream) 0%, var(--ca-terracotta) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.galeria-marquee {
+  position: relative;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  overflow: hidden;
+  padding-block: 16px;
+  user-select: none;
+}
+
+.galeria-marquee::before,
+.galeria-marquee::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(28px, 8vw, 120px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.galeria-marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--ca-canvas) 0%, transparent 100%);
+}
+
+.galeria-marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--ca-canvas) 0%, transparent 100%);
+}
+
+@keyframes appMarqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.galeria-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: appMarqueeScroll 26s linear infinite;
+}
+
+.galeria-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 4vw, 38px);
+  padding-right: clamp(20px, 4vw, 38px);
+  flex-shrink: 0;
+}
+
+/* Mockup de iPhone provisional estilizado (mismo tamaño que las tarjetas .galeria-card; luego sustituible por <img> .webp) */
+.phone-slide {
+  flex-shrink: 0;
+  width: clamp(210px, 56vw, 250px);
+  height: clamp(390px, 95vw, 460px);
+  border-radius: 34px;
+  padding: 12px;
+  background: linear-gradient(155deg, #2A2E2C 0%, #141716 45%, #0C0E0D 100%);
+  border: 1px solid rgba(232, 220, 196, 0.16);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+}
+
+.phone-screen {
+  flex: 1;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #0D1914 0%, #090C0B 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  overflow: hidden;
+}
+
+.phone-notch {
+  width: 68px;
+  height: 16px;
+  margin: 0 auto 12px;
+  border-radius: 999px;
+  background: #040505;
+}
+
+.phone-tag {
+  font-family: var(--font-subtitle);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ca-terracotta);
+}
+
+.phone-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ca-ivory);
+  text-transform: uppercase;
+}
+
+.phone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-block: auto;
+  padding-block: 10px;
+}
+
+.phone-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(232, 220, 196, 0.1);
+  font-size: 11px;
+  color: var(--ca-ivory);
+}
+
+.phone-row span:last-child {
+  color: var(--ca-cream);
+  font-weight: 600;
+}
+
+.phone-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 36px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: var(--ca-terracotta);
+  font-family: var(--font-subtitle);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.phone-center-brand {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.phone-center-brand img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+
+.phone-center-brand strong {
+  font-family: var(--font-logo);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--ca-cream);
+}
+
+/* ==========================================================================
+   BOTÓN VOLVER ATRÁS OFICIAL (BackButton.astro 21st.dev compacto en móvil)
+   ========================================================================== */
+.app-back-wrap {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.ca-back-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  height: 38px;
+  min-width: 144px;
+  padding: 0 16px;
+  background: #0D1612;
+  border: 1px solid rgba(232, 220, 196, 0.18);
+  color: rgba(250, 248, 245, 0.9);
+  font-family: var(--font-subtitle);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  text-decoration: none;
+  transition: transform 260ms var(--ease-editorial), border-color 260ms ease;
+}
+
+.ca-back-btn:hover {
+  border-color: rgba(223, 107, 59, 0.65);
+}
+
+.ca-back-btn:active {
+  transform: scale(0.97);
+}
+
+.ca-back-btn-label {
+  padding-left: 20px;
+  transition: opacity 420ms ease;
+}
+
+.ca-back-btn:hover .ca-back-btn-label,
+.ca-back-btn:active .ca-back-btn-label {
+  opacity: 0;
+}
+
+.ca-back-btn-rail {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: 2;
+  width: 25%;
+  display: grid;
+  place-items: center;
+  background: rgba(200, 85, 40, 0.85);
+  color: var(--ca-ivory);
+  transition: width 460ms var(--ease-editorial), background-color 300ms ease;
+}
+
+.ca-back-btn:hover .ca-back-btn-rail,
+.ca-back-btn:active .ca-back-btn-rail {
+  width: 100%;
+  background: rgba(223, 107, 59, 0.92);
+}
+
+@media (min-width: 640px) {
+  .ca-back-btn {
+    height: 44px;
+    min-width: 168px;
+    padding: 0 20px;
+    font-size: 12px;
+  }
+
+  .ca-back-btn-label {
+    padding-left: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galeria-marquee-track {
+    animation: none;
+  }
+
+  .app-cta-visual {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

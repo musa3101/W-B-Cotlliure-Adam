@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="es" dir="ltr" data-theme="web1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prototipo — Nuestras Barberías (3 Sedes)</title>
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600&f[]=satoshi@400,500,700&f[]=boska@500i&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap"
+    />
+    <style>
+      :root {
+        --bg-canvas: #0a0a0a;
+        --bg-card: #121212;
+        --text-main: #ffffff;
+        --text-muted: rgba(255, 255, 255, 0.68);
+        --text-soft: #e8dcc4;
+        --accent: #d4a024;
+        --accent-deep: #6f4e08;
+        --accent-hover: #8a620d;
+        --accent-rgb: 212, 160, 36;
+        --font-display: "Syne", sans-serif;
+        --font-subtitle: "General Sans", sans-serif;
+        --font-sans: "Satoshi", sans-serif;
+        --font-serif: "Boska", serif;
+      }
+
+      html[data-theme="web2"] {
+        --accent: #df6b3b;
+        --accent-deep: #8c3412;
+        --accent-hover: #b84a20;
+        --accent-rgb: 223, 107, 59;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg-canvas);
+        color: var(--text-main);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+        touch-action: manipulation;
+      }
+
+      /* Barra superior del prototipo para alternar Web 1 vs Web 2 */
+      .proto-bar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.75rem 1.25rem;
+        background: rgba(14, 14, 14, 0.9);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .proto-label {
+        font-family: var(--font-subtitle);
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .proto-switch {
+        display: inline-flex;
+        padding: 0.25rem;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        gap: 0.25rem;
+      }
+
+      .proto-btn {
+        border: 0;
+        border-radius: 9999px;
+        padding: 0.42rem 0.95rem;
+        font-family: var(--font-subtitle);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        cursor: pointer;
+        color: rgba(255, 255, 255, 0.7);
+        background: transparent;
+        transition: background-color 180ms ease, color 180ms ease;
+      }
+
+      .proto-btn[aria-pressed="true"] {
+        background: var(--accent);
+        color: #0a0a0a;
+      }
+
+      /* Sección Nuestras Barberías con atmósfera y reflejo sutil */
+      .shops-section {
+        position: relative;
+        overflow: hidden;
+        padding: clamp(3.5rem, 6vw, 5.5rem) clamp(1rem, 4vw, 3rem);
+      }
+
+      .shops-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            ellipse 62% 48% at 50% 18%,
+            rgba(20, 54, 43, 0.38) 0%,
+            rgba(20, 54, 43, 0) 70%
+          ),
+          radial-gradient(
+            ellipse 46% 36% at 50% 56%,
+            rgba(var(--accent-rgb), 0.11) 0%,
+            rgba(var(--accent-rgb), 0) 72%
+          ),
+          radial-gradient(
+            ellipse 70% 24% at 50% 96%,
+            rgba(var(--accent-rgb), 0.08) 0%,
+            rgba(10, 10, 10, 0) 75%
+          );
+      }
+
+      .shops-ambient-sheen {
+        position: absolute;
+        inset: -10% -15%;
+        pointer-events: none;
+        background: radial-gradient(
+          circle at 30% 42%,
+          rgba(var(--accent-rgb), 0.075) 0%,
+          transparent 42%
+        );
+        filter: blur(28px);
+        opacity: 0.9;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .shops-ambient-sheen {
+          animation: ambientDrift 14s ease-in-out infinite alternate;
+        }
+      }
+
+      @keyframes ambientDrift {
+        0% {
+          transform: translate3d(-4%, -2%, 0) scale(1);
+          opacity: 0.75;
+        }
+        100% {
+          transform: translate3d(6%, 3%, 0) scale(1.06);
+          opacity: 1;
+        }
+      }
+
+      .shops-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 80rem;
+        margin-inline: auto;
+      }
+
+      .shops-header {
+        text-align: center;
+        max-width: 44rem;
+        margin: 0 auto clamp(2.25rem, 4vw, 3.5rem);
+      }
+
+      .shops-eyebrow {
+        margin: 0 0 0.75rem;
+        font-family: var(--font-subtitle);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .shops-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.55rem, 3.4vw, 2.8rem);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+      }
+
+      .shops-subtitle {
+        margin: 0.9rem auto 0;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: clamp(1rem, 1.4vw, 1.2rem);
+        color: rgba(232, 220, 196, 0.78);
+      }
+
+      /* Carrusel en móvil/tablet -> Grid de 3 columnas en escritorio */
+      .shops-carousel {
+        position: relative;
+      }
+
+      .shops-track {
+        display: flex;
+        gap: 1.15rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        padding: 0.25rem 0.25rem 0.75rem;
+        touch-action: manipulation;
+      }
+
+      .shops-track::-webkit-scrollbar {
+        display: none;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .shops-track {
+          scroll-behavior: smooth;
+        }
+      }
+
+      .shop-card {
+        flex: 0 0 82%;
+        scroll-snap-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        background: transparent;
+      }
+
+      @media (min-width: 640px) {
+        .shop-card {
+          flex: 0 0 47.5%;
+          scroll-snap-align: start;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .shops-track {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: clamp(1.5rem, 2.8vw, 2.5rem);
+          overflow: visible;
+          padding: 0;
+        }
+
+        .shop-card {
+          flex: initial;
+          width: 100%;
+        }
+      }
+
+      /* Indicador editorial minimalista encima del arco (sin píldora encima de la foto) */
+      .shop-top-meta {
+        height: 1.5rem;
+        margin-bottom: 0.65rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+      }
+
+      .shop-index {
+        font-family: var(--font-subtitle);
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        color: rgba(232, 220, 196, 0.36);
+      }
+
+      .shop-current-tag {
+        display: none;
+        align-items: center;
+        gap: 0.55rem;
+        font-family: var(--font-subtitle);
+        font-size: 0.66rem;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .shop-current-tag::before,
+      .shop-current-tag::after {
+        content: "";
+        width: 16px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--accent));
+      }
+
+      .shop-current-tag::after {
+        background: linear-gradient(90deg, var(--accent), transparent);
+      }
+
+      .shop-card.is-current .shop-index {
+        display: none;
+      }
+
+      .shop-card.is-current .shop-current-tag {
+        display: inline-flex;
+      }
+
+      /* Arco superior estilo TKO con reflejo sutil bajo el escaparate */
+      .shop-arch-wrap {
+        position: relative;
+        width: 100%;
+      }
+
+      .shop-arch-wrap::after {
+        content: "";
+        position: absolute;
+        left: 12%;
+        right: 12%;
+        bottom: -14px;
+        height: 22px;
+        border-radius: 9999px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(var(--accent-rgb), 0.24) 0%,
+          rgba(var(--accent-rgb), 0) 72%
+        );
+        filter: blur(8px);
+        opacity: 0.55;
+        pointer-events: none;
+        transition: opacity 260ms ease;
+      }
+
+      .shop-card.is-current .shop-arch-wrap::after,
+      .shop-card:hover .shop-arch-wrap::after {
+        opacity: 1;
+      }
+
+      .shop-arch {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        border-radius: 9999px 9999px 18px 18px;
+        overflow: hidden;
+        background: var(--bg-card);
+        border: 1px solid rgba(var(--accent-rgb), 0.26);
+        box-shadow:
+          0 24px 48px -22px rgba(0, 0, 0, 0.9),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        transition: border-color 260ms ease, box-shadow 260ms ease;
+      }
+
+      .shop-card.is-current .shop-arch {
+        border-color: rgba(var(--accent-rgb), 0.62);
+        box-shadow:
+          0 26px 56px -22px rgba(var(--accent-rgb), 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      }
+
+      .shop-card:hover .shop-arch {
+        border-color: rgba(var(--accent-rgb), 0.72);
+      }
+
+      .shop-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .shop-card:hover .shop-img {
+        transform: scale(1.045);
+      }
+
+      .shop-arch-vignette {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+          to top,
+          rgba(10, 10, 10, 0.38) 0%,
+          rgba(10, 10, 10, 0) 32%
+        );
+      }
+
+      /* Cuerpo inferior de cada tarjeta */
+      .shop-body {
+        width: 100%;
+        padding: 1.25rem 0.35rem 0.25rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+      }
+
+      .shop-name {
+        margin: 0;
+        font-family: var(--font-subtitle);
+        font-size: clamp(1.12rem, 1.55vw, 1.32rem);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #ffffff;
+      }
+
+      .shop-address {
+        margin: 0.35rem 0 0;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 1.04rem;
+        color: rgba(232, 220, 196, 0.82);
+      }
+
+      .shop-actions {
+        margin-top: 1.05rem;
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 100%;
+      }
+
+      .btn-pill-primary,
+      .btn-pill-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.36rem;
+        height: 2.4rem;
+        padding-inline: 0.95rem;
+        border-radius: 9999px;
+        font-family: var(--font-subtitle);
+        font-size: 0.65rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+        touch-action: manipulation;
+        transition:
+          transform 180ms cubic-bezier(0.23, 1, 0.32, 1),
+          background-color 180ms ease,
+          border-color 180ms ease,
+          color 180ms ease;
+      }
+
+      @media (min-width: 1024px) {
+        .shop-actions {
+          gap: 0.6rem;
+        }
+        .btn-pill-primary,
+        .btn-pill-secondary {
+          height: 2.55rem;
+          padding-inline: 1.15rem;
+          font-size: 0.7rem;
+          letter-spacing: 0.08em;
+        }
+      }
+
+      .btn-pill-primary {
+        background: var(--accent);
+        border: 1px solid var(--accent);
+        color: #0a0a0a;
+      }
+
+      .btn-pill-primary:hover {
+        background: #faf8f5;
+        border-color: #faf8f5;
+        color: var(--accent-deep);
+      }
+
+      .btn-pill-secondary {
+        background: transparent;
+        border: 1px solid rgba(var(--accent-rgb), 0.75);
+        color: #faf8f5;
+      }
+
+      .btn-pill-secondary:hover {
+        background: rgba(var(--accent-rgb), 0.14);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+
+      .btn-pill-primary:active,
+      .btn-pill-secondary:active {
+        transform: scale(0.97);
+      }
+
+      .btn-pill-primary:focus-visible,
+      .btn-pill-secondary:focus-visible,
+      .proto-btn:focus-visible,
+      .carousel-dot:focus-visible,
+      .dialog-close:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      /* Indicadores del carrusel en móvil/tablet */
+      .carousel-markers {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        margin-top: 0.85rem;
+      }
+
+      @media (min-width: 1024px) {
+        .carousel-markers {
+          display: none;
+        }
+      }
+
+      .carousel-dot {
+        position: relative;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        touch-action: manipulation;
+      }
+
+      .carousel-dot::after {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.28);
+        transition: width 200ms ease, background-color 200ms ease;
+      }
+
+      .carousel-dot[aria-current="true"]::after {
+        width: 20px;
+        background: var(--accent);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Modal nativo de mantenimiento (<dialog closedby="any">) */
+      dialog.maintenance-dialog {
+        margin: auto;
+        width: min(92vw, 27rem);
+        padding: 1.75rem 1.5rem 1.5rem;
+        border-radius: 1.25rem;
+        border: 1px solid rgba(var(--accent-rgb), 0.42);
+        background: #121212;
+        color: #ffffff;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+      }
+
+      dialog.maintenance-dialog::backdrop {
+        background: rgba(6, 6, 6, 0.72);
+        backdrop-filter: blur(5px);
+      }
+
+      .dialog-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .dialog-kicker {
+        margin: 0 0 0.35rem;
+        font-family: var(--font-subtitle);
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      .dialog-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        line-height: 1.15;
+        color: #ffffff;
+      }
+
+      .dialog-close {
+        flex-shrink: 0;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.05);
+        color: #ffffff;
+        font-size: 1.15rem;
+        line-height: 1;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .dialog-close:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .dialog-copy {
+        margin: 0.85rem 0 1.25rem;
+        font-size: 0.96rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .dialog-info {
+        padding: 0.85rem 1rem;
+        border-radius: 0.85rem;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 0.88rem;
+        color: rgba(232, 220, 196, 0.9);
+        margin-bottom: 1.25rem;
+      }
+
+      .dialog-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+      }
+
+      .dialog-actions > * {
+        flex: 1 1 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="proto-bar">
+      <span class="proto-label">Prototipo aislado · Nuestras Barberías (fotos provisionales)</span>
+      <div class="proto-switch" role="group" aria-label="Cambiar vista entre Web 1 y Web 2">
+        <button type="button" class="proto-btn" data-set-theme="web1" aria-pressed="true">
+          Vista Web 1 (Oro)
+        </button>
+        <button type="button" class="proto-btn" data-set-theme="web2" aria-pressed="false">
+          Vista Web 2 (Camp Redó)
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section
+        class="shops-section"
+        aria-roledescription="carousel"
+        aria-label="Nuestras barberías"
+      >
+        <div class="shops-ambient-sheen" aria-hidden="true"></div>
+        <div class="shops-inner">
+          <div class="shops-header">
+            <p class="shops-eyebrow">NUESTRAS BARBERÍAS</p>
+            <h2 class="shops-title">Tres rincones, un mismo estilo.</h2>
+            <p class="shops-subtitle">Elige tu barbería más cercana en Mallorca.</p>
+          </div>
+
+          <div class="shops-carousel">
+            <div class="shops-track" id="shopsTrack" tabindex="0" role="group" aria-label="Locales">
+              <!-- Sede 1: Cotlliure Adam -->
+              <article
+                class="shop-card is-current"
+                data-shop-id="web1"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="1 de 3: Cotlliure Adam"
+              >
+                <div class="shop-top-meta">
+                  <span class="shop-index">01</span>
+                  <span class="shop-current-tag">Estás aquí</span>
+                </div>
+                <div class="shop-arch-wrap">
+                  <div class="shop-arch">
+                    <img
+                      class="shop-img"
+                      src="./assets/sede-1.webp"
+                      alt="Fachada de Peluquería Adam Cotlliure"
+                      width="640"
+                      height="800"
+                      loading="eager"
+                    />
+                    <div class="shop-arch-vignette"></div>
+                  </div>
+                </div>
+                <div class="shop-body">
+                  <h3 class="shop-name">Cotlliure Adam</h3>
+                  <p class="shop-address">C/ de Cotlliure, 14</p>
+                  <div class="shop-actions">
+                    <a
+                      class="btn-pill-secondary"
+                      href="https://maps.app.goo.gl/N2QFPuUPVMcdKHa1A?g_st=ic"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                      </svg>
+                      Ver en mapas
+                    </a>
+                    <a
+                      class="btn-pill-primary"
+                      href="http://localhost:4321/reservar"
+                      data-shop-cta="web1"
+                    >
+                      Reservar cita
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Sede 2: Camp Redó -->
+              <article
+                class="shop-card"
+                data-shop-id="web2"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="2 de 3: Camp Redó"
+              >
+                <div class="shop-top-meta">
+                  <span class="shop-index">02</span>
+                  <span class="shop-current-tag">Estás aquí</span>
+                </div>
+                <div class="shop-arch-wrap">
+                  <div class="shop-arch">
+                    <img
+                      class="shop-img"
+                      src="./assets/sede-2.webp"
+                      alt="Fachada de Peluquería Barbería Camp Redó"
+                      width="640"
+                      height="800"
+                      loading="lazy"
+                    />
+                    <div class="shop-arch-vignette"></div>
+                  </div>
+                </div>
+                <div class="shop-body">
+                  <h3 class="shop-name">Camp Redó</h3>
+                  <p class="shop-address">C/ de Cotlliure, 31</p>
+                  <div class="shop-actions">
+                    <a
+                      class="btn-pill-secondary"
+                      href="https://maps.app.goo.gl/hdMVgPST5o5ffyAG8"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                      </svg>
+                      Ver en mapas
+                    </a>
+                    <a
+                      class="btn-pill-primary"
+                      href="http://localhost:4321/campredo/"
+                      data-shop-cta="web2"
+                    >
+                      Ver su web
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Sede 3: Saad Esporles -->
+              <article
+                class="shop-card"
+                data-shop-id="web3"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="3 de 3: Saad Esporles"
+              >
+                <div class="shop-top-meta">
+                  <span class="shop-index">03</span>
+                </div>
+                <div class="shop-arch-wrap">
+                  <div class="shop-arch">
+                    <img
+                      class="shop-img"
+                      src="./assets/sede-3.webp"
+                      alt="Fachada de Peluquería Saad Esporles"
+                      width="640"
+                      height="800"
+                      loading="lazy"
+                    />
+                    <div class="shop-arch-vignette"></div>
+                  </div>
+                </div>
+                <div class="shop-body">
+                  <h3 class="shop-name">Saad Esporles</h3>
+                  <p class="shop-address">C/ Nou de Sant Pere · Esporles</p>
+                  <div class="shop-actions">
+                    <a
+                      class="btn-pill-secondary"
+                      href="https://www.google.com/maps?cid=16027846249031521258"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                      </svg>
+                      Ver en mapas
+                    </a>
+                    <button
+                      type="button"
+                      class="btn-pill-primary"
+                      id="openMaintenanceBtn"
+                    >
+                      Ver su web
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <p class="sr-only" id="carouselStatus" role="status" aria-live="polite"></p>
+
+            <nav class="carousel-markers" aria-label="Elegir barbería">
+              <button type="button" class="carousel-dot" data-slide-index="0" aria-label="Ir a Cotlliure Adam" aria-current="true"></button>
+              <button type="button" class="carousel-dot" data-slide-index="1" aria-label="Ir a Camp Redó"></button>
+              <button type="button" class="carousel-dot" data-slide-index="2" aria-label="Ir a Saad Esporles"></button>
+            </nav>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal nativo de mantenimiento para Peluquería Saad Esporles -->
+    <dialog id="maintenanceDialog" class="maintenance-dialog" closedby="any" aria-labelledby="maintenanceTitle">
+      <div class="dialog-head">
+        <div>
+          <p class="dialog-kicker">Peluquería Saad Esporles</p>
+          <h3 class="dialog-title" id="maintenanceTitle">Web en mantenimiento</h3>
+        </div>
+        <button type="button" class="dialog-close" id="closeMaintenanceBtn" aria-label="Cerrar aviso">×</button>
+      </div>
+      <p class="dialog-copy">
+        Estamos preparando la web de nuestra barbería en Esporles. Muy pronto estará disponible.
+      </p>
+      <div class="dialog-info">
+        <strong>Carrer Nou de Sant Pere, 07190 Esporles</strong><br />
+        Tel. 613 96 93 24
+      </div>
+      <div class="dialog-actions">
+        <a
+          class="btn-pill-secondary"
+          href="https://www.google.com/maps?cid=16027846249031521258"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ver en mapas
+        </a>
+        <a class="btn-pill-primary" href="tel:+34613969324">Llamar ahora</a>
+      </div>
+    </dialog>
+
+    <script>
+      (function () {
+        // 1. Selector de vista Web 1 vs Web 2 en el prototipo
+        const html = document.documentElement;
+        const themeBtns = document.querySelectorAll('[data-set-theme]');
+        const cards = document.querySelectorAll('.shop-card[data-shop-id]');
+        const cta1 = document.querySelector('[data-shop-cta="web1"]');
+        const cta2 = document.querySelector('[data-shop-cta="web2"]');
+
+        function setPreviewMode(mode) {
+          html.setAttribute('data-theme', mode);
+          themeBtns.forEach((btn) => {
+            btn.setAttribute('aria-pressed', btn.getAttribute('data-set-theme') === mode ? 'true' : 'false');
+          });
+          cards.forEach((card) => {
+            const isActive = card.getAttribute('data-shop-id') === mode;
+            card.classList.toggle('is-current', isActive);
+          });
+          if (cta1 && cta2) {
+            if (mode === 'web1') {
+              cta1.textContent = 'Reservar cita';
+              cta1.href = 'http://localhost:4321/reservar';
+              cta2.textContent = 'Ver su web';
+              cta2.href = 'http://localhost:4321/campredo/';
+            } else {
+              cta1.textContent = 'Ver su web';
+              cta1.href = 'http://localhost:4321/';
+              cta2.textContent = 'Reservar cita';
+              cta2.href = 'http://localhost:4321/campredo/reservar/';
+            }
+          }
+        }
+
+        themeBtns.forEach((btn) => {
+          btn.addEventListener('click', () => setPreviewMode(btn.getAttribute('data-set-theme')));
+        });
+
+        // 2. Modal de mantenimiento (Peluquería Saad Esporles) con fallback Safari para closedby="any"
+        const dialog = document.getElementById('maintenanceDialog');
+        const openBtn = document.getElementById('openMaintenanceBtn');
+        const closeBtn = document.getElementById('closeMaintenanceBtn');
+
+        if (dialog && openBtn && closeBtn) {
+          openBtn.addEventListener('click', () => dialog.showModal());
+          closeBtn.addEventListener('click', () => dialog.close());
+
+          if (!('closedBy' in HTMLDialogElement.prototype)) {
+            dialog.addEventListener('click', (event) => {
+              if (event.target !== dialog) return;
+              const rect = dialog.getBoundingClientRect();
+              const inside =
+                rect.top <= event.clientY &&
+                event.clientY <= rect.top + rect.height &&
+                rect.left <= event.clientX &&
+                event.clientX <= rect.left + rect.width;
+              if (!inside) dialog.close();
+            });
+          }
+        }
+
+        // 3. Sincronización de puntos del carrusel en móvil/tablet
+        const track = document.getElementById('shopsTrack');
+        const dots = Array.from(document.querySelectorAll('.carousel-dot'));
+        const slideEls = Array.from(document.querySelectorAll('.shop-card'));
+        const statusEl = document.getElementById('carouselStatus');
+        let rafPending = false;
+        let lastActive = 0;
+
+        function getNearestSlideIndex() {
+          const trackCenter = track.scrollLeft + track.clientWidth / 2;
+          let bestIdx = 0;
+          let bestDist = Infinity;
+          slideEls.forEach((el, idx) => {
+            const center = el.offsetLeft + el.offsetWidth / 2;
+            const dist = Math.abs(center - trackCenter);
+            if (dist < bestDist) {
+              bestDist = dist;
+              bestIdx = idx;
+            }
+          });
+          return bestIdx;
+        }
+
+        function updateActiveDot(idx, announce) {
+          dots.forEach((dot, i) => {
+            if (i === idx) dot.setAttribute('aria-current', 'true');
+            else dot.removeAttribute('aria-current');
+          });
+          if (announce && statusEl && idx !== lastActive) {
+            statusEl.textContent = `Local ${idx + 1} de ${slideEls.length}`;
+          }
+          lastActive = idx;
+        }
+
+        if (track && dots.length) {
+          dots.forEach((dot, idx) => {
+            dot.addEventListener('click', () => {
+              const target = slideEls[idx];
+              if (!target) return;
+              const targetLeft = target.offsetLeft - (track.clientWidth - target.offsetWidth) / 2;
+              track.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+              updateActiveDot(idx, true);
+            });
+          });
+
+          track.addEventListener('scroll', () => {
+            if (rafPending) return;
+            rafPending = true;
+            requestAnimationFrame(() => {
+              rafPending = false;
+              updateActiveDot(getNearestSlideIndex(), false);
+            });
+          }, { passive: true });
+
+          if ('onscrollend' in window) {
+            track.addEventListener('scrollend', () => {
+              updateActiveDot(getNearestSlideIndex(), true);
+            });
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

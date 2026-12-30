@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BackButton from '../components/BackButton.astro';
+import LoadingPrecios from '../components/loading/LoadingPrecios.astro';
+import { BUSINESS } from '../data/business';
+
+const PRICE_LIST = [
+  { name: 'CORTE CABALLERO', nameKey: 'pricesPage.s0.name', note: '', noteKey: '', price: '12,00 €' },
+  { name: 'CORTE NIÑO', nameKey: 'pricesPage.s1.name', note: '0–7 AÑOS', noteKey: 'pricesPage.s1.note', price: '10,00 €' },
+  { name: 'JUBILADOS', nameKey: 'pricesPage.s2.name', note: '', noteKey: '', price: '10,00 €' },
+  { name: 'AFEITAR', nameKey: 'pricesPage.s3.name', note: '', noteKey: '', price: '7,00 €' },
+  { name: 'CORTAR Y AFEITAR', nameKey: 'pricesPage.s4.name', note: 'COMBO', noteKey: 'pricesPage.s4.note', price: '18,00 €' },
+  { name: 'CORTAR Y LAVAR', nameKey: 'pricesPage.s5.name', note: '', noteKey: '', price: '14,00 €' },
+  { name: 'LAVAR', nameKey: 'pricesPage.s6.name', note: '', noteKey: '', price: '3,00 €' },
+] as const;
+---
+
+<BaseLayout
+  title={`Servicios y Precios | ${BUSINESS.name}`}
+  description={`Lista de servicios y precios de ${BUSINESS.name}, Palma de Mallorca.`}
+  titleKey="meta.prices.title"
+  descKey="meta.prices.desc"
+>
+  <LoadingPrecios />
+  <section class="relative min-h-[calc(100lvh-4rem)] bg-black px-4 pt-8 pb-20 sm:px-8 sm:pt-14 sm:pb-24 flex flex-col items-center justify-between overflow-hidden">
+    <!-- Lámina real de portapapeles de cuero cosido (WebP 768×1342, proporción exacta) -->
+    <div class="relative w-full max-w-[430px] sm:max-w-[470px] md:max-w-[510px] lg:max-w-[540px] aspect-[768/1342] select-none">
+      <img
+        src="/images/precios/clipboard.webp"
+        alt=""
+        width="768"
+        height="1342"
+        decoding="async"
+        fetchpriority="high"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 h-full w-full object-contain"
+      />
+
+      <!-- Contenido HTML nítido encajado dentro de la hoja oscura con padding porcentual -->
+      <article
+        aria-label="Lista de servicios y precios"
+        class="relative z-10 flex h-full w-full flex-col justify-between px-[12.5%] pt-[19.5%] pb-[10.5%] select-text"
+      >
+        <!-- Título -->
+        <header class="text-center">
+          <h1
+            data-whisper
+            class="inline-block font-serif text-[clamp(2rem,7.8vw,2.75rem)] font-bold uppercase tracking-[0.1em] text-[#E8DCC4] leading-none border-b-[2px] border-[#DF6B3B] pb-2.5"
+            data-i18n="pricesPage.title"
+          >
+            SERVICIOS
+          </h1>
+        </header>
+
+        <!-- Listado de precios -->
+        <ul class="my-auto py-3 space-y-[clamp(0.6rem,2.2vw,0.95rem)]">
+          {PRICE_LIST.map((item) => (
+            <li class="group flex items-baseline justify-between gap-2.5 border-b border-[#E8DCC4]/[0.08] pb-[clamp(0.45rem,1.4vw,0.65rem)] last:border-b-0 last:pb-0">
+              <div class="flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 min-w-0">
+                <span
+                  class="font-serif text-[clamp(1rem,4.1vw,1.22rem)] font-medium tracking-[0.02em] text-[#FAF8F5] group-hover:text-[#E8DCC4] transition-colors leading-tight"
+                  data-i18n={item.nameKey}
+                >
+                  {item.name}
+                </span>
+                {item.note && (
+                  <span class="font-subtitle text-[clamp(0.62rem,2.3vw,0.72rem)] font-semibold uppercase tracking-[0.08em] text-[#DF6B3B]">
+                    (<span data-i18n={item.noteKey}>{item.note}</span>)
+                  </span>
+                )}
+              </div>
+              <span class="shrink-0 font-subtitle text-[clamp(0.95rem,3.9vw,1.125rem)] font-semibold tabular-nums tracking-[0.02em] text-[#E8DCC4] leading-tight">
+                {item.price}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <!-- Sello inferior de la peluquería -->
+        <footer class="pt-3 border-t border-[#E8DCC4]/12 flex flex-col items-center text-center">
+          <svg
+            class="h-4 w-4 sm:h-5 sm:w-5 text-[#DF6B3B]/90 mb-1.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="6" cy="6" r="3" />
+            <circle cx="6" cy="18" r="3" />
+            <line x1="20" y1="4" x2="8.12" y2="15.88" />
+            <line x1="14.47" y1="14.48" x2="20" y2="20" />
+            <line x1="8.12" y1="8.12" x2="12" y2="12" />
+          </svg>
+          <p class="font-subtitle text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E8DCC4]/60 leading-none" data-i18n="pricesPage.sealTop">
+            PELUQUERÍA
+          </p>
+          <p class="mt-1.5 font-serif text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.12em] text-[#E8DCC4] leading-tight" data-i18n="pricesPage.sealBottom">
+            ADAM COTLLIURE CAMP REDÓ
+          </p>
+        </footer>
+      </article>
+    </div>
+
+    <!-- Acción inferior + Volver atrás con memoria -->
+    <div class="relative z-10 mt-10 sm:mt-12 flex flex-col items-center gap-5 text-center">
+      <a
+        href="/reservar"
+        class="btn-primary"
+        data-i18n="pricesPage.bookCta"
+      >
+        RESERVAR CITA
+      </a>
+      <BackButton fallbackHref="/#nuestro-trabajo" class="mt-3" />
+    </div>
+  </section>
+</BaseLayout>

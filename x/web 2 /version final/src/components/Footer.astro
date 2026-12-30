@@ -1,0 +1,695 @@
+---
+import { BUSINESS } from '../data/business';
+
+const navLinks = [
+  { key: 'footer.prices', label: 'Precios', href: '/precios', highlight: false },
+  { key: 'footer.work', label: 'Trabajos', href: '/trabajos', highlight: false },
+  { key: 'footer.book', label: 'Reservar', href: '/reservar', highlight: false },
+  { key: 'footer.app', label: 'Cadam App', href: '/app', highlight: true },
+];
+
+const legalLinks = [
+  { key: 'footer.privacy', label: 'Privacidad', href: '/privacidad' },
+  { key: 'footer.terms', label: 'Términos', href: '/terminos' },
+  { key: 'footer.cookies', label: 'Cookies', href: '/cookies' },
+];
+
+const LINE_1 = 'CAMP';
+const LINE_2 = 'REDÓ';
+const letters1 = [...LINE_1];
+const letters2 = [...LINE_2];
+
+const CHRISTMAS_MODE = true;
+
+const snowflakes = [
+  { left: '4%', size: 2.5, opacity: 0.45, duration: 8.2, delay: -1.4, drift: 8 },
+  { left: '10%', size: 2, opacity: 0.3, duration: 10.4, delay: -5.2, drift: -6 },
+  { left: '16%', size: 3.2, opacity: 0.65, duration: 7.1, delay: -2.8, drift: 11 },
+  { left: '22%', size: 2.2, opacity: 0.35, duration: 9.6, delay: -7.1, drift: -9 },
+  { left: '29%', size: 3, opacity: 0.55, duration: 6.8, delay: -0.9, drift: 7 },
+  { left: '35%', size: 2.4, opacity: 0.4, duration: 10.8, delay: -4.5, drift: -8 },
+  { left: '41%', size: 3.5, opacity: 0.72, duration: 6.4, delay: -3.3, drift: 10 },
+  { left: '48%', size: 2.1, opacity: 0.28, duration: 9.9, delay: -8.0, drift: -5 },
+  { left: '54%', size: 2.8, opacity: 0.5, duration: 7.6, delay: -1.9, drift: 9 },
+  { left: '61%', size: 3.3, opacity: 0.68, duration: 6.2, delay: -5.8, drift: -11 },
+  { left: '67%', size: 2.3, opacity: 0.38, duration: 10.1, delay: -2.2, drift: 6 },
+  { left: '74%', size: 3.1, opacity: 0.6, duration: 7.4, delay: -6.4, drift: -7 },
+  { left: '80%', size: 2, opacity: 0.25, duration: 11.0, delay: -3.7, drift: 8 },
+  { left: '86%', size: 3.4, opacity: 0.75, duration: 6.6, delay: -0.5, drift: -10 },
+  { left: '91%', size: 2.6, opacity: 0.48, duration: 8.9, delay: -4.9, drift: 7 },
+  { left: '96%', size: 2.2, opacity: 0.32, duration: 9.3, delay: -7.6, drift: -6 },
+];
+---
+
+<footer
+  id="site-footer"
+  data-wordmark-footer
+  class="relative w-full overflow-hidden bg-[#0A0A0A] text-[#FAF8F5]"
+>
+  <!-- Top Dark Band (matches #0A0A0A): Circular Footer Seal on mobile; 3-col layout on md+ -->
+  <div class="bg-[#0A0A0A] border-t border-[#E8DCC4]/14">
+    <div class="mx-auto max-w-[1200px] px-5 pt-10 pb-8 sm:px-8 sm:py-12 lg:px-10">
+      <div class="md:grid md:grid-cols-[1fr_minmax(0,1.35fr)_1fr] md:items-center md:gap-8">
+        <!-- Desktop Left Column: Navigation (hidden on mobile here, shown in black zone below) -->
+        <nav aria-label="Navegación del pie de página" data-i18n-attr="aria-label:footer.ariaNav" class="hidden md:block text-left">
+          <p data-i18n="footer.navTitle" class="font-subtitle text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F05252]">
+            Navegación
+          </p>
+          <ul class="mt-3.5 space-y-2.5">
+            {navLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  data-i18n={link.key}
+                  class:list={[
+                    'inline-block rounded-sm text-sm outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[#E8DCC4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#081712] motion-reduce:transition-none',
+                    link.highlight
+                      ? 'text-[#DF6B3B] hover:text-[#FAF8F5]'
+                      : 'text-[#FAF8F5]/80 hover:text-white',
+                  ]}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <!-- Center Brand Seal (Logo_CA_Footer_Oscuro.svg without repeating title text) -->
+        <div class="flex flex-col items-center text-center">
+          <a
+            href="/"
+            aria-label={`${BUSINESS.name} — Inicio`}
+            data-i18n-attr="aria-label:footer.ariaHome"
+            class="group inline-flex flex-col items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8DCC4] rounded-full"
+          >
+            <img
+              src="/logos/Logo_CA_II.webp"
+              alt={BUSINESS.name}
+              width="128"
+              height="134"
+              loading="lazy"
+              class="h-32 w-auto object-contain transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
+            />
+          </a>
+          <p data-i18n="footer.tagline" class="mt-3 max-w-[270px] text-xs md:text-sm leading-relaxed text-[#E8DCC4]/75">
+            {BUSINESS.tagline}.
+          </p>
+        </div>
+
+        <!-- Desktop Right Column: Legal (hidden on mobile here, shown in black zone below) -->
+        <nav aria-label="Información legal" data-i18n-attr="aria-label:footer.ariaLegal" class="hidden md:block text-right">
+          <p data-i18n="footer.legalTitle" class="font-subtitle text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F05252]">
+            Legal
+          </p>
+          <ul class="mt-3.5 space-y-2.5">
+            {legalLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  data-i18n={link.key}
+                  class="inline-block rounded-sm text-sm text-[#FAF8F5]/80 outline-none transition-colors duration-200 hover:text-white focus-visible:ring-2 focus-visible:ring-[#E8DCC4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#081712] motion-reduce:transition-none"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Pure Black Zone (#0A0A0A) for crisp reflection contrast -->
+  <div class="bg-[#0A0A0A]">
+    <div class="mx-auto flex w-full max-w-[1200px] flex-col px-5 pt-9 pb-8 sm:px-8 sm:pt-10 sm:pb-8 md:pt-4 lg:px-10 lg:pt-6">
+      <!-- Mobile-only Symmetric 3 vs 3 Columns: Navigation (Left) & Legal (Right) -->
+      <div class="grid grid-cols-2 gap-x-6 md:hidden">
+        <nav aria-label="Navegación del pie de página" data-i18n-attr="aria-label:footer.ariaNav" class="text-left">
+          <p data-i18n="footer.navTitle" class="font-subtitle text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F05252]">
+            Navegación
+          </p>
+          <ul class="mt-3 space-y-2.5">
+            {navLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  data-i18n={link.key}
+                  class:list={[
+                    'inline-block rounded-sm text-sm outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[#E8DCC4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A] motion-reduce:transition-none',
+                    link.highlight
+                      ? 'text-[#DF6B3B] hover:text-[#FAF8F5]'
+                      : 'text-white/80 hover:text-white',
+                  ]}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Información legal" data-i18n-attr="aria-label:footer.ariaLegal" class="text-right">
+          <p data-i18n="footer.legalTitle" class="font-subtitle text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F05252]">
+            Legal
+          </p>
+          <ul class="mt-3 space-y-2.5">
+            {legalLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  data-i18n={link.key}
+                  class="inline-block rounded-sm text-sm text-white/80 outline-none transition-colors duration-200 hover:text-white focus-visible:ring-2 focus-visible:ring-[#E8DCC4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A] motion-reduce:transition-none"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Monumental Wordmark + Mirror Reflection (2 lines on mobile for maximum size, 1 line on md+) -->
+      <div
+        data-wordmark
+        dir="ltr"
+        role="img"
+        aria-label="CAMP REDÓ"
+        class="relative mt-14 sm:mt-16 md:mt-6 w-full select-none font-bold leading-[0.96] tracking-[0.04em]"
+        style="font-family: 'Playfair Display', Georgia, serif; font-size: clamp(46px, 14.5vw, 172px); --wm: rgba(232, 220, 196, 0.94); --glint: #FAF8F5;"
+      >
+        {CHRISTMAS_MODE && (
+          <div
+            data-xmas-snow
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-0 -top-10 bottom-0 overflow-hidden"
+          >
+            {snowflakes.map((flake) => (
+              <span
+                class="xmas-snowflake"
+                style={`left: ${flake.left}; width: ${flake.size}px; height: ${flake.size}px; opacity: ${flake.opacity}; animation-duration: ${flake.duration}s; animation-delay: ${flake.delay}s; --snow-drift: ${flake.drift}px;`}
+              />
+            ))}
+          </div>
+        )}
+
+        <!-- Mobile Stacked Line 1: CAMP (smaller top of pyramid on mobile; full single-line on md+) -->
+        <div data-row class="relative whitespace-nowrap text-center text-[0.62em] md:text-[1em] tracking-[0.14em] md:tracking-[0.04em]">
+          {letters1.map((letter, i) => (
+            <span
+              data-letter={i}
+              aria-hidden="true"
+              class="inline-block will-change-transform"
+            >
+              <span
+                data-glyph
+                class="inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none"
+                style="color: var(--wm); background-image: linear-gradient(105deg, var(--wm) 0%, var(--wm) 46%, var(--glint) 50%, var(--wm) 54%, var(--wm) 100%); background-size: 250% 100%; background-position: 0% 0%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;"
+              >
+                {letter}
+              </span>
+            </span>
+          ))}
+          <!-- Space + ADAM inline on md+ -->
+          <span class="hidden md:inline-block w-[0.25em]" aria-hidden="true">&nbsp;</span>
+          <span class="hidden md:inline">
+            {letters2.map((letter, i) => (
+              <span
+                data-letter={letters1.length + i}
+                aria-hidden="true"
+                class={`inline-block will-change-transform${CHRISTMAS_MODE && i === letters2.length - 1 ? ' relative' : ''}`}
+              >
+                <span
+                  data-glyph
+                  data-final-o={i === letters2.length - 1 ? '' : undefined}
+                  class="inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none"
+                  style="color: var(--wm); background-image: linear-gradient(105deg, var(--wm) 0%, var(--wm) 46%, var(--glint) 50%, var(--wm) 54%, var(--wm) 100%); background-size: 250% 100%; background-position: 0% 0%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;"
+                >
+                  {letter}
+                </span>
+                {CHRISTMAS_MODE && i === letters2.length - 1 && (
+                  <svg
+                    data-xmas-hat
+                    aria-hidden="true"
+                    viewBox="0 0 64 52"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="pointer-events-none select-none absolute"
+                    style="top: -0.15em; right: -0.14em; width: 0.44em; height: auto; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));"
+                  >
+                    <defs>
+                      <linearGradient id="xmas-hat-red-d" x1="12" y1="6" x2="44" y2="38" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#C81E1E" />
+                        <stop offset="100%" stop-color="#7F1D1D" />
+                      </linearGradient>
+                      <linearGradient id="xmas-hat-trim-d" x1="4" y1="30" x2="44" y2="42" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FAF8F5" />
+                        <stop offset="100%" stop-color="#DFD9CC" />
+                      </linearGradient>
+                      <radialGradient id="xmas-hat-pom-d" cx="35%" cy="35%" r="65%">
+                        <stop offset="0%" stop-color="#FAF8F5" />
+                        <stop offset="100%" stop-color="#DFD9CC" />
+                      </radialGradient>
+                    </defs>
+                    <path
+                      d="M10 34C13 18 24 7 38 11C48 14 50 25 53 31C46 27 42 23 36 22C34 26 35 30 39 34H10Z"
+                      fill="url(#xmas-hat-red-d)"
+                    />
+                    <path
+                      d="M7 33C7 29.8 9.6 28 12.8 28.4C18 29.1 29 29.5 38.2 31.2C41.4 31.8 43.2 34.4 42.4 37.3C41.6 40 38.8 41.2 35.6 40.6C26.5 39 16.5 38.5 10.6 37.8C8.2 37.5 7 35.6 7 33Z"
+                      fill="url(#xmas-hat-trim-d)"
+                    />
+                    <circle cx="53.5" cy="31.5" r="5.5" fill="url(#xmas-hat-pom-d)" />
+                  </svg>
+                )}
+              </span>
+            ))}
+          </span>
+          <span data-baseline aria-hidden="true" class="inline-block h-0 w-0 align-baseline"></span>
+        </div>
+
+        <!-- Mobile Stacked Line 2: REDÓ (wider base of pyramid on < md, sits directly on the floor hairline) -->
+        <div data-row-mobile class="relative whitespace-nowrap text-center md:hidden mt-2.5 text-[1.05em] tracking-[0.22em]">
+          {letters2.map((letter, i) => (
+            <span
+              data-letter-mobile={i}
+              aria-hidden="true"
+              class={`inline-block will-change-transform${CHRISTMAS_MODE && i === letters2.length - 1 ? ' relative' : ''}`}
+            >
+              <span
+                data-glyph
+                data-final-o={i === letters2.length - 1 ? '' : undefined}
+                class="inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none"
+                style="color: var(--wm); background-image: linear-gradient(105deg, var(--wm) 0%, var(--wm) 46%, var(--glint) 50%, var(--wm) 54%, var(--wm) 100%); background-size: 250% 100%; background-position: 0% 0%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;"
+              >
+                {letter}
+              </span>
+              {CHRISTMAS_MODE && i === letters2.length - 1 && (
+                <svg
+                  data-xmas-hat
+                  aria-hidden="true"
+                  viewBox="0 0 64 52"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="pointer-events-none select-none absolute"
+                  style="top: -0.15em; right: -0.14em; width: 0.44em; height: auto; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));"
+                >
+                  <defs>
+                    <linearGradient id="xmas-hat-red-m" x1="12" y1="6" x2="44" y2="38" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#C81E1E" />
+                      <stop offset="100%" stop-color="#7F1D1D" />
+                    </linearGradient>
+                    <linearGradient id="xmas-hat-trim-m" x1="4" y1="30" x2="44" y2="42" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FAF8F5" />
+                      <stop offset="100%" stop-color="#DFD9CC" />
+                    </linearGradient>
+                    <radialGradient id="xmas-hat-pom-m" cx="35%" cy="35%" r="65%">
+                      <stop offset="0%" stop-color="#FAF8F5" />
+                      <stop offset="100%" stop-color="#DFD9CC" />
+                    </radialGradient>
+                  </defs>
+                  <path
+                    d="M10 34C13 18 24 7 38 11C48 14 50 25 53 31C46 27 42 23 36 22C34 26 35 30 39 34H10Z"
+                    fill="url(#xmas-hat-red-m)"
+                  />
+                  <path
+                    d="M7 33C7 29.8 9.6 28 12.8 28.4C18 29.1 29 29.5 38.2 31.2C41.4 31.8 43.2 34.4 42.4 37.3C41.6 40 38.8 41.2 35.6 40.6C26.5 39 16.5 38.5 10.6 37.8C8.2 37.5 7 35.6 7 33Z"
+                    fill="url(#xmas-hat-trim-m)"
+                  />
+                  <circle cx="53.5" cy="31.5" r="5.5" fill="url(#xmas-hat-pom-m)" />
+                </svg>
+              )}
+            </span>
+          ))}
+          <span data-baseline-mobile aria-hidden="true" class="inline-block h-0 w-0 align-baseline"></span>
+        </div>
+
+        <!-- Floor Hairline -->
+        <div data-floor aria-hidden="true" class="relative h-px w-full bg-[#E8DCC4]/20">
+          {CHRISTMAS_MODE && (
+            <svg
+              data-xmas-ridge
+              aria-hidden="true"
+              viewBox="0 0 1200 10"
+              preserveAspectRatio="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="pointer-events-none select-none absolute bottom-0 left-0 w-full"
+              style="height: 5px;"
+            >
+              <defs>
+                <linearGradient id="xmas-floor-snow" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#EEF5FF" stop-opacity="0" />
+                  <stop offset="14%" stop-color="#EEF5FF" stop-opacity="0.52" />
+                  <stop offset="50%" stop-color="#EEF5FF" stop-opacity="0.72" />
+                  <stop offset="86%" stop-color="#EEF5FF" stop-opacity="0.52" />
+                  <stop offset="100%" stop-color="#EEF5FF" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0 10 L0 8.5 Q140 5.5 290 7.2 T580 5.2 T880 6.8 T1200 8.5 L1200 10 Z"
+                fill="url(#xmas-floor-snow)"
+              />
+            </svg>
+          )}
+        </div>
+
+        <!-- Inverted Mirror Reflection (stronger visibility & taller fade) -->
+        <div
+          data-reflection
+          aria-hidden="true"
+          class="relative overflow-hidden opacity-[0.24]"
+          style="height: 0.62em; mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 48%, transparent 96%); -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 48%, transparent 96%);"
+        >
+          <!-- Mobile reflection mirrors Line 2 (REDÓ) which rests on the floor line -->
+          <div data-mirror-row-mobile class="whitespace-nowrap text-center md:hidden text-[1.05em] tracking-[0.22em]" style="transform: scaleY(-1);">
+            {letters2.map((letter, i) => (
+              <span
+                data-mirror-mobile={i}
+                class="inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none"
+                style="color: var(--wm); filter: blur(0.6px);"
+              >
+                {letter}
+              </span>
+            ))}
+          </div>
+
+          <!-- Desktop reflection mirrors full COTLLIURE ADAM -->
+          <div data-mirror-row class="hidden md:block whitespace-nowrap text-center" style="transform: scaleY(-1);">
+            {letters1.map((letter, i) => (
+              <span
+                data-mirror={i}
+                class="inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none"
+                style="color: var(--wm); filter: blur(0.6px);"
+              >
+                {letter}
+              </span>
+            ))}
+            <span class="inline-block w-[0.25em]" aria-hidden="true">&nbsp;</span>
+            {letters2.map((letter, i) => (
+              <span
+                data-mirror={letters1.length + i}
+                class="inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none"
+                style="color: var(--wm); filter: blur(0.6px);"
+              >
+                {letter}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar: Centered Instagram outline icon with official gradient -->
+      <div class="mt-3 md:mt-5 flex items-center justify-center">
+        <a
+          href={BUSINESS.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Instagram de ${BUSINESS.name} (${BUSINESS.instagramHandle})`}
+          data-i18n-attr="aria-label:footer.ariaInstagram"
+          class="inline-flex size-12 items-center justify-center rounded-xl outline-none transition-transform duration-200 hover:scale-110 hover:bg-white/[0.05] focus-visible:ring-2 focus-visible:ring-[#E8DCC4] motion-reduce:transition-none"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="url(#footer-ig-grad)"
+            stroke-width="1.85"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="size-7"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="footer-ig-grad" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FEDA75" />
+                <stop offset="28%" stop-color="#FA7E1E" />
+                <stop offset="55%" stop-color="#D62976" />
+                <stop offset="80%" stop-color="#962FBF" />
+                <stop offset="100%" stop-color="#4F5BD5" />
+              </linearGradient>
+            </defs>
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var footer = document.getElementById('site-footer');
+      if (!footer) return;
+      var param = new URLSearchParams(window.location.search).get('season');
+      var season;
+      if (param === 'christmas' || param === 'winter' || param === 'spring') {
+        season = param;
+      } else {
+        var now = new Date();
+        var month = now.getMonth() + 1;
+        var day = now.getDate();
+        if (month === 12 || month === 1) {
+          season = 'christmas';
+        } else if (month === 2 || (month === 3 && day <= 20)) {
+          season = 'winter';
+        } else {
+          season = 'spring';
+        }
+      }
+      footer.setAttribute('data-season', season);
+      var finalO = footer.querySelectorAll('[data-final-o]');
+      var ch = season === 'christmas' ? 'O' : 'Ó';
+      for (var i = 0; i < finalO.length; i++) {
+        finalO[i].textContent = ch;
+      }
+    })();
+  </script>
+</footer>
+
+<script>
+  const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+  const TIMING = { lead: 160, stagger: 40, letter: 560, reflection: 420 };
+
+  function initWordmarkFooter() {
+    const footer = document.querySelector<HTMLElement>('[data-wordmark-footer]');
+    if (!footer || footer.dataset.initialized === 'true') return;
+    footer.dataset.initialized = 'true';
+
+    const wrapper = footer.querySelector<HTMLDivElement>('[data-wordmark]');
+    const rowDesktop = footer.querySelector<HTMLDivElement>('[data-row]');
+    const probeDesktop = footer.querySelector<HTMLSpanElement>('[data-baseline]');
+    const rowMobile = footer.querySelector<HTMLDivElement>('[data-row-mobile]');
+    const probeMobile = footer.querySelector<HTMLSpanElement>('[data-baseline-mobile]');
+    const reflection = footer.querySelector<HTMLDivElement>('[data-reflection]');
+    const mirrorDesktop = footer.querySelector<HTMLDivElement>('[data-mirror-row]');
+    const mirrorMobile = footer.querySelector<HTMLDivElement>('[data-mirror-row-mobile]');
+
+    const desktopLetters = Array.from(footer.querySelectorAll<HTMLSpanElement>('[data-letter]'));
+    const desktopMirrors = Array.from(footer.querySelectorAll<HTMLSpanElement>('[data-mirror]'));
+    const mobileLetters = Array.from(footer.querySelectorAll<HTMLSpanElement>('[data-letter-mobile]'));
+
+    if (!wrapper || !rowDesktop || !probeDesktop) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canAnimate = (el: Element | null): el is HTMLElement =>
+      !!el && typeof (el as HTMLElement).animate === 'function';
+
+    const measure = () => {
+      const isDesktop = window.innerWidth >= 768;
+      wrapper.style.fontSize = isDesktop
+        ? 'clamp(46px, 9.8vw, 160px)'
+        : 'clamp(48px, 16vw, 96px)';
+
+      const available = wrapper.clientWidth;
+      const needed = rowDesktop.scrollWidth;
+      const basePx = Number.parseFloat(getComputedStyle(wrapper).fontSize) || 56;
+
+      if (available > 0 && needed > 0) {
+        const ratio = available / needed;
+        if (ratio < 1) {
+          const fit = Math.max(24, Math.floor(basePx * ratio * 10) / 10);
+          wrapper.style.fontSize = `${fit}px`;
+        } else if (ratio > 1.02) {
+          const maxCap = isDesktop ? 172 : 96;
+          const fit = Math.min(maxCap, Math.floor(basePx * ratio * 10) / 10);
+          wrapper.style.fontSize = `${fit}px`;
+        }
+      }
+
+      if (isDesktop) {
+        const rowBox = rowDesktop.getBoundingClientRect();
+        const probeBox = probeDesktop.getBoundingClientRect();
+        const descent = Math.max(0, Math.round((rowBox.bottom - probeBox.top) * 10) / 10);
+        rowDesktop.style.clipPath = `inset(-100% 0 ${descent}px 0)`;
+        rowDesktop.style.marginBottom = `${-descent}px`;
+        if (mirrorDesktop) mirrorDesktop.style.marginTop = `${-descent - 1}px`;
+      } else if (rowMobile && probeMobile) {
+        rowDesktop.style.clipPath = 'inset(-100% 0 0px 0)';
+        rowDesktop.style.marginBottom = '0px';
+        const rowBox = rowMobile.getBoundingClientRect();
+        const probeBox = probeMobile.getBoundingClientRect();
+        const descent = Math.max(0, Math.round((rowBox.bottom - probeBox.top) * 10) / 10);
+        rowMobile.style.clipPath = `inset(-100% 0 ${descent}px 0)`;
+        rowMobile.style.marginBottom = `${-descent}px`;
+        if (mirrorMobile) mirrorMobile.style.marginTop = `${-descent - 1}px`;
+      }
+    };
+
+    measure();
+    if ('fonts' in document) {
+      document.fonts.ready.then(measure).catch(() => undefined);
+    }
+    if (typeof ResizeObserver !== 'undefined') {
+      const resizeObserver = new ResizeObserver(measure);
+      resizeObserver.observe(wrapper, { box: 'border-box' });
+    }
+
+    // Desktop hover lift + metallic glint sweep
+    let activeHover = -1;
+    const setHover = (index: number) => {
+      if (activeHover === index) return;
+      if (activeHover >= 0) {
+        const prevGlyph = desktopLetters[activeHover]?.querySelector<HTMLElement>('[data-glyph]');
+        const prevMirror = desktopMirrors[activeHover];
+        if (prevGlyph) prevGlyph.style.transform = 'translateY(0px)';
+        if (prevMirror) prevMirror.style.transform = 'translateY(0px)';
+      }
+      activeHover = index;
+      if (index >= 0) {
+        const glyph = desktopLetters[index]?.querySelector<HTMLElement>('[data-glyph]');
+        const mirror = desktopMirrors[index];
+        if (glyph) {
+          glyph.style.transform = 'translateY(-6px)';
+          if (!prefersReduced && canAnimate(glyph) && !glyph.getAnimations().length) {
+            glyph.animate(
+              [{ backgroundPosition: '0% 0%' }, { backgroundPosition: '100% 0%' }],
+              { duration: 640, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
+            );
+          }
+        }
+        if (mirror) mirror.style.transform = 'translateY(-6px)';
+      }
+    };
+
+    desktopLetters.forEach((node, idx) => {
+      node.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        setHover(idx);
+      });
+    });
+    wrapper.addEventListener('pointerleave', () => setHover(-1));
+
+    // Scroll-triggered staggered reveal animation
+    const allAnimatedNodes = [...desktopLetters, ...mobileLetters];
+    if (prefersReduced || !allAnimatedNodes.every((n) => canAnimate(n))) return;
+
+    allAnimatedNodes.forEach((node) => {
+      node.style.transform = 'translateY(110%)';
+    });
+    if (reflection) {
+      reflection.style.opacity = '0';
+    }
+
+    const runReveal = () => {
+      const isDesktop = window.innerWidth >= 768;
+      const activeNodes = isDesktop
+        ? desktopLetters
+        : [...desktopLetters.slice(0, 9), ...mobileLetters];
+      const lettersEnd =
+        TIMING.lead + Math.max(0, activeNodes.length - 1) * TIMING.stagger + TIMING.letter;
+
+      activeNodes.forEach((node, i) => {
+        node.animate(
+          [{ transform: 'translateY(110%)' }, { transform: 'translateY(0%)' }],
+          {
+            duration: TIMING.letter,
+            delay: TIMING.lead + i * TIMING.stagger,
+            easing: EASE,
+            fill: 'forwards',
+          },
+        );
+      });
+
+      if (reflection && canAnimate(reflection)) {
+        reflection.animate(
+          [{ opacity: 0 }, { opacity: 0.24 }],
+          {
+            duration: TIMING.reflection,
+            delay: Math.max(0, lettersEnd - 120),
+            easing: 'ease-out',
+            fill: 'forwards',
+          },
+        );
+      }
+    };
+
+    if (typeof IntersectionObserver === 'undefined') {
+      runReveal();
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            runReveal();
+            io.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.15 },
+    );
+
+    io.observe(footer);
+  }
+
+  initWordmarkFooter();
+  document.addEventListener('astro:page-load', initWordmarkFooter);
+</script>
+
+<style>
+  @keyframes xmas-snowfall {
+    0% {
+      transform: translate3d(0, -16px, 0);
+    }
+    50% {
+      transform: translate3d(var(--snow-drift, 8px), 160px, 0);
+    }
+    100% {
+      transform: translate3d(calc(var(--snow-drift, 8px) * -0.4), 320px, 0);
+    }
+  }
+
+  .xmas-snowflake {
+    position: absolute;
+    top: 0;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(250, 248, 245, 0.95) 0%, rgba(238, 245, 255, 0.35) 70%, transparent 100%);
+    will-change: transform;
+    animation-name: xmas-snowfall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .xmas-snowflake {
+      animation: none;
+      display: none;
+    }
+  }
+
+  #site-footer[data-season="winter"] [data-xmas-hat] {
+    display: none !important;
+  }
+
+  #site-footer[data-season="spring"] [data-xmas-hat],
+  #site-footer[data-season="spring"] [data-xmas-snow],
+  #site-footer[data-season="spring"] [data-xmas-ridge] {
+    display: none !important;
+  }
+
+  #site-footer[data-season="spring"] .xmas-snowflake {
+    animation: none !important;
+  }
+</style>

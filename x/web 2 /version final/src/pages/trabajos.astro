@@ -1,0 +1,580 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BackButton from '../components/BackButton.astro';
+import { BUSINESS } from '../data/business';
+
+const PORTFOLIO_ITEMS = [
+  {
+    thumb: '/images/trabajos/thumbs/NT-corte-mid-fade-1.webp',
+    src: '/images/trabajos/color/NT-corte-mid-fade-1.webp',
+    width: 620,
+    height: 827,
+    alt: `Mid Fade — ${BUSINESS.name}`,
+  },
+  {
+    thumb: '/images/trabajos/thumbs/NT-corte-low-fade-textura.webp',
+    src: '/images/trabajos/color/NT-corte-low-fade-textura.webp',
+    width: 620,
+    height: 1102,
+    alt: `Low Fade y textura — ${BUSINESS.name}`,
+  },
+  {
+    thumb: '/images/trabajos/thumbs/NT-corte-taper-fade-barba.webp',
+    src: '/images/trabajos/color/NT-corte-taper-fade-barba.webp',
+    width: 620,
+    height: 1102,
+    alt: `Taper Fade y arreglo de barba — ${BUSINESS.name}`,
+  },
+  {
+    thumb: '/images/trabajos/thumbs/NT-corte-mullet-fade.webp',
+    src: '/images/trabajos/color/NT-corte-mullet-fade.webp',
+    width: 620,
+    height: 827,
+    alt: `Mullet Fade — ${BUSINESS.name}`,
+  },
+  {
+    thumb: '/images/trabajos/thumbs/NT-corte-taper-fade-clasico.webp',
+    src: '/images/trabajos/color/NT-corte-taper-fade-clasico.webp',
+    width: 620,
+    height: 1102,
+    alt: `Taper Fade clásico — ${BUSINESS.name}`,
+  },
+  {
+    thumb: '/images/trabajos/thumbs/NT-corte-nino-fade-diseno.webp',
+    src: '/images/trabajos/color/NT-corte-nino-fade-diseno.webp',
+    width: 620,
+    height: 827,
+    alt: `Corte niño fade y diseño — ${BUSINESS.name}`,
+  },
+  {
+    thumb: '/images/trabajos/thumbs/NT-1.webp',
+    src: '/images/trabajos/color/NT-1.webp',
+    width: 620,
+    height: 775,
+    alt: `Corte de barbería 1 — ${BUSINESS.name}`,
+  },
+  {
+    thumb: '/images/trabajos/thumbs/NT-2.webp',
+    src: '/images/trabajos/color/NT-2.webp',
+    width: 620,
+    height: 620,
+    alt: `Corte de barbería 2 — ${BUSINESS.name}`,
+  },
+  {
+    thumb: '/images/trabajos/thumbs/NT-3.webp',
+    src: '/images/trabajos/color/NT-3.webp',
+    width: 620,
+    height: 775,
+    alt: `Corte de barbería 3 — ${BUSINESS.name}`,
+  },
+  {
+    thumb: '/images/trabajos/thumbs/NT-4.webp',
+    src: '/images/trabajos/color/NT-4.webp',
+    width: 620,
+    height: 775,
+    alt: `Corte de barbería 4 — ${BUSINESS.name}`,
+  },
+  {
+    thumb: '/images/trabajos/thumbs/NT-5.webp',
+    src: '/images/trabajos/color/NT-5.webp',
+    width: 620,
+    height: 775,
+    alt: `Corte de barbería 5 — ${BUSINESS.name}`,
+  },
+  {
+    thumb: '/images/trabajos/thumbs/NT-6.webp',
+    src: '/images/trabajos/color/NT-6.webp',
+    width: 620,
+    height: 775,
+    alt: `Corte de barbería 6 — ${BUSINESS.name}`,
+  },
+  {
+    thumb: '/images/trabajos/thumbs/NT-7.webp',
+    src: '/images/trabajos/color/NT-7.webp',
+    width: 620,
+    height: 775,
+    alt: `Corte de barbería 7 — ${BUSINESS.name}`,
+  },
+  {
+    thumb: '/images/trabajos/thumbs/NT-8.webp',
+    src: '/images/trabajos/color/NT-8.webp',
+    width: 620,
+    height: 620,
+    alt: `Corte de barbería 8 — ${BUSINESS.name}`,
+  },
+  {
+    thumb: '/images/trabajos/thumbs/NT-9.webp',
+    src: '/images/trabajos/color/NT-9.webp',
+    width: 620,
+    height: 775,
+    alt: `Corte de barbería 9 — ${BUSINESS.name}`,
+  },
+  {
+    thumb: '/images/trabajos/thumbs/NT-10.webp',
+    src: '/images/trabajos/color/NT-10.webp',
+    width: 620,
+    height: 765,
+    alt: `Corte de barbería 10 — ${BUSINESS.name}`,
+  },
+  {
+    thumb: '/images/trabajos/thumbs/NT-11.webp',
+    src: '/images/trabajos/color/NT-11.webp',
+    width: 620,
+    height: 736,
+    alt: `Corte de barbería 11 — ${BUSINESS.name}`,
+  },
+  {
+    thumb: '/images/trabajos/thumbs/NT-12.webp',
+    src: '/images/trabajos/color/NT-12.webp',
+    width: 620,
+    height: 736,
+    alt: `Corte de barbería 12 — ${BUSINESS.name}`,
+  },
+] as const;
+---
+
+<BaseLayout
+  title={`Nuestro Trabajo | ${BUSINESS.name}`}
+  description={`Galería completa de cortes, degradados y arreglos de barba realizados en ${BUSINESS.name}, Palma de Mallorca.`}
+  titleKey="meta.work.title"
+  descKey="meta.work.desc"
+>
+  <section class="min-h-[100svh] bg-[#0A0A0A] pt-8 pb-20 sm:pt-14 sm:pb-24 overflow-x-clip">
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
+      <h1 data-whisper class="font-display uppercase text-white text-center" data-i18n="workPage.title">
+        Nuestro Trabajo
+      </h1>
+
+      <!-- Galería Parallax Scroll (2 columnas en móvil/tablet · 3 columnas en escritorio · GPU GSAP ScrollTrigger) -->
+      <div
+        id="parallax-gallery"
+        class="mt-11 sm:mt-14 grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-8 items-start"
+      >
+        {PORTFOLIO_ITEMS.map((item, index) => (
+          <div class="parallax-slot" data-index={index}>
+            <button
+              type="button"
+              class="parallax-card group block w-full overflow-hidden rounded-xl sm:rounded-2xl border border-white/[0.09] bg-[#111111] aspect-[3/4] will-change-transform cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8DCC4]"
+              data-lightbox-index={index}
+              data-full-src={item.src}
+              aria-label={`Ver foto ${index + 1} en pantalla completa`}
+            >
+              <img
+                src={item.thumb}
+                width={item.width}
+                height={item.height}
+                alt={item.alt}
+                class="h-full w-full object-cover transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03] group-active:scale-[0.98]"
+                loading={index < 6 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </button>
+          </div>
+        ))}
+      </div>
+
+      <!-- CTA sencillo directo a /reservar (misma pestaña para conservar memoria de navegación y swipe-back en iOS) -->
+      <div class="mt-16 sm:mt-20 text-center space-y-5">
+        <h2 data-whisper class="font-display uppercase text-white" data-i18n="workPage.ctaTitle">
+          ¿Listo para tu próximo corte?
+        </h2>
+        <div>
+          <a
+            href="/reservar"
+            class="btn-primary"
+            data-i18n="workPage.ctaBtn"
+          >
+            Reservar cita
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-10 text-center">
+        <BackButton fallbackHref="/#nuestro-trabajo" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Visor a pantalla completa (Lightbox 100% opaco sin fugas en iOS Safari, barra superior propia y X roja) -->
+  <div
+    id="gallery-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Visor de fotos"
+    data-i18n-attr="aria-label:workPage.lightboxAria"
+    aria-hidden="true"
+    class="fixed inset-0 z-[100] hidden opacity-0 transition-opacity duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] select-none"
+    style="touch-action: none; overscroll-behavior: contain;"
+  >
+    <!-- Fondo negro sólido extendido para cubrir también la zona bajo la barra flotante de Safari en iOS -->
+    <div class="fixed -inset-24 bg-[#050505]" aria-hidden="true"></div>
+
+    <!-- Contenedor visible en 3 zonas (barra superior / foto / pie) para que la X nunca pise ninguna imagen -->
+    <div class="relative z-10 flex h-[100dvh] w-full flex-col justify-between">
+      <!-- Barra superior: contador + botón cerrar X en rojo -->
+      <div class="flex shrink-0 items-center justify-between px-5 pt-[max(1rem,env(safe-area-inset-top))] pb-2 sm:px-8 sm:pt-6">
+        <span
+          id="lightbox-counter"
+          class="text-xs font-medium tracking-[0.14em] text-white/70 tabular-nums"
+        >
+          1 / {PORTFOLIO_ITEMS.length}
+        </span>
+
+        <button
+          id="lightbox-close"
+          type="button"
+          aria-label="Cerrar visor"
+          data-i18n-attr="aria-label:workPage.closeAria"
+          class="flex h-11 w-11 items-center justify-center rounded-full bg-red-500/15 border border-red-500/30 text-red-500 hover:bg-red-500/25 hover:text-red-400 transition-[transform,background-color,color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.93] cursor-pointer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Zona central: foto contenida sin solaparse jamás con la X ni con el pie -->
+      <div id="lightbox-stage" class="relative flex flex-1 min-h-0 w-full items-center justify-center px-4 py-2 sm:px-16 sm:py-4">
+        <!-- Flecha anterior (tablet/escritorio) -->
+        <button
+          id="lightbox-prev"
+          type="button"
+          aria-label="Foto anterior"
+          data-i18n-attr="aria-label:workPage.prevAria"
+          class="hidden sm:flex absolute left-5 lg:left-8 z-20 h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 transition-[transform,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.93] cursor-pointer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          draggable="false"
+          data-gallery-preview
+          class="max-h-full max-w-full rounded-xl sm:rounded-2xl object-contain shadow-[0_24px_80px_rgba(0,0,0,0.85)] will-change-transform opacity-0 scale-[0.95] transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]"
+        />
+
+        <!-- Flecha siguiente (tablet/escritorio) -->
+        <button
+          id="lightbox-next"
+          type="button"
+          aria-label="Foto siguiente"
+          data-i18n-attr="aria-label:workPage.nextAria"
+          class="hidden sm:flex absolute right-5 lg:right-8 z-20 h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 transition-[transform,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.93] cursor-pointer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Pie sutil en móvil -->
+      <div class="shrink-0 pt-2 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-center">
+        <p class="sm:hidden text-[11px] tracking-[0.08em] uppercase text-white/45" data-i18n="workPage.swipeHint">
+          Desliza para ver más
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // 1. GSAP ScrollTrigger Parallax Wave
+  const slots = Array.from(
+    document.querySelectorAll<HTMLElement>('#parallax-gallery .parallax-slot'),
+  );
+
+  if (slots.length > 0) {
+    const mm = gsap.matchMedia();
+
+    mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
+      slots.forEach((slot) => {
+        const card = slot.querySelector<HTMLElement>('.parallax-card');
+        if (!card) return;
+        const idx = Number(slot.dataset.index ?? 0);
+        const isLeft = idx % 2 === 0;
+
+        gsap.to(card, {
+          x: isLeft ? -44 : 44,
+          y: -48,
+          rotation: isLeft ? -10 : 10,
+          force3D: true,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: slot,
+            start: 'top 48%',
+            end: 'bottom top',
+            scrub: 0.55,
+          },
+        });
+      });
+    });
+
+    mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
+      slots.forEach((slot) => {
+        const card = slot.querySelector<HTMLElement>('.parallax-card');
+        if (!card) return;
+        const col = Number(slot.dataset.index ?? 0) % 3;
+
+        const vars =
+          col === 0
+            ? { x: -115, y: -105, rotation: -14 }
+            : col === 1
+              ? { y: 16 }
+              : { x: 115, y: -105, rotation: 14 };
+
+        gsap.to(card, {
+          ...vars,
+          force3D: true,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: slot,
+            start: 'top 52%',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        });
+      });
+    });
+  }
+
+  // 2. Fullscreen Lightbox (scroll lock + swipe horizontal + swipe down to close)
+  const triggers = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-lightbox-index]'),
+  );
+  const lightbox = document.getElementById('gallery-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const lightboxCounter = document.getElementById('lightbox-counter');
+  const lightboxStage = document.getElementById('lightbox-stage');
+  const btnClose = document.getElementById('lightbox-close');
+  const btnPrev = document.getElementById('lightbox-prev');
+  const btnNext = document.getElementById('lightbox-next');
+
+  if (lightbox && lightboxImg && lightboxCounter && lightboxStage && triggers.length > 0) {
+    // Mover el lightbox directamente a document.body para aislarlo de <header>, <main> y <footer>
+    document.body.appendChild(lightbox);
+
+    const backgroundNodes = Array.from(
+      document.querySelectorAll<HTMLElement>('body > header, body > main, body > footer'),
+    );
+
+    const photos = triggers.map((btn) => {
+      const img = btn.querySelector('img');
+      return {
+        thumb: img?.getAttribute('src') ?? '',
+        src: btn.dataset.fullSrc ?? img?.getAttribute('src') ?? '',
+        alt: img?.getAttribute('alt') ?? '',
+      };
+    });
+
+    let currentIndex = 0;
+    let isOpen = false;
+    let closeTimer: number | null = null;
+    let activeReqId = 0;
+
+    const preloadAdjacent = (idx: number) => {
+      [-1, 1].forEach((offset) => {
+        const target = photos[(idx + offset + photos.length) % photos.length];
+        if (target?.src) {
+          const pre = new Image();
+          pre.src = target.src;
+        }
+      });
+    };
+
+    const lockScroll = () => {
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      // Ocultar visualmente el fondo conservando su altura y posición exacta de scroll
+      // (evita que Safari en iOS 26 deje ver fotos de la galería bajo la barra inferior flotante)
+      backgroundNodes.forEach((node) => {
+        node.style.visibility = 'hidden';
+      });
+    };
+
+    const unlockScroll = () => {
+      backgroundNodes.forEach((node) => {
+        node.style.visibility = '';
+      });
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    };
+
+    const showPhoto = (index: number, slideDir: number = 0) => {
+      currentIndex = (index + photos.length) % photos.length;
+      const item = photos[currentIndex];
+      const reqId = ++activeReqId;
+      lightboxCounter.textContent = `${currentIndex + 1} / ${photos.length}`;
+
+      // Mostrar inmediatamente la miniatura ya cacheada mientras carga la HD (cero pantalla negra)
+      const applySrc = () => {
+        lightboxImg.src = item.thumb || item.src;
+        lightboxImg.alt = item.alt;
+        if (item.src && item.src !== item.thumb) {
+          const hd = new Image();
+          hd.onload = () => {
+            if (reqId === activeReqId) {
+              lightboxImg.src = item.src;
+            }
+          };
+          hd.src = item.src;
+        }
+        preloadAdjacent(currentIndex);
+      };
+
+      if (slideDir !== 0) {
+        lightboxImg.style.transition = 'none';
+        lightboxImg.style.opacity = '0';
+        lightboxImg.style.transform = `translate3d(${slideDir * 36}px, 0, 0) scale(0.97)`;
+        applySrc();
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            lightboxImg.style.transition = '';
+            lightboxImg.style.opacity = '1';
+            lightboxImg.style.transform = 'translate3d(0, 0, 0) scale(1)';
+          });
+        });
+      } else {
+        applySrc();
+      }
+    };
+
+    const openLightbox = (index: number) => {
+      if (closeTimer) {
+        window.clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      isOpen = true;
+      lockScroll();
+      showPhoto(index, 0);
+
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('block');
+      lightbox.setAttribute('aria-hidden', 'false');
+
+      requestAnimationFrame(() => {
+        lightbox.classList.remove('opacity-0');
+        lightbox.classList.add('opacity-100');
+        lightboxImg.classList.remove('opacity-0', 'scale-[0.95]');
+        lightboxImg.classList.add('opacity-100', 'scale-100');
+        lightboxImg.style.opacity = '';
+        lightboxImg.style.transform = '';
+      });
+    };
+
+    const closeLightbox = () => {
+      if (!isOpen) return;
+      isOpen = false;
+
+      lightbox.classList.remove('opacity-100');
+      lightbox.classList.add('opacity-0');
+      lightboxImg.classList.remove('opacity-100', 'scale-100');
+      lightboxImg.classList.add('opacity-0', 'scale-[0.95]');
+      lightboxImg.style.opacity = '';
+      lightboxImg.style.transform = '';
+
+      closeTimer = window.setTimeout(() => {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('block');
+        lightbox.setAttribute('aria-hidden', 'true');
+        unlockScroll();
+      }, 200);
+    };
+
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.lightboxIndex ?? 0);
+        openLightbox(idx);
+      });
+    });
+
+    btnClose?.addEventListener('click', closeLightbox);
+    btnPrev?.addEventListener('click', () => showPhoto(currentIndex - 1, -1));
+    btnNext?.addEventListener('click', () => showPhoto(currentIndex + 1, 1));
+
+    // Cerrar al tocar el fondo oscuro fuera de la foto
+    lightboxStage.addEventListener('click', (e) => {
+      if (e.target === lightboxStage) closeLightbox();
+    });
+
+    // Teclado en escritorio
+    window.addEventListener('keydown', (e) => {
+      if (!isOpen) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowRight') showPhoto(currentIndex + 1, 1);
+      else if (e.key === 'ArrowLeft') showPhoto(currentIndex - 1, -1);
+    });
+
+    // Gestos táctiles en iOS (deslizar horizontal = cambiar foto · deslizar hacia abajo = cerrar)
+    let startX = 0;
+    let startY = 0;
+    let deltaX = 0;
+    let deltaY = 0;
+    let axis: 'x' | 'y' | null = null;
+
+    lightboxStage.addEventListener(
+      'touchstart',
+      (e) => {
+        if (!isOpen || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        deltaX = 0;
+        deltaY = 0;
+        axis = null;
+        lightboxImg.style.transition = 'none';
+      },
+      { passive: true },
+    );
+
+    lightboxStage.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!isOpen || e.touches.length !== 1) return;
+        deltaX = e.touches[0].clientX - startX;
+        deltaY = e.touches[0].clientY - startY;
+
+        if (!axis && (Math.abs(deltaX) > 8 || Math.abs(deltaY) > 8)) {
+          axis = Math.abs(deltaX) >= Math.abs(deltaY) ? 'x' : 'y';
+        }
+
+        if (axis === 'x') {
+          lightboxImg.style.transform = `translate3d(${deltaX * 0.45}px, 0, 0)`;
+        } else if (axis === 'y' && deltaY > 0) {
+          const damp = Math.min(deltaY * 0.65, 160);
+          const fade = Math.max(0.4, 1 - deltaY / 360);
+          lightboxImg.style.transform = `translate3d(0, ${damp}px, 0) scale(${Math.max(0.9, 1 - deltaY / 1600)})`;
+          lightboxImg.style.opacity = String(fade);
+        }
+      },
+      { passive: true },
+    );
+
+    lightboxStage.addEventListener('touchend', () => {
+      if (!isOpen) return;
+      lightboxImg.style.transition = '';
+
+      if (axis === 'x' && Math.abs(deltaX) > 45) {
+        if (deltaX < 0) {
+          showPhoto(currentIndex + 1, 1);
+        } else {
+          showPhoto(currentIndex - 1, -1);
+        }
+      } else if (axis === 'y' && deltaY > 85) {
+        closeLightbox();
+      } else {
+        lightboxImg.style.transform = '';
+        lightboxImg.style.opacity = '';
+      }
+    });
+  }
+</script>

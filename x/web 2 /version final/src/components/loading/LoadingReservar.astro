@@ -1,0 +1,84 @@
+---
+interface Props { oncePerSession?: boolean; }
+const { oncePerSession = true } = Astro.props;
+---
+<div id="adam-loader-reservar" class="adam-loader is-section" data-once={oncePerSession ? "true" : "false"} data-speed="0.52" aria-hidden="true">
+  <div class="adam-curtain-accent"></div>
+  <div class="adam-curtain-main">
+    <div class="adam-lockup">
+      <img
+        class="adam-logo object-contain"
+        src="/logos/Simbolo_CA_II.webp"
+        alt="Peluquería Barbería Camp Redó"
+        width="150"
+        height="144"
+        decoding="sync"
+      />
+      <div class="adam-text">
+        <div class="adam-name" data-i18n="common.loadingBooking">Reserva tu cita</div>
+        <div class="adam-sub-row"><span class="adam-line"></span><span class="adam-sub" data-i18n="common.loadingBrand">PELUQUERÍA ADAM</span><span class="adam-line adam-line-right"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+  .adam-loader { position: fixed; inset: 0; z-index: 9999; pointer-events: all; overflow: hidden; }
+  .adam-loader.is-done { display: none; pointer-events: none; }
+  .adam-curtain-accent { position: absolute; inset: 0; z-index: 1; background: #14362b; will-change: transform; }
+  .adam-curtain-main { position: absolute; inset: 0; z-index: 2; background: linear-gradient(165deg, #faf8f5 0%, #efe7d8 100%); display: flex; align-items: center; justify-content: center; padding: 24px; will-change: transform; }
+  .adam-lockup { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .adam-logo { width: 128px; height: 128px; will-change: transform, opacity; }
+  .adam-text { text-align: center; opacity: 0; }
+  .adam-sub-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 6px; }
+  .adam-line { width: 22px; height: 1.5px; background: #df6b3b; }
+  .is-section .adam-name { font-family: "Kalam", cursive; font-size: 30px; font-weight: 600; font-style: normal; color: #14362b; }
+  .is-section .adam-sub { font-family: "Inter", system-ui, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 0.32em; color: #b84a20; }
+  @media (min-width: 768px) { .adam-logo { width: 150px; height: 150px; } .is-section .adam-name { font-size: 38px; } }
+  @media (min-width: 1024px) {
+    .adam-lockup { flex-direction: row; gap: 26px; } .adam-logo { width: 146px; height: 146px; }
+    .adam-text { text-align: left; } .adam-sub-row { justify-content: flex-start; } .adam-line-right { display: none; }
+    .is-section .adam-name { font-size: 44px; }
+  }
+</style>
+<script is:inline>
+  (function () {
+    var root = document.getElementById("adam-loader-reservar");
+    if (!root) return;
+    var once = root.getAttribute("data-once") === "true";
+    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    var isBack = nav && nav.type === "back_forward";
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isBack || reduced || (once && sessionStorage.getItem("adam_loader_reservar"))) {
+      root.classList.add("is-done");
+      root.setAttribute("data-skip", "1");
+    }
+  })();
+</script>
+<script>
+  import gsap from "gsap";
+  const root = document.getElementById("adam-loader-reservar");
+  if (root && root.dataset.skip !== "1") {
+    const once = root.dataset.once === "true";
+    const k = parseFloat(root.dataset.speed || "0.52");
+    const key = "adam_loader_reservar";
+    if (once) sessionStorage.setItem(key, "1");
+    const failsafe = window.setTimeout(() => root.classList.add("is-done"), 2800);
+    const main = root.querySelector(".adam-curtain-main");
+    const accent = root.querySelector(".adam-curtain-accent");
+    const logo = root.querySelector(".adam-logo");
+    const text = root.querySelector(".adam-text");
+    gsap.set(logo, { scale: 0.86, y: 12, opacity: 0 });
+    gsap.set(text, { y: 12, opacity: 0 });
+    gsap.timeline({
+      onComplete: () => {
+        window.clearTimeout(failsafe);
+        root.classList.add("is-done");
+      },
+    })
+      .to(logo, { scale: 1, y: 0, opacity: 1, duration: 0.8 * k, ease: "power3.out" }, 0.08 * k)
+      .to(text, { y: 0, opacity: 1, duration: 0.55 * k, ease: "power3.out" }, 0.25 * k)
+      .set(root, { pointerEvents: "none" }, 1.45 * k)
+      .to(main, { yPercent: -100, duration: 1.05 * k, ease: "power3.inOut" }, 1.55 * k)
+      .to(accent, { yPercent: -100, duration: 1.08 * k, ease: "power3.inOut" }, 1.68 * k);
+  }
+</script>

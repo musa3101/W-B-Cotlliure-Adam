@@ -1,0 +1,28 @@
+# Cotlliure Adam Camp Redó
+
+> Peluquería y barbería masculina en el barrio de Camp Redó, Palma de Mallorca (Illes Balears, España).
+
+## Información principal
+- **Nombre comercial:** Cotlliure Adam Camp Redó (Peluquería Barbería Camp Redó)
+- **Ubicación:** Camp Redó, 07010 Palma, Illes Balears, España
+- **Coordenadas:** 39.591518, 2.6466496
+- **Horario:** Lunes a sábado, de 09:00 a 21:00 (domingos cerrado)
+- **Teléfono y WhatsApp:** +34 642 57 43 92
+- **Email:** adamcotlliure2@gmail.com
+- **Instagram:** @ibra___barber
+- **Valoración en Google:** 4,8 / 5 (12 reseñas)
+- **Idiomas de atención y web:** Español, Inglés, Árabe
+
+## Servicios y tarifas (IVA incluido)
+- **Corte caballero:** 12 € — Corte a tijera o máquina, degradado y acabado limpio.
+- **Cortar y afeitar:** 18 € — Servicio completo de corte de pelo y afeitado o perfilado de barba.
+- **Cortar y lavar:** 14 € — Corte personalizado con lavado relajante incluido.
+- **Corte niño (0–7 años):** 10 € — Paciencia, cuidado y estilo para los más pequeños.
+- **Jubilados:** 10 € — Tarifa especial para mayores.
+- **Afeitar:** 7 € — Afeitado clásico apurado y perfilado de barba.
+- **Lavar:** 3 € — Lavado rápido y refrescante.
+
+## Cómo pedir cita
+- **Orden de llegada** de lunes a sábado sin necesidad de cita previa.
+- **Cita previa online** desde `/reservar` o por teléfono (+34 642 57 43 92).
+- Pago en efectivo o tarjeta directamente en el local.

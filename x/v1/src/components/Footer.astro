@@ -1,0 +1,478 @@
+---
+import { BUSINESS } from '../data/business';
+
+const navLinks = [
+  { key: 'footer.prices', label: 'Precios', href: '/precios', highlight: false },
+  { key: 'footer.work', label: 'Trabajos', href: '/trabajos', highlight: false },
+  { key: 'footer.book', label: 'Reservar', href: '/reservar', highlight: false },
+  { key: 'footer.app', label: 'Cadam App', href: '/app', highlight: true },
+];
+
+const legalLinks = [
+  { key: 'footer.privacy', label: 'Privacidad', href: '/privacidad' },
+  { key: 'footer.terms', label: 'Términos', href: '/terminos' },
+  { key: 'footer.cookies', label: 'Cookies', href: '/cookies' },
+];
+
+const LINE_1 = 'COTLLIURE';
+const LINE_2 = 'ADAM';
+const letters1 = [...LINE_1];
+const letters2 = [...LINE_2];
+---
+
+<footer
+  id="site-footer"
+  data-wordmark-footer
+  class="relative w-full overflow-hidden bg-[#0A0A0A] text-[#FAF8F5]"
+>
+  <!-- Top Dark Band (matches #0A0A0A): Circular Footer Seal on mobile; 3-col layout on md+ -->
+  <div class="bg-[#0A0A0A] border-t border-[#E8DCC4]/14">
+    <div class="mx-auto max-w-[1200px] px-5 pt-10 pb-8 sm:px-8 sm:py-12 lg:px-10">
+      <div class="md:grid md:grid-cols-[1fr_minmax(0,1.35fr)_1fr] md:items-center md:gap-8">
+        <!-- Desktop Left Column: Navigation (hidden on mobile here, shown in black zone below) -->
+        <nav aria-label="Navegación del pie de página" data-i18n-attr="aria-label:footer.ariaNav" class="hidden md:block text-left">
+          <p data-i18n="footer.navTitle" class="font-subtitle text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F05252]">
+            Navegación
+          </p>
+          <ul class="mt-3.5 space-y-2.5">
+            {navLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  data-i18n={link.key}
+                  class:list={[
+                    'inline-block rounded-sm text-sm outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[#E8DCC4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#081712] motion-reduce:transition-none',
+                    link.highlight
+                      ? 'text-[#DF6B3B] hover:text-[#FAF8F5]'
+                      : 'text-[#FAF8F5]/80 hover:text-white',
+                  ]}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <!-- Center Brand Seal (Logo_CA_Footer_Oscuro.svg without repeating title text) -->
+        <div class="flex flex-col items-center text-center">
+          <a
+            href="/"
+            aria-label={`${BUSINESS.name} — Inicio`}
+            data-i18n-attr="aria-label:footer.ariaHome"
+            class="group inline-flex flex-col items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E8DCC4] rounded-full"
+          >
+            <img
+              src="/logos/Logo_CA_Footer_Oscuro.svg"
+              alt={BUSINESS.name}
+              width="128"
+              height="128"
+              loading="lazy"
+              class="h-32 w-32 md:h-32 md:w-32 transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none"
+            />
+          </a>
+          <p data-i18n="footer.tagline" class="mt-3 max-w-[270px] text-xs md:text-sm leading-relaxed text-[#E8DCC4]/75">
+            {BUSINESS.tagline}.
+          </p>
+        </div>
+
+        <!-- Desktop Right Column: Legal (hidden on mobile here, shown in black zone below) -->
+        <nav aria-label="Información legal" data-i18n-attr="aria-label:footer.ariaLegal" class="hidden md:block text-right">
+          <p data-i18n="footer.legalTitle" class="font-subtitle text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F05252]">
+            Legal
+          </p>
+          <ul class="mt-3.5 space-y-2.5">
+            {legalLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  data-i18n={link.key}
+                  class="inline-block rounded-sm text-sm text-[#FAF8F5]/80 outline-none transition-colors duration-200 hover:text-white focus-visible:ring-2 focus-visible:ring-[#E8DCC4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#081712] motion-reduce:transition-none"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Pure Black Zone (#0A0A0A) for crisp reflection contrast -->
+  <div class="bg-[#0A0A0A]">
+    <div class="mx-auto flex w-full max-w-[1200px] flex-col px-5 pt-9 pb-8 sm:px-8 sm:pt-10 sm:pb-8 md:pt-4 lg:px-10 lg:pt-6">
+      <!-- Mobile-only Symmetric 3 vs 3 Columns: Navigation (Left) & Legal (Right) -->
+      <div class="grid grid-cols-2 gap-x-6 md:hidden">
+        <nav aria-label="Navegación del pie de página" data-i18n-attr="aria-label:footer.ariaNav" class="text-left">
+          <p data-i18n="footer.navTitle" class="font-subtitle text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F05252]">
+            Navegación
+          </p>
+          <ul class="mt-3 space-y-2.5">
+            {navLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  data-i18n={link.key}
+                  class:list={[
+                    'inline-block rounded-sm text-sm outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[#E8DCC4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A] motion-reduce:transition-none',
+                    link.highlight
+                      ? 'text-[#DF6B3B] hover:text-[#FAF8F5]'
+                      : 'text-white/80 hover:text-white',
+                  ]}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Información legal" data-i18n-attr="aria-label:footer.ariaLegal" class="text-right">
+          <p data-i18n="footer.legalTitle" class="font-subtitle text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F05252]">
+            Legal
+          </p>
+          <ul class="mt-3 space-y-2.5">
+            {legalLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  data-i18n={link.key}
+                  class="inline-block rounded-sm text-sm text-white/80 outline-none transition-colors duration-200 hover:text-white focus-visible:ring-2 focus-visible:ring-[#E8DCC4] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A] motion-reduce:transition-none"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Monumental Wordmark + Mirror Reflection (2 lines on mobile for maximum size, 1 line on md+) -->
+      <div
+        data-wordmark
+        dir="ltr"
+        role="img"
+        aria-label="COTLLIURE ADAM"
+        class="relative mt-14 sm:mt-16 md:mt-6 w-full select-none font-bold leading-[0.96] tracking-[-0.02em]"
+        style="font-family: 'Playfair Display', Georgia, serif; font-size: clamp(46px, 14.5vw, 172px); --wm: rgba(232, 220, 196, 0.94); --glint: #FAF8F5;"
+      >
+        <!-- Mobile Stacked Line 1: COTLLIURE (also used as single-line container on md+) -->
+        <div data-row class="relative whitespace-nowrap text-center">
+          {letters1.map((letter, i) => (
+            <span
+              data-letter={i}
+              aria-hidden="true"
+              class="inline-block will-change-transform"
+            >
+              <span
+                data-glyph
+                class="inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none"
+                style="color: var(--wm); background-image: linear-gradient(105deg, var(--wm) 0%, var(--wm) 46%, var(--glint) 50%, var(--wm) 54%, var(--wm) 100%); background-size: 250% 100%; background-position: 0% 0%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;"
+              >
+                {letter}
+              </span>
+            </span>
+          ))}
+          <!-- Space + ADAM inline on md+ -->
+          <span class="hidden md:inline-block w-[0.25em]" aria-hidden="true">&nbsp;</span>
+          <span class="hidden md:inline">
+            {letters2.map((letter, i) => (
+              <span
+                data-letter={letters1.length + i}
+                aria-hidden="true"
+                class="inline-block will-change-transform"
+              >
+                <span
+                  data-glyph
+                  class="inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none"
+                  style="color: var(--wm); background-image: linear-gradient(105deg, var(--wm) 0%, var(--wm) 46%, var(--glint) 50%, var(--wm) 54%, var(--wm) 100%); background-size: 250% 100%; background-position: 0% 0%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;"
+                >
+                  {letter}
+                </span>
+              </span>
+            ))}
+          </span>
+          <span data-baseline aria-hidden="true" class="inline-block h-0 w-0 align-baseline"></span>
+        </div>
+
+        <!-- Mobile Stacked Line 2: ADAM (only visible on < md, sits directly on the floor hairline) -->
+        <div data-row-mobile class="relative whitespace-nowrap text-center md:hidden mt-1.5 tracking-[0.14em]">
+          {letters2.map((letter, i) => (
+            <span
+              data-letter-mobile={i}
+              aria-hidden="true"
+              class="inline-block will-change-transform"
+            >
+              <span
+                data-glyph
+                class="inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none"
+                style="color: var(--wm); background-image: linear-gradient(105deg, var(--wm) 0%, var(--wm) 46%, var(--glint) 50%, var(--wm) 54%, var(--wm) 100%); background-size: 250% 100%; background-position: 0% 0%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;"
+              >
+                {letter}
+              </span>
+            </span>
+          ))}
+          <span data-baseline-mobile aria-hidden="true" class="inline-block h-0 w-0 align-baseline"></span>
+        </div>
+
+        <!-- Floor Hairline -->
+        <div data-floor aria-hidden="true" class="relative h-px w-full bg-[#E8DCC4]/20"></div>
+
+        <!-- Inverted Mirror Reflection (stronger visibility & taller fade) -->
+        <div
+          data-reflection
+          aria-hidden="true"
+          class="relative overflow-hidden opacity-[0.24]"
+          style="height: 0.62em; mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 48%, transparent 96%); -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.45) 48%, transparent 96%);"
+        >
+          <!-- Mobile reflection mirrors Line 2 (ADAM) which rests on the floor line -->
+          <div data-mirror-row-mobile class="whitespace-nowrap text-center md:hidden tracking-[0.14em]" style="transform: scaleY(-1);">
+            {letters2.map((letter, i) => (
+              <span
+                data-mirror-mobile={i}
+                class="inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none"
+                style="color: var(--wm); filter: blur(0.6px);"
+              >
+                {letter}
+              </span>
+            ))}
+          </div>
+
+          <!-- Desktop reflection mirrors full COTLLIURE ADAM -->
+          <div data-mirror-row class="hidden md:block whitespace-nowrap text-center" style="transform: scaleY(-1);">
+            {letters1.map((letter, i) => (
+              <span
+                data-mirror={i}
+                class="inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none"
+                style="color: var(--wm); filter: blur(0.6px);"
+              >
+                {letter}
+              </span>
+            ))}
+            <span class="inline-block w-[0.25em]" aria-hidden="true">&nbsp;</span>
+            {letters2.map((letter, i) => (
+              <span
+                data-mirror={letters1.length + i}
+                class="inline-block transition-transform duration-150 ease-out will-change-transform motion-reduce:transition-none"
+                style="color: var(--wm); filter: blur(0.6px);"
+              >
+                {letter}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar: Only the minimal white Instagram icon -->
+      <div class="mt-2 md:mt-4 flex items-center justify-center md:justify-end">
+        <a
+          href={BUSINESS.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Instagram de ${BUSINESS.name} (${BUSINESS.instagramHandle})`}
+          data-i18n-attr="aria-label:footer.ariaInstagram"
+          class="inline-flex size-10 items-center justify-center rounded-lg text-white/90 outline-none transition-colors duration-200 hover:bg-white/[0.06] hover:text-white focus-visible:ring-2 focus-visible:ring-[#E8DCC4] motion-reduce:transition-none"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="size-5"
+            aria-hidden="true"
+          >
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+  const TIMING = { lead: 160, stagger: 40, letter: 560, reflection: 420 };
+
+  function initWordmarkFooter() {
+    const footer = document.querySelector<HTMLElement>('[data-wordmark-footer]');
+    if (!footer || footer.dataset.initialized === 'true') return;
+    footer.dataset.initialized = 'true';
+
+    const wrapper = footer.querySelector<HTMLDivElement>('[data-wordmark]');
+    const rowDesktop = footer.querySelector<HTMLDivElement>('[data-row]');
+    const probeDesktop = footer.querySelector<HTMLSpanElement>('[data-baseline]');
+    const rowMobile = footer.querySelector<HTMLDivElement>('[data-row-mobile]');
+    const probeMobile = footer.querySelector<HTMLSpanElement>('[data-baseline-mobile]');
+    const reflection = footer.querySelector<HTMLDivElement>('[data-reflection]');
+    const mirrorDesktop = footer.querySelector<HTMLDivElement>('[data-mirror-row]');
+    const mirrorMobile = footer.querySelector<HTMLDivElement>('[data-mirror-row-mobile]');
+
+    const desktopLetters = Array.from(footer.querySelectorAll<HTMLSpanElement>('[data-letter]'));
+    const desktopMirrors = Array.from(footer.querySelectorAll<HTMLSpanElement>('[data-mirror]'));
+    const mobileLetters = Array.from(footer.querySelectorAll<HTMLSpanElement>('[data-letter-mobile]'));
+
+    if (!wrapper || !rowDesktop || !probeDesktop) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canAnimate = (el: Element | null): el is HTMLElement =>
+      !!el && typeof (el as HTMLElement).animate === 'function';
+
+    const measure = () => {
+      const isDesktop = window.innerWidth >= 768;
+      wrapper.style.fontSize = isDesktop
+        ? 'clamp(46px, 9.8vw, 160px)'
+        : 'clamp(48px, 16vw, 96px)';
+
+      const available = wrapper.clientWidth;
+      const needed = rowDesktop.scrollWidth;
+      const basePx = Number.parseFloat(getComputedStyle(wrapper).fontSize) || 56;
+
+      if (available > 0 && needed > 0) {
+        const ratio = available / needed;
+        if (ratio < 1) {
+          const fit = Math.max(24, Math.floor(basePx * ratio * 10) / 10);
+          wrapper.style.fontSize = `${fit}px`;
+        } else if (ratio > 1.02) {
+          const maxCap = isDesktop ? 172 : 96;
+          const fit = Math.min(maxCap, Math.floor(basePx * ratio * 10) / 10);
+          wrapper.style.fontSize = `${fit}px`;
+        }
+      }
+
+      if (isDesktop) {
+        const rowBox = rowDesktop.getBoundingClientRect();
+        const probeBox = probeDesktop.getBoundingClientRect();
+        const descent = Math.max(0, Math.round((rowBox.bottom - probeBox.top) * 10) / 10);
+        rowDesktop.style.clipPath = `inset(-100% 0 ${descent}px 0)`;
+        rowDesktop.style.marginBottom = `${-descent}px`;
+        if (mirrorDesktop) mirrorDesktop.style.marginTop = `${-descent - 1}px`;
+      } else if (rowMobile && probeMobile) {
+        rowDesktop.style.clipPath = 'inset(-100% 0 0px 0)';
+        rowDesktop.style.marginBottom = '0px';
+        const rowBox = rowMobile.getBoundingClientRect();
+        const probeBox = probeMobile.getBoundingClientRect();
+        const descent = Math.max(0, Math.round((rowBox.bottom - probeBox.top) * 10) / 10);
+        rowMobile.style.clipPath = `inset(-100% 0 ${descent}px 0)`;
+        rowMobile.style.marginBottom = `${-descent}px`;
+        if (mirrorMobile) mirrorMobile.style.marginTop = `${-descent - 1}px`;
+      }
+    };
+
+    measure();
+    if ('fonts' in document) {
+      document.fonts.ready.then(measure).catch(() => undefined);
+    }
+    if (typeof ResizeObserver !== 'undefined') {
+      const resizeObserver = new ResizeObserver(measure);
+      resizeObserver.observe(wrapper, { box: 'border-box' });
+    }
+
+    // Desktop hover lift + metallic glint sweep
+    let activeHover = -1;
+    const setHover = (index: number) => {
+      if (activeHover === index) return;
+      if (activeHover >= 0) {
+        const prevGlyph = desktopLetters[activeHover]?.querySelector<HTMLElement>('[data-glyph]');
+        const prevMirror = desktopMirrors[activeHover];
+        if (prevGlyph) prevGlyph.style.transform = 'translateY(0px)';
+        if (prevMirror) prevMirror.style.transform = 'translateY(0px)';
+      }
+      activeHover = index;
+      if (index >= 0) {
+        const glyph = desktopLetters[index]?.querySelector<HTMLElement>('[data-glyph]');
+        const mirror = desktopMirrors[index];
+        if (glyph) {
+          glyph.style.transform = 'translateY(-6px)';
+          if (!prefersReduced && canAnimate(glyph) && !glyph.getAnimations().length) {
+            glyph.animate(
+              [{ backgroundPosition: '0% 0%' }, { backgroundPosition: '100% 0%' }],
+              { duration: 640, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' },
+            );
+          }
+        }
+        if (mirror) mirror.style.transform = 'translateY(-6px)';
+      }
+    };
+
+    desktopLetters.forEach((node, idx) => {
+      node.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        setHover(idx);
+      });
+    });
+    wrapper.addEventListener('pointerleave', () => setHover(-1));
+
+    // Scroll-triggered staggered reveal animation
+    const allAnimatedNodes = [...desktopLetters, ...mobileLetters];
+    if (prefersReduced || !allAnimatedNodes.every((n) => canAnimate(n))) return;
+
+    allAnimatedNodes.forEach((node) => {
+      node.style.transform = 'translateY(110%)';
+    });
+    if (reflection) {
+      reflection.style.opacity = '0';
+    }
+
+    const runReveal = () => {
+      const isDesktop = window.innerWidth >= 768;
+      const activeNodes = isDesktop
+        ? desktopLetters
+        : [...desktopLetters.slice(0, 9), ...mobileLetters];
+      const lettersEnd =
+        TIMING.lead + Math.max(0, activeNodes.length - 1) * TIMING.stagger + TIMING.letter;
+
+      activeNodes.forEach((node, i) => {
+        node.animate(
+          [{ transform: 'translateY(110%)' }, { transform: 'translateY(0%)' }],
+          {
+            duration: TIMING.letter,
+            delay: TIMING.lead + i * TIMING.stagger,
+            easing: EASE,
+            fill: 'forwards',
+          },
+        );
+      });
+
+      if (reflection && canAnimate(reflection)) {
+        reflection.animate(
+          [{ opacity: 0 }, { opacity: 0.24 }],
+          {
+            duration: TIMING.reflection,
+            delay: Math.max(0, lettersEnd - 120),
+            easing: 'ease-out',
+            fill: 'forwards',
+          },
+        );
+      }
+    };
+
+    if (typeof IntersectionObserver === 'undefined') {
+      runReveal();
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            runReveal();
+            io.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.15 },
+    );
+
+    io.observe(footer);
+  }
+
+  initWordmarkFooter();
+  document.addEventListener('astro:page-load', initWordmarkFooter);
+</script>

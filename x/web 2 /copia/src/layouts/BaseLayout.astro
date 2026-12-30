@@ -1,0 +1,308 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { BUSINESS } from '../data/business';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  titleKey?: string;
+  descKey?: string;
+  transparentHeader?: boolean;
+}
+
+const {
+  title = `${BUSINESS.name} — ${BUSINESS.tagline}`,
+  description = BUSINESS.description,
+  titleKey,
+  descKey,
+  transparentHeader = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline>
+      (function () {
+        try {
+          var l = localStorage.getItem('ca_lang_v1');
+          if (l === 'en' || l === 'ar' || l === 'es') {
+            document.documentElement.setAttribute('lang', l);
+            document.documentElement.setAttribute('dir', l === 'ar' ? 'rtl' : 'ltr');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0A0A0A" />
+
+    <!-- Favicons & Manifest -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={BUSINESS.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/og-shareicon.png" />
+
+    <!-- Typography: Preconnect + Non-blocking async stylesheets for Fontshare & Google Fonts -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600&f[]=satoshi@400,500,700&f[]=boska@500i&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Kalam:wght@400;700&family=Playfair+Display:wght@600;700&family=Syne:wght@700;800&family=Tajawal:wght@400;500;700&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600&f[]=satoshi@400,500,700&f[]=boska@500i&display=swap" />
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Kalam:wght@400;700&family=Playfair+Display:wght@600;700&family=Syne:wght@700;800&family=Tajawal:wght@400;500;700&display=swap" />
+    </noscript>
+  </head>
+  <body
+    class="min-h-screen flex flex-col bg-[#0A0A0A] text-white antialiased"
+    data-i18n-title={titleKey}
+    data-i18n-desc={descKey}
+  >
+    <Header transparent={transparentHeader} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <script is:inline>
+      (function () {
+        var STACK_KEY = 'ca_nav_stack_v1';
+        var INTENT_KEY = 'ca_nav_intent_v1';
+        var currentUrl = window.location.pathname + window.location.search;
+
+        function readStack() {
+          try {
+            var raw = sessionStorage.getItem(STACK_KEY);
+            var parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (e) {
+            return [];
+          }
+        }
+
+        function writeStack(stack) {
+          try {
+            sessionStorage.setItem(STACK_KEY, JSON.stringify(stack.slice(-30)));
+          } catch (e) {}
+        }
+
+        function getNavType() {
+          try {
+            var entries = performance.getEntriesByType('navigation');
+            if (entries && entries.length > 0 && entries[0].type) {
+              return entries[0].type;
+            }
+          } catch (e) {}
+          return 'navigate';
+        }
+
+        function syncHeaderForY(y) {
+          var header = document.getElementById('site-header');
+          if (!header || header.dataset.transparent !== 'true') return;
+          if (y >= 200) {
+            header.classList.remove('bg-transparent', 'border-transparent');
+            header.classList.add(
+              'bg-[#050C09]/95',
+              'backdrop-blur-xl',
+              'border-[#E8DCC4]/10',
+              'shadow-[0_8px_30px_rgba(0,0,0,0.55)]'
+            );
+          }
+        }
+
+        function restoreScrollInstant(targetY) {
+          if (typeof targetY !== 'number' || targetY <= 0) return;
+          if ('scrollRestoration' in history) {
+            try {
+              history.scrollRestoration = 'manual';
+            } catch (e) {}
+          }
+          window.scrollTo(0, targetY);
+          syncHeaderForY(targetY);
+
+          requestAnimationFrame(function () {
+            if (Math.abs(window.scrollY - targetY) > 4) {
+              window.scrollTo(0, targetY);
+              syncHeaderForY(targetY);
+            }
+          });
+
+          if (document.readyState === 'loading') {
+            document.addEventListener(
+              'DOMContentLoaded',
+              function () {
+                if (Math.abs(window.scrollY - targetY) > 4) {
+                  window.scrollTo(0, targetY);
+                  syncHeaderForY(targetY);
+                }
+              },
+              { once: true }
+            );
+          }
+        }
+
+        var stack = readStack();
+        var intent = '';
+        try {
+          intent = sessionStorage.getItem(INTENT_KEY) || '';
+          sessionStorage.removeItem(INTENT_KEY);
+        } catch (e) {}
+
+        var navType = getNavType();
+        var isBack = intent === 'back' || navType === 'back_forward';
+        var isReload = navType === 'reload';
+
+        if (isBack && stack.length > 0) {
+          // Buscar el paso coincidente desde la cima hacia atrás (cubre swipe-back nativo y BackButton)
+          var matchIdx = -1;
+          for (var i = stack.length - 1; i >= 0; i--) {
+            if (stack[i] && stack[i].url === currentUrl) {
+              matchIdx = i;
+              break;
+            }
+          }
+          if (matchIdx !== -1) {
+            stack = stack.slice(0, matchIdx + 1);
+            writeStack(stack);
+            restoreScrollInstant(stack[matchIdx].y || 0);
+          } else {
+            stack.push({ url: currentUrl, y: window.scrollY || 0 });
+            writeStack(stack);
+          }
+        } else if (isReload && stack.length > 0 && stack[stack.length - 1].url === currentUrl) {
+          restoreScrollInstant(stack[stack.length - 1].y || 0);
+        } else {
+          // Navegación hacia delante o entrada directa
+          if (stack.length === 0 || stack[stack.length - 1].url !== currentUrl) {
+            stack.push({ url: currentUrl, y: 0 });
+            writeStack(stack);
+          }
+        }
+
+        function saveCurrentY() {
+          var y = Math.round(window.scrollY || window.pageYOffset || 0);
+          if (stack.length > 0 && stack[stack.length - 1].url === currentUrl) {
+            stack[stack.length - 1].y = y;
+          } else {
+            stack.push({ url: currentUrl, y: y });
+          }
+          writeStack(stack);
+        }
+
+        var scrollDebounceTimer = null;
+        window.addEventListener(
+          'scroll',
+          function () {
+            if (scrollDebounceTimer) return;
+            scrollDebounceTimer = window.setTimeout(function () {
+              scrollDebounceTimer = null;
+              saveCurrentY();
+            }, 220);
+          },
+          { passive: true }
+        );
+
+        window.addEventListener('pagehide', saveCurrentY);
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'hidden') saveCurrentY();
+        });
+
+        // Guardar posición exacta antes de salir por cualquier enlace interno
+        document.addEventListener(
+          'click',
+          function (event) {
+            var target = event.target && event.target.closest ? event.target.closest('a[href]') : null;
+            if (!target || target.hasAttribute('data-back-button')) return;
+            if (target.target === '_blank' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            var rawHref = target.getAttribute('href') || '';
+            if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) return;
+            try {
+              var dest = new URL(target.href, window.location.origin);
+              if (dest.origin !== window.location.origin) return;
+              var destUrl = dest.pathname + dest.search;
+              if (destUrl === currentUrl) return;
+              saveCurrentY();
+              sessionStorage.setItem(INTENT_KEY, 'forward');
+            } catch (e) {}
+          },
+          true
+        );
+
+        // Sincronizar al volver desde bfcache (iOS Safari instantáneo)
+        window.addEventListener('pageshow', function (event) {
+          if (!event.persisted) return;
+          try {
+            sessionStorage.removeItem(INTENT_KEY);
+          } catch (e) {}
+          var s = readStack();
+          for (var j = s.length - 1; j >= 0; j--) {
+            if (s[j] && s[j].url === currentUrl) {
+              s = s.slice(0, j + 1);
+              writeStack(s);
+              var savedY = s[j].y || 0;
+              if (Math.abs((window.scrollY || 0) - savedY) > 10) {
+                window.scrollTo(0, savedY);
+                syncHeaderForY(savedY);
+              }
+              break;
+            }
+          }
+        });
+
+        // API global para BackButton.astro
+        window.__caGoBack = function (fallbackHref) {
+          var s = readStack();
+          if (s.length > 1) {
+            // Quitar página actual para que la cima sea el paso anterior exacto
+            if (s[s.length - 1].url === currentUrl) {
+              s.pop();
+            }
+            var prev = s[s.length - 1];
+            writeStack(s);
+            try {
+              sessionStorage.setItem(INTENT_KEY, 'back');
+            } catch (e) {}
+            if (window.history.length > 1) {
+              window.history.back();
+              return;
+            }
+            if (prev && prev.url) {
+              window.location.assign(prev.url);
+              return;
+            }
+          }
+          window.location.assign(fallbackHref || '/');
+        };
+      })();
+    </script>
+    <script>
+      import { initI18n } from '../i18n/engine';
+      initI18n();
+      document.addEventListener('astro:page-load', initI18n);
+    </script>
+  </body>
+</html>

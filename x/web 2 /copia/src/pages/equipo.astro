@@ -1,0 +1,362 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BackButton from '../components/BackButton.astro';
+import { BUSINESS } from '../data/business';
+
+interface TeamMember {
+  id: 'brahim' | 'youness';
+  name: string;
+  initials: string;
+  photo?: string;
+  width?: number;
+  height?: number;
+}
+
+const TEAM_MEMBERS: readonly TeamMember[] = [
+  {
+    id: 'brahim',
+    name: 'Brahim',
+    initials: 'B',
+    // Foto provisional de simulación hasta recibir la foto real de Brahim
+    photo: '/images/equipo/brahim-placeholder.webp',
+    width: 1154,
+    height: 832,
+  },
+  {
+    id: 'youness',
+    name: 'Youness',
+    initials: 'Y',
+    photo: '/images/equipo/youness.webp',
+    width: 801,
+    height: 880,
+  },
+];
+---
+
+<BaseLayout
+  title={`Nuestro Equipo | ${BUSINESS.name}`}
+  description={`Conoce a Brahim y Youness, nuestro equipo en ${BUSINESS.name} en s'Escorxador, Palma de Mallorca.`}
+  titleKey="meta.team.title"
+  descKey="meta.team.desc"
+>
+  <section class="min-h-[calc(100lvh-4rem)] flex flex-col justify-between bg-[#0A0A0A] pt-10 pb-16 sm:pt-14 sm:pb-20 md:pt-16 md:pb-24 overflow-x-clip">
+    <div class="mx-auto w-full max-w-[960px] px-5 sm:px-8 lg:px-10 flex flex-1 flex-col justify-between">
+      <h1 class="font-display uppercase text-white text-center" data-i18n="teamPage.title">
+        Nuestro Equipo
+      </h1>
+
+      <!-- Escenario limpio sin cajas ni fondos: transición GSAP emergiendo desde el nombre hacia arriba -->
+      <div class="my-auto mt-6 sm:mt-10 py-2 sm:py-6">
+        <div
+          id="team-showcase"
+          class="relative mx-auto w-full max-w-[330px] sm:max-w-[420px] md:max-w-[460px] lg:max-w-[500px] grid"
+        >
+          {TEAM_MEMBERS.map((member, index) => (
+            <article
+              class:list={[
+                'team-slide col-start-1 row-start-1 flex flex-col items-center text-center',
+                index === 0 ? 'pointer-events-auto z-10' : 'pointer-events-none z-0 opacity-0',
+              ]}
+              data-slide-index={index}
+              aria-hidden={index === 0 ? 'false' : 'true'}
+            >
+              <!-- Máscara inferior para que el retrato emerja desde el nombre hacia arriba -->
+              <div class="team-stage relative h-[270px] sm:h-[340px] md:h-[380px] lg:h-[420px] w-full flex items-end justify-center overflow-hidden">
+                <!-- Halo sutil lateral y trasero para despegar la silueta del fondo #0A0A0A -->
+                <div
+                  class="team-glow pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 h-[72%] w-[76%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(250,248,245,0.12)_0%,rgba(232,220,196,0.05)_48%,transparent_74%)] blur-2xl"
+                  aria-hidden="true"
+                ></div>
+
+                {member.photo ? (
+                  <div class="team-photo-wrap relative h-full w-full flex items-end justify-center will-change-transform">
+                    <img
+                      src={member.photo}
+                      width={member.width}
+                      height={member.height}
+                      alt={`${member.name} — ${BUSINESS.name}`}
+                      class="h-full w-auto max-w-full object-contain object-bottom select-none drop-shadow-[0_0_18px_rgba(250,248,245,0.09)]"
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </div>
+                ) : (
+                  <div class="team-photo-wrap relative flex h-full w-full flex-col items-center justify-center will-change-transform">
+                    <div
+                      class="pointer-events-none absolute h-52 w-52 rounded-full bg-[#14362B]/35 blur-[65px]"
+                      aria-hidden="true"
+                    ></div>
+                    <span class="relative font-display text-7xl sm:text-8xl font-semibold text-[#E8DCC4]/90 tracking-tight select-none">
+                      {member.initials}
+                    </span>
+                    <span class="relative mt-3 font-subtitle text-[11px] uppercase tracking-[0.22em] text-[#8E9692]" data-i18n="teamPage.soon">
+                      Foto próximamente
+                    </span>
+                  </div>
+                )}
+
+                <!-- Degradado inferior sobre el borde del nombre para fundir la salida -->
+                <div
+                  class="pointer-events-none absolute inset-x-0 bottom-0 h-14 sm:h-16 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/55 to-transparent z-10"
+                  aria-hidden="true"
+                ></div>
+              </div>
+
+              <!-- Nombre editorial grande (origen desde donde emerge el barbero) -->
+              <h2 class="team-name relative z-20 mt-4 sm:mt-6 font-serif italic font-medium text-4xl sm:text-5xl text-[#FAF8F5] tracking-normal leading-none will-change-transform">
+                {member.name}
+              </h2>
+
+              <a
+                href={`/reservar/confirmar?barbero=${member.id}`}
+                tabindex={index === 0 ? 0 : -1}
+                data-i18n={member.id === 'brahim' ? 'teamPage.bookWithBrahim' : 'teamPage.bookWithYouness'}
+                class="team-cta relative z-20 mt-5 sm:mt-7 btn-primary-sm will-change-transform"
+              >
+                Reservar con {member.name}
+              </a>
+            </article>
+          ))}
+        </div>
+
+        <!-- Indicadores minimalistas (también permiten cambiar manualmente) -->
+        <div
+          class="mt-8 sm:mt-11 flex items-center justify-center gap-2.5"
+          role="tablist"
+          aria-label="Seleccionar barbero"
+          data-i18n-attr="aria-label:teamPage.dotsAria"
+        >
+          {TEAM_MEMBERS.map((member, index) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-label={`Ver a ${member.name}`}
+              data-dot-index={index}
+              class:list={[
+                'team-dot h-1.5 rounded-full transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer',
+                index === 0 ? 'w-7 bg-[#E8DCC4]' : 'w-2.5 bg-white/25 hover:bg-white/45',
+              ]}
+            ></button>
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-10 sm:mt-14 pt-4 text-center">
+        <BackButton fallbackHref="/#el-estudio" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import gsap from 'gsap';
+
+  const showcase = document.getElementById('team-showcase');
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('#team-showcase .team-slide'));
+  const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('.team-dot'));
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (showcase && slides.length > 0) {
+    let activeIndex = 0;
+    let timer: number | null = null;
+    let activeTl: gsap.core.Timeline | null = null;
+
+    const getElements = (slide: HTMLElement) => ({
+      slide,
+      photo: slide.querySelector<HTMLElement>('.team-photo-wrap'),
+      glow: slide.querySelector<HTMLElement>('.team-glow'),
+      name: slide.querySelector<HTMLElement>('.team-name'),
+      cta: slide.querySelector<HTMLElement>('.team-cta'),
+    });
+
+    const updateDots = (index: number) => {
+      dots.forEach((dot, i) => {
+        const isCurrent = i === index;
+        dot.setAttribute('aria-selected', String(isCurrent));
+        dot.classList.toggle('w-7', isCurrent);
+        dot.classList.toggle('bg-[#E8DCC4]', isCurrent);
+        dot.classList.toggle('w-2.5', !isCurrent);
+        dot.classList.toggle('bg-white/25', !isCurrent);
+      });
+    };
+
+    const showSlide = (nextIndex: number, isInitial = false) => {
+      const targetIndex = (nextIndex + slides.length) % slides.length;
+      if (!isInitial && targetIndex === activeIndex) return;
+
+      const prevIndex = activeIndex;
+      activeIndex = targetIndex;
+      updateDots(activeIndex);
+
+      const incoming = getElements(slides[activeIndex]);
+      const outgoing = !isInitial && prevIndex !== activeIndex ? getElements(slides[prevIndex]) : null;
+
+      if (activeTl) {
+        activeTl.kill();
+        activeTl = null;
+      }
+
+      slides.forEach((s, i) => {
+        const isCurrent = i === activeIndex;
+        s.setAttribute('aria-hidden', String(!isCurrent));
+        s.classList.toggle('pointer-events-auto', isCurrent);
+        s.classList.toggle('pointer-events-none', !isCurrent);
+        s.classList.toggle('z-10', isCurrent);
+        s.classList.toggle('z-0', !isCurrent);
+        const cta = s.querySelector<HTMLAnchorElement>('.team-cta');
+        cta?.setAttribute('tabindex', isCurrent ? '0' : '-1');
+      });
+
+      if (prefersReducedMotion) {
+        slides.forEach((s, i) => {
+          gsap.set(s, { opacity: i === activeIndex ? 1 : 0 });
+        });
+        return;
+      }
+
+      // Limpiar tweens previos en los elementos implicados
+      slides.forEach((s) => {
+        const els = getElements(s);
+        gsap.killTweensOf([s, els.photo, els.glow, els.name, els.cta].filter(Boolean));
+        if (iIsInactive(s, activeIndex, outgoing?.slide)) {
+          gsap.set(s, { opacity: 0 });
+        }
+      });
+
+      const tl = gsap.timeline({ defaults: { overwrite: 'auto' } });
+      activeTl = tl;
+
+      // 1. Salida suave del barbero anterior hacia el nombre
+      if (outgoing) {
+        tl.to(
+          outgoing.photo,
+          {
+            yPercent: 22,
+            scale: 0.96,
+            opacity: 0,
+            duration: 0.36,
+            ease: 'power2.in',
+          },
+          0,
+        )
+          .to(
+            [outgoing.name, outgoing.cta].filter(Boolean),
+            {
+              y: -8,
+              opacity: 0,
+              duration: 0.28,
+              stagger: 0.04,
+              ease: 'power2.in',
+            },
+            0,
+          )
+          .set(outgoing.slide, { opacity: 0 });
+      }
+
+      const enterStart = outgoing ? 0.24 : 0.05;
+
+      // Estado inicial del barbero entrante: oculto bajo el borde del nombre
+      tl.set(incoming.slide, { opacity: 1 }, enterStart);
+      if (incoming.glow) {
+        tl.fromTo(
+          incoming.glow,
+          { opacity: 0, scale: 0.8 },
+          { opacity: 1, scale: 1, duration: 0.95, ease: 'power3.out' },
+          enterStart,
+        );
+      }
+
+      // 2. Blur-reveal del nombre editorial primero
+      if (incoming.name) {
+        tl.fromTo(
+          incoming.name,
+          { opacity: 0, y: 12, filter: 'blur(8px)' },
+          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.5, ease: 'power3.out' },
+          enterStart,
+        );
+      }
+
+      // 3. El barbero emerge desde el nombre hacia arriba
+      if (incoming.photo) {
+        tl.fromTo(
+          incoming.photo,
+          { yPercent: 28, scale: 0.94, opacity: 0 },
+          { yPercent: 0, scale: 1, opacity: 1, duration: 0.85, ease: 'power3.out' },
+          enterStart + 0.1,
+        );
+      }
+
+      // 4. Botón CTA escalonado
+      if (incoming.cta) {
+        tl.fromTo(
+          incoming.cta,
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' },
+          enterStart + 0.28,
+        );
+      }
+    };
+
+    const iIsInactive = (slide: HTMLElement, currentIdx: number, outgoingSlide?: HTMLElement) => {
+      const idx = Number(slide.dataset.slideIndex ?? -1);
+      return idx !== currentIdx && slide !== outgoingSlide;
+    };
+
+    const startAutoplay = () => {
+      if (prefersReducedMotion || slides.length < 2) return;
+      stopAutoplay();
+      timer = window.setInterval(() => {
+        showSlide(activeIndex + 1);
+      }, 4500);
+    };
+
+    const stopAutoplay = () => {
+      if (timer !== null) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.dataset.dotIndex ?? 0);
+        showSlide(idx);
+        startAutoplay();
+      });
+    });
+
+    // Pausa al pasar el ratón en escritorio
+    showcase.addEventListener('mouseenter', stopAutoplay);
+    showcase.addEventListener('mouseleave', startAutoplay);
+
+    // Soporte de swipe horizontal en móvil
+    let touchStartX = 0;
+    showcase.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          stopAutoplay();
+        }
+      },
+      { passive: true },
+    );
+
+    showcase.addEventListener(
+      'touchend',
+      (e) => {
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) > 40) {
+          showSlide(deltaX < 0 ? activeIndex + 1 : activeIndex - 1);
+        }
+        startAutoplay();
+      },
+      { passive: true },
+    );
+
+    // Entrada inicial animada desde el nombre hacia arriba
+    showSlide(0, true);
+    startAutoplay();
+  }
+</script>

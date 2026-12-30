@@ -1,0 +1,65 @@
+---
+interface Props {
+  fallbackHref?: string;
+  label?: string;
+  class?: string;
+}
+
+const {
+  fallbackHref = '/',
+  label = 'Volver atrás',
+  class: className = '',
+} = Astro.props;
+---
+
+<a
+  href={fallbackHref}
+  data-back-button
+  class:list={[
+    'group relative inline-flex items-center justify-center overflow-hidden rounded-full h-9 sm:h-11 min-w-[140px] sm:min-w-[168px] px-4 sm:px-5 bg-[#0D1612] border border-[#E8DCC4]/18 text-[#FAF8F5]/90 font-subtitle text-[10px] sm:text-[12px] font-semibold uppercase tracking-[0.09em] transition-[transform,border-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-[#DF6B3B]/65 active:scale-[0.97] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8DCC4]',
+    className,
+  ]}
+>
+  <span data-i18n="common.back" class="pl-5 sm:pl-7 whitespace-nowrap transition-opacity duration-500 group-hover:opacity-0 group-active:opacity-0">
+    {label}
+  </span>
+  <i
+    aria-hidden="true"
+    class="not-italic absolute inset-y-0 left-0 z-10 grid w-1/4 place-items-center bg-[#C85528]/85 text-[#FAF8F5] transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:w-full group-hover:bg-[#DF6B3B]/90 group-active:w-full group-active:bg-[#DF6B3B]/90"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="h-3.5 w-3.5 sm:h-4 sm:w-4"
+      aria-hidden="true"
+    >
+      <path d="m12 19-7-7 7-7" />
+      <path d="M19 12H5" />
+    </svg>
+  </i>
+</a>
+
+<script>
+  const backButtons = document.querySelectorAll<HTMLAnchorElement>('[data-back-button]');
+
+  backButtons.forEach((btn) => {
+    if (btn.dataset.backBound === 'true') return;
+    btn.dataset.backBound = 'true';
+
+    btn.addEventListener('click', (event) => {
+      event.preventDefault();
+      const fallbackHref = btn.getAttribute('href') || '/';
+      const goBack = (window as unknown as { __caGoBack?: (href: string) => void }).__caGoBack;
+      if (typeof goBack === 'function') {
+        goBack(fallbackHref);
+      } else {
+        window.location.assign(fallbackHref);
+      }
+    });
+  });
+</script>

@@ -1,0 +1,525 @@
+---
+import SectionDivider from '../components/SectionDivider.astro';
+
+const SHOW_MORE_PHOTOS = false;
+
+const WORK_GALLERY = [
+  {
+    src: '/images/trabajos/thumbs/NT-corte-mid-fade-1.webp',
+    fullSrc: '/images/trabajos/color/NT-corte-mid-fade-1.webp',
+    width: 620,
+    height: 827,
+    alt: 'Corte Mid Fade — Peluquería Adam Camp Redó',
+  },
+  {
+    src: '/images/trabajos/thumbs/NT-corte-mullet-fade.webp',
+    fullSrc: '/images/trabajos/color/NT-corte-mullet-fade.webp',
+    width: 620,
+    height: 827,
+    alt: 'Corte Mullet Fade — Peluquería Adam Camp Redó',
+  },
+  {
+    src: '/images/trabajos/thumbs/NT-corte-taper-fade-clasico.webp',
+    fullSrc: '/images/trabajos/color/NT-corte-taper-fade-clasico.webp',
+    width: 620,
+    height: 1102,
+    alt: 'Corte Taper Fade clásico — Peluquería Adam Camp Redó',
+  },
+  {
+    src: '/images/trabajos/thumbs/NT-corte-nino-fade-diseno.webp',
+    fullSrc: '/images/trabajos/color/NT-corte-nino-fade-diseno.webp',
+    width: 620,
+    height: 827,
+    alt: 'Corte niño fade y diseño — Peluquería Adam Camp Redó',
+  },
+] as const;
+---
+
+<section id="nuestro-trabajo" class="bg-[#0A0A0A]">
+  <SectionDivider />
+  <!-- Parte A — Sección Principal Nuestro Trabajo -->
+  <div class="flex flex-col justify-center bg-[#0A0A0A] py-20 sm:py-28 overflow-hidden">
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
+      <!-- Bloque 1: Cabecera centrada -->
+      <header class="mx-auto max-w-2xl text-center">
+        <p data-i18n="work.eyebrow" class="font-subtitle text-[12px] font-semibold uppercase tracking-[0.22em] text-[#DF6B3B]">
+          NUESTRO TRABAJO
+        </p>
+        <h2 data-whisper data-i18n="work.title" class="mt-2.5 font-display uppercase text-white">
+          El cuidado está en cada corte.
+        </h2>
+        <p data-i18n="work.desc" class="mt-4 text-[#B8B8B8]">
+          Nos gusta hacer bien nuestro trabajo, cuidar cada detalle y dedicar a cada corte el tiempo que merece. Desde los degradados hasta los estilos más clásicos, buscamos que cada cliente encuentre el corte con el que se siente cómodo.
+        </p>
+      </header>
+    </div>
+
+    <!-- Galería infinita tipo Marquee (B&N en laterales -> color automático en el centro -> B&N al salir) -->
+    <div class="relative mt-10 sm:mt-12 mx-auto max-w-[1280px] w-full overflow-hidden">
+      <div
+        class="pointer-events-none absolute top-0 left-0 z-10 h-full w-10 sm:w-24 md:w-32 bg-gradient-to-r from-[#0A0A0A] to-transparent"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="pointer-events-none absolute top-0 right-0 z-10 h-full w-10 sm:w-24 md:w-32 bg-gradient-to-l from-[#0A0A0A] to-transparent"
+        aria-hidden="true"
+      ></div>
+
+      <div
+        id="work-marquee"
+        dir="ltr"
+        class="group/marquee flex overflow-hidden [--gap:1rem] sm:[--gap:1.5rem] [--duration:26s] gap-[var(--gap)]"
+      >
+        {[0, 1, 2].map((track) => (
+          <div
+            class="work-marquee-track flex shrink-0 justify-around gap-[var(--gap)] animate-marquee group-hover/marquee:[animation-play-state:paused]"
+            aria-hidden={track > 0 ? "true" : undefined}
+          >
+            {WORK_GALLERY.map((item, idx) => (
+              <div class="w-[215px] sm:w-[248px] md:w-[264px] lg:w-[290px] shrink-0">
+                <button
+                  type="button"
+                  data-work-idx={idx}
+                  data-thumb-src={item.src}
+                  data-full-src={item.fullSrc}
+                  aria-label={`Ampliar foto: ${item.alt}`}
+                  class="work-card group relative block aspect-[3/4] w-full overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111111] cursor-pointer select-none transition-colors duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DF6B3B] [&.is-center-color]:border-white/25"
+                >
+                  <img
+                    src={item.src}
+                    width={item.width}
+                    height={item.height}
+                    alt={item.alt}
+                    data-i18n-attr={`alt:work.alt${idx}`}
+                    class="h-full w-full object-cover grayscale transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:grayscale-0 group-hover:scale-[1.03] group-[.is-center-color]:grayscale-0 group-[.is-center-color]:scale-[1.03]"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </button>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Botón "Ver más fotos" desactivado provisionalmente hasta añadir más fotos */}
+    {SHOW_MORE_PHOTOS && (
+      <div class="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
+        <div class="mt-10 sm:mt-12 text-center">
+          <a
+            href="/trabajos"
+            data-i18n="work.cta"
+            class="btn-secondary"
+          >
+            Ver más fotos
+          </a>
+        </div>
+      </div>
+    )}
+  </div>
+
+  <!-- Parte B — Subsección Independiente Nuestra lista de precios -->
+  <div class="bg-[#0F1713] border-y border-[#E8DCC4]/14 py-16 sm:py-22 lg:py-24">
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10 flex flex-col md:flex-row md:items-center justify-between gap-7 text-center md:text-left">
+      <div class="max-w-xl mx-auto md:mx-0">
+        <p data-i18n="work.pricesEyebrow" class="font-subtitle text-[12px] font-semibold uppercase tracking-[0.22em] text-[#DF6B3B]">
+          TARIFAS
+        </p>
+        <h3 data-whisper data-i18n="work.pricesTitle" class="mt-2 font-subtitle uppercase text-white">
+          Nuestra lista de precios
+        </h3>
+        <p data-i18n="work.pricesDesc" class="mt-2.5 text-[#B8C2BD]">
+          Tarifas claras y sin sorpresas para corte de caballero, niño, jubilados, lavado y afeitado clásico.
+        </p>
+      </div>
+
+      <div class="shrink-0">
+        <a
+          href="/precios"
+          data-i18n="work.pricesCta"
+          class="btn-primary"
+        >
+          Ver lista de precios
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Visor a pantalla completa real (100dvw × 100dvh) -->
+<div
+  id="work-lightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Visor de fotografía"
+  class="fixed inset-0 z-[9999] hidden h-[100dvh] w-[100dvw] bg-black select-none touch-none opacity-0 transition-opacity duration-300"
+>
+  <!-- Barra superior: contador + botón cerrar X -->
+  <div
+    class="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-center justify-between px-4 sm:px-7"
+    style="padding-top: max(16px, env(safe-area-inset-top));"
+  >
+    <span
+      id="work-lightbox-counter"
+      class="rounded-full bg-black/55 px-3.5 py-1.5 text-[12px] font-medium tracking-[0.14em] text-white/85 backdrop-blur-md border border-white/10"
+    >
+      1 / 4
+    </span>
+
+    <button
+      id="work-lightbox-close"
+      type="button"
+      aria-label="Cerrar imagen"
+      class="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full bg-black/60 text-white/90 backdrop-blur-md border border-white/15 transition-colors hover:bg-white/15 hover:text-white active:scale-95 cursor-pointer"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Flechas discretas para tablet / escritorio -->
+  <button
+    id="work-lightbox-prev"
+    type="button"
+    aria-label="Foto anterior"
+    class="hidden sm:flex fixed left-5 top-1/2 -translate-y-1/2 z-20 h-12 w-12 items-center justify-center rounded-full bg-black/55 text-white/85 backdrop-blur-md border border-white/15 transition-colors hover:bg-white/15 hover:text-white active:scale-95 cursor-pointer"
+  >
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m15 18-6-6 6-6" />
+    </svg>
+  </button>
+
+  <button
+    id="work-lightbox-next"
+    type="button"
+    aria-label="Foto siguiente"
+    class="hidden sm:flex fixed right-5 top-1/2 -translate-y-1/2 z-20 h-12 w-12 items-center justify-center rounded-full bg-black/55 text-white/85 backdrop-blur-md border border-white/15 transition-colors hover:bg-white/15 hover:text-white active:scale-95 cursor-pointer"
+  >
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m9 18 6-6-6-6" />
+    </svg>
+  </button>
+
+  <!-- Contenedor de la imagen a pantalla completa -->
+  <div
+    id="work-lightbox-stage"
+    class="relative flex h-full w-full items-center justify-center overflow-hidden"
+  >
+    <img
+      id="work-lightbox-img"
+      src=""
+      alt=""
+      draggable="false"
+      class="h-full w-full object-contain transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+    />
+  </div>
+
+  <!-- Puntos inferiores indicadores -->
+  <div
+    id="work-lightbox-dots"
+    class="pointer-events-none fixed inset-x-0 bottom-0 z-20 flex items-center justify-center gap-2"
+    style="padding-bottom: max(20px, env(safe-area-inset-bottom));"
+    aria-hidden="true"
+  >
+    {WORK_GALLERY.map((_, idx) => (
+      <span
+        data-dot-idx={idx}
+        class="h-1.5 w-1.5 rounded-full bg-white/30 transition-all duration-300 [&.is-active]:w-5 [&.is-active]:bg-[#DF6B3B]"
+      ></span>
+    ))}
+  </div>
+</div>
+
+<style>
+  #work-marquee.is-lightbox-open .work-marquee-track {
+    animation-play-state: paused !important;
+  }
+</style>
+
+<script>
+  const marquee = document.getElementById('work-marquee');
+  const workCards = Array.from(document.querySelectorAll<HTMLButtonElement>('#work-marquee .work-card'));
+  const lightbox = document.getElementById('work-lightbox');
+  const lbImg = document.getElementById('work-lightbox-img') as HTMLImageElement | null;
+  const lbStage = document.getElementById('work-lightbox-stage');
+  const lbCounter = document.getElementById('work-lightbox-counter');
+  const lbClose = document.getElementById('work-lightbox-close');
+  const lbPrev = document.getElementById('work-lightbox-prev');
+  const lbNext = document.getElementById('work-lightbox-next');
+  const lbDots = Array.from(document.querySelectorAll<HTMLElement>('#work-lightbox-dots [data-dot-idx]'));
+
+  // Lista única de las 4 fotos base (usando la primera pista del marquee)
+  const uniqueCards = workCards.slice(0, 4);
+  const galleryItems = uniqueCards.map((card) => {
+    const img = card.querySelector('img');
+    return {
+      thumb: card.dataset.thumbSrc || img?.src || '',
+      full: card.dataset.fullSrc || card.dataset.thumbSrc || img?.src || '',
+      alt: img?.alt || '',
+    };
+  });
+
+  let isLightboxOpen = false;
+  let isMarqueeVisible = false;
+  let rafId = 0;
+  let lastEval = 0;
+  let currentIdx = 0;
+  let loadToken = 0;
+  let savedScrollY = 0;
+
+  // --- 1. Efecto Spotlight de Color Automático en el Centro ---
+  function evaluateCenterCard(now: number) {
+    if (!isMarqueeVisible || isLightboxOpen || !marquee) {
+      rafId = 0;
+      return;
+    }
+
+    if (now - lastEval >= 60) {
+      lastEval = now;
+      const marqueeRect = marquee.getBoundingClientRect();
+      const marqueeCenter = marqueeRect.left + marqueeRect.width / 2;
+
+      let closestCard: HTMLElement | null = null;
+      let minDist = Infinity;
+
+      for (const card of workCards) {
+        const rect = card.getBoundingClientRect();
+        // Ignorar tarjetas completamente fuera de vista
+        if (rect.right < marqueeRect.left || rect.left > marqueeRect.right) {
+          card.classList.remove('is-center-color');
+          continue;
+        }
+        const cardCenter = rect.left + rect.width / 2;
+        const dist = Math.abs(cardCenter - marqueeCenter);
+        if (dist < minDist) {
+          minDist = dist;
+          closestCard = card;
+        }
+      }
+
+      for (const card of workCards) {
+        const rect = card.getBoundingClientRect();
+        const zoneRadius = Math.max(rect.width * 0.55, 110);
+        const shouldColor = card === closestCard && minDist <= zoneRadius;
+        card.classList.toggle('is-center-color', shouldColor);
+      }
+    }
+
+    rafId = requestAnimationFrame(evaluateCenterCard);
+  }
+
+  function startSpotlight() {
+    if (!rafId && isMarqueeVisible && !isLightboxOpen) {
+      lastEval = 0;
+      rafId = requestAnimationFrame(evaluateCenterCard);
+    }
+  }
+
+  function stopSpotlight() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  }
+
+  if (marquee) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isMarqueeVisible = entries.some((entry) => entry.isIntersecting);
+        if (isMarqueeVisible) {
+          startSpotlight();
+        } else {
+          stopSpotlight();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(marquee);
+  }
+
+  // --- 2. Visor a Pantalla Completa con Swipe y Pausa ---
+  function preloadIndex(idx: number) {
+    const total = galleryItems.length;
+    if (!total) return;
+    const item = galleryItems[(idx + total) % total];
+    if (item?.full) {
+      const pre = new Image();
+      pre.src = item.full;
+    }
+  }
+
+  function renderSlide(idx: number, direction = 0) {
+    const total = galleryItems.length;
+    if (!total || !lbImg) return;
+    currentIdx = (idx + total) % total;
+    const item = galleryItems[currentIdx];
+    const token = ++loadToken;
+
+    if (lbCounter) {
+      lbCounter.textContent = `${currentIdx + 1} / ${total}`;
+    }
+    lbDots.forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === currentIdx);
+    });
+
+    // Transición de entrada horizontal si viene de swipe/flecha
+    if (direction !== 0) {
+      lbImg.style.transition = 'none';
+      lbImg.style.transform = `translate3d(${direction * 42}px, 0, 0) scale(0.98)`;
+      lbImg.style.opacity = '0.65';
+      void lbImg.offsetWidth;
+      lbImg.style.transition = 'transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease';
+    } else {
+      lbImg.style.transition = 'transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease';
+    }
+
+    lbImg.src = item.thumb;
+    lbImg.alt = item.alt;
+    lbImg.style.transform = 'translate3d(0, 0, 0) scale(1)';
+    lbImg.style.opacity = '1';
+
+    if (item.full && item.full !== item.thumb) {
+      const hd = new Image();
+      hd.src = item.full;
+      hd.onload = () => {
+        if (token === loadToken && isLightboxOpen && lbImg) {
+          lbImg.src = item.full;
+        }
+      };
+    }
+
+    preloadIndex(currentIdx + 1);
+    preloadIndex(currentIdx - 1);
+  }
+
+  function openLightbox(idx: number) {
+    if (!lightbox || !lbImg) return;
+    // Mover a body para garantizar pantalla completa real sin recortes
+    if (lightbox.parentElement !== document.body) {
+      document.body.appendChild(lightbox);
+    }
+
+    isLightboxOpen = true;
+    stopSpotlight();
+    marquee?.classList.add('is-lightbox-open');
+
+    savedScrollY = window.scrollY;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+
+    renderSlide(idx, 0);
+
+    lightbox.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      lightbox.classList.remove('opacity-0');
+    });
+  }
+
+  function closeLightbox() {
+    if (!lightbox || !isLightboxOpen) return;
+    isLightboxOpen = false;
+    lightbox.classList.add('opacity-0');
+
+    document.documentElement.style.overflow = '';
+    document.body.style.overflow = '';
+    if (window.scrollY !== savedScrollY) {
+      window.scrollTo({ top: savedScrollY, behavior: 'instant' as ScrollBehavior });
+    }
+
+    setTimeout(() => {
+      if (!isLightboxOpen) {
+        lightbox.classList.add('hidden');
+        marquee?.classList.remove('is-lightbox-open');
+        startSpotlight();
+      }
+    }, 280);
+  }
+
+  workCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const idx = Number(card.dataset.workIdx || 0);
+      openLightbox(idx);
+    });
+  });
+
+  lbClose?.addEventListener('click', closeLightbox);
+  lbPrev?.addEventListener('click', () => renderSlide(currentIdx - 1, -1));
+  lbNext?.addEventListener('click', () => renderSlide(currentIdx + 1, 1));
+
+  // Cerrar si se toca el fondo negro fuera de la imagen (en desktop)
+  lbStage?.addEventListener('click', (e) => {
+    if (e.target === lbStage) {
+      closeLightbox();
+    }
+  });
+
+  // Teclado: Esc, Flecha Izquierda/Derecha
+  document.addEventListener('keydown', (e) => {
+    if (!isLightboxOpen) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowLeft') renderSlide(currentIdx - 1, -1);
+    else if (e.key === 'ArrowRight') renderSlide(currentIdx + 1, 1);
+  });
+
+  // Swipe táctil fluido en móvil
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchDeltaX = 0;
+  let touchDeltaY = 0;
+  let isSwiping = false;
+
+  lightbox?.addEventListener(
+    'touchstart',
+    (e) => {
+      if (!isLightboxOpen || e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchDeltaX = 0;
+      touchDeltaY = 0;
+      isSwiping = true;
+      if (lbImg) {
+        lbImg.style.transition = 'none';
+      }
+    },
+    { passive: true }
+  );
+
+  lightbox?.addEventListener(
+    'touchmove',
+    (e) => {
+      if (!isLightboxOpen || !isSwiping || e.touches.length !== 1 || !lbImg) return;
+      touchDeltaX = e.touches[0].clientX - touchStartX;
+      touchDeltaY = e.touches[0].clientY - touchStartY;
+
+      if (Math.abs(touchDeltaX) >= Math.abs(touchDeltaY)) {
+        lbImg.style.transform = `translate3d(${touchDeltaX}px, 0, 0)`;
+      } else if (touchDeltaY > 0) {
+        const scale = Math.max(0.88, 1 - touchDeltaY / 800);
+        lbImg.style.transform = `translate3d(0, ${touchDeltaY * 0.55}px, 0) scale(${scale})`;
+      }
+    },
+    { passive: true }
+  );
+
+  lightbox?.addEventListener(
+    'touchend',
+    () => {
+      if (!isLightboxOpen || !isSwiping || !lbImg) return;
+      isSwiping = false;
+
+      if (Math.abs(touchDeltaX) > 48 && Math.abs(touchDeltaX) > Math.abs(touchDeltaY)) {
+        const dir = touchDeltaX < 0 ? 1 : -1;
+        renderSlide(currentIdx + dir, dir);
+      } else if (touchDeltaY > 95 && Math.abs(touchDeltaY) > Math.abs(touchDeltaX) * 1.4) {
+        closeLightbox();
+      } else {
+        lbImg.style.transition = 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)';
+        lbImg.style.transform = 'translate3d(0, 0, 0) scale(1)';
+      }
+    },
+    { passive: true }
+  );
+</script>

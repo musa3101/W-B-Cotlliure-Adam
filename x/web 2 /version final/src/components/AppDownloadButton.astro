@@ -1,0 +1,60 @@
+---
+interface Props {
+  href?: string;
+  label?: string;
+  class?: string;
+}
+
+const {
+  href = '/app',
+  label = 'Descarga nuestra app',
+  class: className = '',
+} = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    'ca-app-mini-btn group relative inline-flex items-center justify-center gap-2.5 h-10 px-4.5 rounded-full overflow-hidden bg-[#0F1A15]/92 border border-[#D4A024]/65 text-[#E8DCC4] font-subtitle text-[11px] font-semibold uppercase tracking-[0.1em] no-underline isolate shadow-[0_0_18px_rgba(223,107,59,0.16)] transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-[#D4A024] hover:shadow-[0_6px_22px_rgba(223,107,59,0.28)] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8DCC4]',
+    className,
+  ]}
+>
+  <span
+    aria-hidden="true"
+    class="ca-app-mini-fill pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-[#14362B] to-[#B88616] origin-left scale-x-0 transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-x-100 group-active:scale-x-100"
+  ></span>
+
+  <svg
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="relative z-10 shrink-0"
+    aria-hidden="true"
+  >
+    <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+  </svg>
+
+  <span data-i18n="common.appBtn" class="relative z-10 whitespace-nowrap">{label}</span>
+
+  <svg
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    class="relative z-10 shrink-0 text-[#D4A024] transition-[transform,color] duration-250 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:text-[#FAF8F5] group-hover:translate-x-1 group-active:text-[#FAF8F5] group-active:translate-x-1"
+    aria-hidden="true"
+  >
+    <line x1="5" y1="12" x2="19" y2="12"></line>
+    <polyline points="12 5 19 12 12 19"></polyline>
+  </svg>
+</a>

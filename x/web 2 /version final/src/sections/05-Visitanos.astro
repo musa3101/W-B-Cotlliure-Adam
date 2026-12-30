@@ -1,0 +1,86 @@
+---
+import { BUSINESS } from "../data/business";
+import SectionDivider from "../components/SectionDivider.astro";
+---
+
+<section
+  id="visitanos"
+  class="flex flex-col justify-center bg-[#0A0A0A] pb-20 sm:pb-28 scroll-mt-16"
+>
+  <SectionDivider />
+  <div class="mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-10 pt-16 sm:pt-24">
+    <!-- Visítanos + Mapa -->
+    <div class="space-y-8 sm:space-y-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <p data-i18n="visit.eyebrow" class="font-subtitle text-[12px] font-semibold uppercase tracking-[0.22em] text-[#DF6B3B]">
+            UBICACIÓN
+          </p>
+          <h2 data-whisper data-i18n="visit.title" class="mt-2 font-display uppercase text-white">
+            Visítanos
+          </h2>
+          <p data-i18n="visit.address" class="mt-2 text-[#B8B8B8]">
+            {BUSINESS.address} · {BUSINESS.city} ({BUSINESS.neighborhood})
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <div class="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[16/8] w-full overflow-hidden rounded-[18px] border border-white/[0.09] bg-[#111111]">
+          <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 text-center px-4" aria-hidden="true">
+            <span class="font-subtitle text-[11px] uppercase tracking-[0.2em] text-[#8E8E8E]">Google Maps</span>
+            <span data-i18n="visit.mapAddress" class="text-xs text-[#A3A3A3]">{BUSINESS.address}, Palma</span>
+          </div>
+          <iframe
+            id="visitanos-map"
+            data-src={BUSINESS.mapsEmbedUrl}
+            title={`Mapa de ${BUSINESS.name}`}
+            data-i18n-attr="title:visit.mapTitle"
+            class="relative z-10 h-full w-full border-0"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <div>
+          <a
+            href={BUSINESS.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-i18n="visit.cta"
+            class="btn-primary w-full sm:w-auto"
+          >
+            Cómo llegar
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var iframe = document.getElementById('visitanos-map');
+    if (!iframe) return;
+    var src = iframe.getAttribute('data-src');
+    if (!src) return;
+    function loadMap() {
+      if (!iframe.getAttribute('src')) {
+        iframe.setAttribute('src', src);
+      }
+    }
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(
+        function (entries) {
+          if (entries[0] && entries[0].isIntersecting) {
+            loadMap();
+            obs.disconnect();
+          }
+        },
+        { rootMargin: '500px 0px' }
+      );
+      obs.observe(iframe);
+    } else {
+      loadMap();
+    }
+  })();
+</script>

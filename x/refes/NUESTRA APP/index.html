@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>CADAM App · Peluquería Adam Cotlliure</title>
+    <meta name="theme-color" content="#0A0A0A" />
+
+    <!-- Tipografías oficiales del proyecto -->
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=general-sans@500,600&f[]=satoshi@400,500,700&f[]=boska@500i&display=swap"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Header de vista previa -->
+    <header class="ca-preview-header">
+      <div class="ca-preview-header-inner">
+        <a href="#top" class="ca-brand" aria-label="Cotlliure Adam">
+          <img src="./logo-ca.svg" alt="" width="36" height="36" />
+          <span class="ca-brand-name">COTLLIURE ADAM</span>
+        </a>
+        <span class="ca-preview-badge">Borrador CADAM App</span>
+      </div>
+    </header>
+
+    <!-- Muestra aislada del botón minimalista que irá en /precios y /reservar -->
+    <div class="ca-btn-demo-strip">
+      <div class="ca-btn-demo-box">
+        <span class="ca-btn-demo-meta">Vista previa botón minimalista (/precios y /reservar)</span>
+        <a href="#cadam-app-page" class="ca-app-mini-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+          <span>Descarga nuestra app</span>
+          <svg class="ca-app-mini-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL: PÁGINA /app (CADAM APP) -->
+    <main id="cadam-app-page" class="app-main">
+      <div class="container">
+        <div class="app-shell">
+          <header class="app-hero">
+            <h1 class="app-h1">Descarga nuestra app</h1>
+            <p class="app-lead">
+              Lleva Cotlliure Adam en tu pantalla de inicio y reserva tus citas con Brahim o Youness en un segundo, sin volver a buscar enlaces.
+            </p>
+          </header>
+
+          <!-- Pestañas Safari / Google -->
+          <div class="app-os-tabs" role="tablist" aria-label="Elegir dispositivo">
+            <button type="button" class="app-os-tab is-active" role="tab" aria-selected="true" data-os-tab="ios">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
+              </svg>
+              <span>Safari</span>
+            </button>
+            <button type="button" class="app-os-tab" role="tab" aria-selected="false" data-os-tab="android">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#3DDC84" aria-hidden="true">
+                <path d="M17.523 15.341a1.003 1.003 0 0 1-1.002-1.002c0-.553.449-1.002 1.002-1.002.553 0 1.002.449 1.002 1.002 0 .553-.449 1.002-1.002 1.002m-11.046 0a1.003 1.003 0 0 1-1.002-1.002c0-.553.449-1.002 1.002-1.002.553 0 1.002.449 1.002 1.002 0 .553-.449 1.002-1.002 1.002m11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.567.416.416 0 0 0-.568.152L17.136 8.95a11.98 11.98 0 0 0-5.136-1.15c-1.84 0-3.58.41-5.136 1.15L4.841 5.446a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.567l1.997 3.46C2.688 11.186.343 14.658 0 18.76h24c-.343-4.102-2.688-7.574-6.118-9.439" />
+              </svg>
+              <span>Google</span>
+            </button>
+          </div>
+
+          <!-- 3 pasos iPhone (Safari) -->
+          <section id="steps-ios" class="app-steps-grid" aria-label="Pasos en iPhone">
+            <article class="app-step-card">
+              <div class="app-step-head">
+                <span class="app-step-num">Paso 01</span>
+                <h2 class="app-step-title">Abre Compartir en Safari</h2>
+                <p class="app-step-desc">
+                  Pulsa <strong>Descarga la app</strong> abajo y, en la barra inferior de Safari, toca el icono <strong>Compartir</strong>.
+                </p>
+              </div>
+              <div class="app-ui-mock" aria-hidden="true">
+                <div class="app-mock-url">cotlliureadam · Reserva Online</div>
+                <div class="app-mock-bar">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6" /></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6" /></svg>
+                  <span class="app-mock-circle-focus">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3v12" /><path d="m7 8 5-5 5 5" /><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" />
+                    </svg>
+                    <svg class="app-mock-hand" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#081712" stroke-width="1.6"><path d="M10 11V4a1.5 1.5 0 0 1 3 0v5h1.5a1.5 1.5 0 0 1 1.5 1.5v.5h1a1.5 1.5 0 0 1 1.5 1.5v4.5a5 5 0 0 1-5 5H11a5 5 0 0 1-4.5-2.8L4.7 15a1.4 1.4 0 0 1 2-1.8L10 15.5z" /></svg>
+                  </span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M4 16V6a2 2 0 0 1 2-2h10" /></svg>
+                </div>
+              </div>
+            </article>
+
+            <article class="app-step-card">
+              <div class="app-step-head">
+                <span class="app-step-num">Paso 02</span>
+                <h2 class="app-step-title">Desplázate hasta Añadir a inicio</h2>
+                <p class="app-step-desc">
+                  Si no lo ves a la primera, toca <strong>Más (···)</strong> y desliza hacia abajo en el menú.
+                </p>
+              </div>
+              <div class="app-ui-mock" aria-hidden="true">
+                <div class="app-mock-actions">
+                  <div class="app-mock-action">
+                    <span class="app-mock-action-dot">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+                    </span>
+                    <span>Copiar</span>
+                  </div>
+                  <div class="app-mock-action">
+                    <span class="app-mock-action-dot">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" /></svg>
+                    </span>
+                    <span>Favoritos</span>
+                  </div>
+                  <div class="app-mock-action">
+                    <span class="app-mock-action-dot">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="14" r="4" /><circle cx="18" cy="14" r="4" /><path d="M10 14h4" /></svg>
+                    </span>
+                    <span>Lectura</span>
+                  </div>
+                  <div class="app-mock-action app-mock-action--active">
+                    <span class="app-mock-circle-focus">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" /></svg>
+                      <svg class="app-mock-hand" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#081712" stroke-width="1.6"><path d="M10 11V4a1.5 1.5 0 0 1 3 0v5h1.5a1.5 1.5 0 0 1 1.5 1.5v.5h1a1.5 1.5 0 0 1 1.5 1.5v4.5a5 5 0 0 1-5 5H11a5 5 0 0 1-4.5-2.8L4.7 15a1.4 1.4 0 0 1 2-1.8L10 15.5z" /></svg>
+                    </span>
+                    <span>Más</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="app-step-card">
+              <div class="app-step-head">
+                <span class="app-step-num">Paso 03</span>
+                <h2 class="app-step-title">Confirma el nombre y Añadir</h2>
+                <p class="app-step-desc">
+                  Pulsa <strong>Añadir a la pantalla de inicio</strong>, confirma el nombre <strong>CADAM App</strong> y ¡listo!
+                </p>
+              </div>
+              <div class="app-ui-mock" aria-hidden="true">
+                <div class="app-mock-sheet">
+                  <div class="app-mock-row">
+                    <span>Buscar en la página</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
+                  </div>
+                  <div class="app-mock-row app-mock-row--active">
+                    <span>Añadir a la pantalla de inicio</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M12 8v8M8 12h8" /></svg>
+                  </div>
+                  <div class="app-mock-row">
+                    <span>Marcación</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" /><path d="m9 14 3-7 3 7" /></svg>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- 3 pasos Android (Google / Chrome) -->
+          <section id="steps-android" class="app-steps-grid" aria-label="Pasos en Android" hidden>
+            <article class="app-step-card">
+              <div class="app-step-head">
+                <span class="app-step-num">Paso 01</span>
+                <h2 class="app-step-title">Abre el menú de Chrome (⋮)</h2>
+                <p class="app-step-desc">
+                  Pulsa <strong>Descarga la app</strong> abajo y toca los <strong>tres puntos (⋮)</strong> arriba a la derecha en Chrome.
+                </p>
+              </div>
+              <div class="app-ui-mock" aria-hidden="true">
+                <div class="app-mock-url">cotlliureadam · Reserva Online</div>
+                <div class="app-mock-bar" style="justify-content: flex-end">
+                  <span class="app-mock-circle-focus">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="19" r="2" /></svg>
+                    <svg class="app-mock-hand" viewBox="0 0 24 24" fill="#FFFFFF" stroke="#081712" stroke-width="1.6"><path d="M10 11V4a1.5 1.5 0 0 1 3 0v5h1.5a1.5 1.5 0 0 1 1.5 1.5v.5h1a1.5 1.5 0 0 1 1.5 1.5v4.5a5 5 0 0 1-5 5H11a5 5 0 0 1-4.5-2.8L4.7 15a1.4 1.4 0 0 1 2-1.8L10 15.5z" /></svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <article class="app-step-card">
+              <div class="app-step-head">
+                <span class="app-step-num">Paso 02</span>
+                <h2 class="app-step-title">Pulsa «Añadir a pantalla de inicio»</h2>
+                <p class="app-step-desc">
+                  En el menú desplegable selecciona <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.
+                </p>
+              </div>
+              <div class="app-ui-mock" aria-hidden="true">
+                <div class="app-mock-sheet">
+                  <div class="app-mock-row"><span>Nueva pestaña</span></div>
+                  <div class="app-mock-row app-mock-row--active">
+                    <span>Añadir a pantalla de inicio</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 20h14" /></svg>
+                  </div>
+                  <div class="app-mock-row"><span>Compartir...</span></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="app-step-card">
+              <div class="app-step-head">
+                <span class="app-step-num">Paso 03</span>
+                <h2 class="app-step-title">Confirma «Instalar» o «Añadir»</h2>
+                <p class="app-step-desc">
+                  El icono oficial de <strong>Cotlliure Adam</strong> aparecerá en tu pantalla para entrar directo a tus citas.
+                </p>
+              </div>
+              <div class="app-ui-mock" aria-hidden="true">
+                <div class="app-mock-home-badge">
+                  <img src="./logo-ca.svg" alt="" width="38" height="38" />
+                  <div>
+                    <strong>CADAM App</strong>
+                    <span>Acceso directo en tu móvil</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Navegación móvil entre pasos -->
+          <div class="app-steps-nav" aria-label="Navegación entre pasos">
+            <button type="button" class="app-steps-arrow" id="app-step-prev" aria-label="Paso anterior">←</button>
+            <span class="app-steps-counter">
+              <span class="app-step-num-val" id="app-step-current">1</span>
+              <span class="app-step-sep" aria-hidden="true">/</span>
+              <span class="app-step-num-val">3</span>
+            </span>
+            <button type="button" class="app-steps-arrow" id="app-step-next" aria-label="Paso siguiente">→</button>
+          </div>
+
+          <!-- Cinta marquesina intermedia -->
+          <section id="ca-ribbon-section" class="ca-ribbon-section" aria-label="Sin visitar la App Store · 3 simples toques">
+            <div class="ca-ribbon-viewport">
+              <div class="ca-ribbon-track">
+                <div class="ca-ribbon-group">
+                  <span class="ca-ribbon-item">SIN VISITAR LA APP STORE</span>
+                  <span class="ca-ribbon-sep" aria-hidden="true">✦</span>
+                  <span class="ca-ribbon-item">3 SIMPLES TOQUES</span>
+                  <span class="ca-ribbon-sep" aria-hidden="true">✦</span>
+                  <span class="ca-ribbon-item">EN TU MÓVIL PARA TU PRÓXIMA RESERVA</span>
+                  <span class="ca-ribbon-sep" aria-hidden="true">✦</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Bloque CTA unificado y limpio -->
+          <div class="app-cta-showcase">
+            <div class="app-cta-visual" aria-hidden="true">
+              <div class="ca-dock-icon">
+                <img src="./logo-ca.svg" alt="" width="46" height="46" />
+              </div>
+              <span class="ca-dock-label">CADAM App</span>
+            </div>
+
+            <div class="app-cta-copy">
+              <h2>¿Listo para instalarla ahora?</h2>
+              <p>Abre nuestra plataforma de reservas desde tu móvil y añade CADAM App en menos de un minuto.</p>
+            </div>
+
+            <a
+              href="https://cotlliure.setmore.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              <span>Descarga la app</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <!-- Carrusel infinito de 6 mockups provisionales (sustituibles por .webp reales cuando los tengas) -->
+          <figure class="app-preview-showcase">
+            <figcaption class="app-preview-caption">Así lucirá Cotlliure Adam en tu móvil</figcaption>
+            <div class="galeria-marquee" role="region" aria-label="Vista previa de CADAM App en móvil">
+              <div class="galeria-marquee-track">
+                <!-- Grupo 1 (6 slides) -->
+                <div class="galeria-marquee-group">
+                  <div class="phone-slide">
+                    <div class="phone-screen">
+                      <div class="phone-notch"></div>
+                      <div class="phone-center-brand">
+                        <img src="./logo-ca.svg" alt="" />
+                        <strong>COTLLIURE ADAM</strong>
+                        <span class="phone-tag">S'ESCORXADOR · PALMA</span>
+                      </div>
+                      <span class="phone-pill">Reservar ahora</span>
+                    </div>
+                  </div>
+
+                  <div class="phone-slide">
+                    <div class="phone-screen">
+                      <div class="phone-notch"></div>
+                      <div>
+                        <span class="phone-tag">PANTALLA DE INICIO</span>
+                        <p class="phone-title">Acceso en 1 toque</p>
+                      </div>
+                      <div class="phone-center-brand">
+                        <div class="ca-dock-icon">
+                          <img src="./logo-ca.svg" alt="" />
+                        </div>
+                        <span class="ca-dock-label">CADAM App</span>
+                      </div>
+                      <span class="phone-tag" style="text-align:center">SIN APP STORE</span>
+                    </div>
+                  </div>
+
+                  <div class="phone-slide">
+                    <div class="phone-screen">
+                      <div class="phone-notch"></div>
+                      <div>
+                        <span class="phone-tag">SERVICIOS</span>
+                        <p class="phone-title">Elige tu corte</p>
+                      </div>
+                      <div class="phone-list">
+                        <div class="phone-row"><span>Corte caballero</span><span>12 €</span></div>
+                        <div class="phone-row"><span>Cortar y afeitar</span><span>18 €</span></div>
+                        <div class="phone-row"><span>Cortar y lavar</span><span>14 €</span></div>
+                        <div class="phone-row"><span>Corte niño</span><span>10 €</span></div>
+                      </div>
+                      <span class="phone-pill">Continuar</span>
+                    </div>
+                  </div>
+
+                  <div class="phone-slide">
+                    <div class="phone-screen">
+                      <div class="phone-notch"></div>
+                      <div>
+                        <span class="phone-tag">EQUIPO</span>
+                        <p class="phone-title">Elige barbero</p>
+                      </div>
+                      <div class="phone-list">
+                        <div class="phone-row"><span>Brahim</span><span>Disponible</span></div>
+                        <div class="phone-row"><span>Youness</span><span>Disponible</span></div>
+                      </div>
+                      <span class="phone-pill">Ver horarios</span>
+                    </div>
+                  </div>
+
+                  <div class="phone-slide">
+                    <div class="phone-screen">
+                      <div class="phone-notch"></div>
+                      <div>
+                        <span class="phone-tag">NAVEGACIÓN</span>
+                        <p class="phone-title">Todo a mano</p>
+                      </div>
+                      <div class="phone-list">
+                        <div class="phone-row"><span>Mis citas</span><span>→</span></div>
+                        <div class="phone-row"><span>Servicios</span><span>→</span></div>
+                        <div class="phone-row"><span>Horario L–D</span><span>9:00–21:30</span></div>
+                      </div>
+                      <span class="phone-pill">CADAM App</span>
+                    </div>
+                  </div>
+
+                  <div class="phone-slide">
+                    <div class="phone-screen">
+                      <div class="phone-notch"></div>
+                      <div class="phone-center-brand">
+                        <span class="phone-tag">CONFIRMACIÓN</span>
+                        <p class="phone-title" style="text-align:center">Cita reservada</p>
+                        <span style="font-size:12px;color:#9BA5A0;">C/ de Cotlliure, 14 · Palma</span>
+                      </div>
+                      <span class="phone-pill">Listo</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Grupo 2 duplicado para loop infinito continuo -->
+                <div class="galeria-marquee-group" aria-hidden="true">
+                  <div class="phone-slide">
+                    <div class="phone-screen">
+                      <div class="phone-notch"></div>
+                      <div class="phone-center-brand">
+                        <img src="./logo-ca.svg" alt="" />
+                        <strong>COTLLIURE ADAM</strong>
+                        <span class="phone-tag">S'ESCORXADOR · PALMA</span>
+                      </div>
+                      <span class="phone-pill">Reservar ahora</span>
+                    </div>
+                  </div>
+
+                  <div class="phone-slide">
+                    <div class="phone-screen">
+                      <div class="phone-notch"></div>
+                      <div>
+                        <span class="phone-tag">PANTALLA DE INICIO</span>
+                        <p class="phone-title">Acceso en 1 toque</p>
+                      </div>
+                      <div class="phone-center-brand">
+                        <div class="ca-dock-icon">
+                          <img src="./logo-ca.svg" alt="" />
+                        </div>
+                        <span class="ca-dock-label">CADAM App</span>
+                      </div>
+                      <span class="phone-tag" style="text-align:center">SIN APP STORE</span>
+                    </div>
+                  </div>
+
+                  <div class="phone-slide">
+                    <div class="phone-screen">
+                      <div class="phone-notch"></div>
+                      <div>
+                        <span class="phone-tag">SERVICIOS</span>
+                        <p class="phone-title">Elige tu corte</p>
+                      </div>
+                      <div class="phone-list">
+                        <div class="phone-row"><span>Corte caballero</span><span>12 €</span></div>
+                        <div class="phone-row"><span>Cortar y afeitar</span><span>18 €</span></div>
+                        <div class="phone-row"><span>Cortar y lavar</span><span>14 €</span></div>
+                        <div class="phone-row"><span>Corte niño</span><span>10 €</span></div>
+                      </div>
+                      <span class="phone-pill">Continuar</span>
+                    </div>
+                  </div>
+
+                  <div class="phone-slide">
+                    <div class="phone-screen">
+                      <div class="phone-notch"></div>
+                      <div>
+                        <span class="phone-tag">EQUIPO</span>
+                        <p class="phone-title">Elige barbero</p>
+                      </div>
+                      <div class="phone-list">
+                        <div class="phone-row"><span>Brahim</span><span>Disponible</span></div>
+                        <div class="phone-row"><span>Youness</span><span>Disponible</span></div>
+                      </div>
+                      <span class="phone-pill">Ver horarios</span>
+                    </div>
+                  </div>
+
+                  <div class="phone-slide">
+                    <div class="phone-screen">
+                      <div class="phone-notch"></div>
+                      <div>
+                        <span class="phone-tag">NAVEGACIÓN</span>
+                        <p class="phone-title">Todo a mano</p>
+                      </div>
+                      <div class="phone-list">
+                        <div class="phone-row"><span>Mis citas</span><span>→</span></div>
+                        <div class="phone-row"><span>Servicios</span><span>→</span></div>
+                        <div class="phone-row"><span>Horario L–D</span><span>9:00–21:30</span></div>
+                      </div>
+                      <span class="phone-pill">CADAM App</span>
+                    </div>
+                  </div>
+
+                  <div class="phone-slide">
+                    <div class="phone-screen">
+                      <div class="phone-notch"></div>
+                      <div class="phone-center-brand">
+                        <span class="phone-tag">CONFIRMACIÓN</span>
+                        <p class="phone-title" style="text-align:center">Cita reservada</p>
+                        <span style="font-size:12px;color:#9BA5A0;">C/ de Cotlliure, 14 · Palma</span>
+                      </div>
+                      <span class="phone-pill">Listo</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </figure>
+
+          <!-- Botón oficial Volver atrás -->
+          <div class="app-back-wrap">
+            <a href="#top" class="ca-back-btn">
+              <span class="ca-back-btn-label">Volver atrás</span>
+              <span class="ca-back-btn-rail" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m12 19-7-7 7-7" />
+                  <path d="M19 12H5" />
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+---
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+return Astro.redirect(`${basePrefix}/reservar`, 301);
+---
